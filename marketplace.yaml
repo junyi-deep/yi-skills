@@ -1,0 +1,10 @@
+schemaVersion: 1
+id: yi-skills
+owner: junyi
+repository: https://github.com/junyi-deep/yi-skills
+title:
+  en: Junyi's Agent Plugins
+  zh: Junyi 的 Agent 插件
+description:
+  en: A personal collection of agent skills and plugins.
+  zh: Junyi 的个人 Agent 技能和插件集合。

@@ -1,0 +1,72 @@
+name: Release marketplace plugins
+on:
+  push:
+    tags: ['*@*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yi-skills-release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    uses: ./.github/workflows/validate.yml
+
+  release:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - name: Build pinned release
+        run: >
+          pnpm marketplace:release --tag "$GITHUB_REF_NAME"
+          --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-marketplaces
+          path: dist/release
+          include-hidden-files: true
+      - name: Publish DSH to npm if enabled
+        if: vars.PUBLISH_DSH_NPM == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          package="plugins/${GITHUB_REF_NAME%@*}"
+          if [ -f "$package/package.json" ]; then
+            npm publish "./$package" --access public --ignore-scripts
+          fi
+      - uses: actions/configure-pages@v5
+      - name: Prepare the Pages directory
+        run: |
+          mkdir -p dist/pages
+          cp -R dist/release/dsh-market dist/pages/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/pages
+      - uses: actions/deploy-pages@v4
+        id: pages
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --notes-file dist/release/release-notes.md
+          fi

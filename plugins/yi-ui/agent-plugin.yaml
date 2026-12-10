@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../schemas/agent-plugin.schema.json
+schemaVersion: 1
+id: yi-ui
+name: yi-ui
+title:
+  en: yi-ui
+  zh: yi-ui
+version: 0.1.0
+description: A personal design and interaction system for building and evolving tool interfaces.
+descriptionZh: 用于设计、开发和持续演进工具型界面的个人设计与交互系统。
+author:
+  name: junyi
+license: MIT
+homepage: https://github.com/junyi-deep/yi-skills/tree/main/plugins/yi-ui
+repository: https://github.com/junyi-deep/yi-skills
+keywords: [frontend, design-system, interaction, accessibility]
+category: Design
+compatibility:
+  claudeCode: ">=2.1.337"
+  codex: ">=0.153.4"
+  dsh: "0.2.3-alpha.4"
+distribution:
+  claude: true
+  codex: true
+  dsh: true
+components:
+  skills:
+    - path: skills/yi-ui-orchestrator
+      targets: [claude, codex, dsh]
+    - path: skills/yi-ui-style-studio
+      targets: [claude, codex, dsh]
+    - path: skills/yi-ui-project-init
+      targets: [claude, codex, dsh]
+    - path: skills/yi-ui-frontend-builder
+      targets: [claude, codex, dsh]
+    - path: skills/yi-ui-interaction-designer
+      targets: [claude, codex, dsh]
+    - path: skills/yi-ui-style-curator
+      targets: [claude, codex, dsh]
+    - path: skills/yi-ui-design-auditor
+      targets: [claude, codex, dsh]
+    - path: skills/yi-ui-impeccable-bridge
+      targets: [claude, codex, dsh]
+  commands:
+    claude: [commands/init.md, commands/style.md, commands/build.md, commands/evolve.md, commands/audit.md, commands/doctor.md]

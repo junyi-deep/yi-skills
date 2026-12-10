@@ -1,0 +1,17 @@
+{
+  "name": "yi-ui",
+  "description": "A personal design and interaction system for building and evolving tool interfaces.",
+  "version": "0.1.0",
+  "author": {
+    "name": "junyi"
+  },
+  "homepage": "https://github.com/junyi-deep/yi-skills/tree/main/plugins/yi-ui",
+  "repository": "https://github.com/junyi-deep/yi-skills",
+  "license": "MIT",
+  "keywords": [
+    "frontend",
+    "design-system",
+    "interaction",
+    "accessibility"
+  ]
+}

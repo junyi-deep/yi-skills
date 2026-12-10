@@ -1,0 +1,20 @@
+{
+  "name": "yi-skills",
+  "interface": {
+    "displayName": "Junyi's Agent Plugins"
+  },
+  "plugins": [
+    {
+      "name": "yi-ui",
+      "source": {
+        "source": "local",
+        "path": "./plugins/yi-ui"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}

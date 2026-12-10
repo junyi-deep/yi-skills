@@ -1,0 +1,9 @@
+# 仓库指令
+
+这是 Junyi 的个人 Agent 插件市场。按安装与发布边界划分插件，每个插件可以包含多个技能。新技能与已有插件共享同一工作流时放在该插件内，需要独立安装或发布时创建新插件。
+
+- 修改插件身份、版本或分发配置时编辑 `plugins/<id>/agent-plugin.yaml`，然后运行 `pnpm marketplace:build`。平台清单和索引由 Builder 生成。
+- 编写技能时将入口置于 `plugins/<id>/skills/<name>/SKILL.md`，在 description 写清触发场景。用相对链接按需加载资料。改动组件发现方式前核对目标平台规范。
+- 插件开发参阅 [插件开发指南](docs/plugin-development.md)。修改 Schema、平台适配或发布流程时参阅 [市场维护指南](docs/marketplace-development.md) 和 [发布指南](docs/publishing.md)。安装语法和覆盖范围以 [兼容性矩阵](docs/platform-compatibility.md) 为准。
+- 提交前运行 `pnpm typecheck`、`pnpm marketplace:check` 和 `pnpm test`。涉及 Playground 时运行 `pnpm test:browser`；涉及平台安装时运行 `pnpm test:platforms`，使用隔离配置。
+- 若仓库根目录已有 `.codegraph/`，定位或理解代码前先使用 `codegraph_explore` 或 `codegraph explore`。CodeGraph 索引由用户管理。

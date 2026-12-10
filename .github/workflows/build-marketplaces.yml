@@ -1,0 +1,29 @@
+name: Build marketplaces
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm marketplace:build
+      - run: pnpm marketplace:check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marketplace-indexes
+          include-hidden-files: true
+          if-no-files-found: error
+          path: |
+            .claude-plugin/marketplace.json
+            .agents/plugins/marketplace.json
+            dsh-market/index.json

@@ -1,0 +1,26 @@
+schemaVersion: 1
+id: example-plugin
+name: Example Plugin
+version: 0.1.0
+description: Working fixture for exercises against three plugin adapters.
+author:
+  name: junyi
+license: MIT
+keywords: [example]
+category: Developer Tools
+compatibility:
+  claudeCode: '*'
+  codex: '*'
+  dsh: '>=0.2.3-alpha.4 <0.3.0'
+distribution:
+  claude: true
+  codex: true
+  dsh: true
+components:
+  skills:
+    - path: skills/example-workflow
+      targets: [claude, codex, dsh]
+    - path: skills/code-review
+      targets: [claude, codex, dsh]
+  agents:
+    claude: [agents/reviewer.md]

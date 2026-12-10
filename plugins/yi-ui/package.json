@@ -1,0 +1,26 @@
+{
+  "name": "dsh-yi-ui",
+  "version": "0.1.0",
+  "description": "A personal design and interaction system for building and evolving tool interfaces.",
+  "author": "junyi",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dsh/index.js",
+  "files": [
+    "dsh/",
+    "skills/",
+    "references/",
+    "assets/",
+    "scripts/*.py",
+    "scripts/requirements.txt",
+    "schemas/"
+  ],
+  "engines": {
+    "dsh": "0.2.3-alpha.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./dsh/cordis.patch.yml"
+    }
+  }
+}

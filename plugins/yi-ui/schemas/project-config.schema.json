@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "activeStyle": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "styleVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+    },
+    "styleSource": {
+      "enum": [
+        "builtin",
+        "personal",
+        "project"
+      ]
+    },
+    "projectMode": {
+      "enum": [
+        "tool",
+        "content",
+        "marketing"
+      ]
+    },
+    "interactionProfile": {
+      "enum": [
+        "keyboard-first",
+        "balanced",
+        "touch-first"
+      ]
+    },
+    "motionPreference": {
+      "enum": [
+        "system",
+        "reduce",
+        "off"
+      ]
+    }
+  },
+  "required": [
+    "activeStyle",
+    "styleVersion",
+    "styleSource",
+    "projectMode",
+    "interactionProfile",
+    "motionPreference"
+  ]
+}

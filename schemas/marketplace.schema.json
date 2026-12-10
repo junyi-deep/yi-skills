@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "yi-skills generated marketplace indexes",
+  "$defs": {
+    "label": { "type": "string", "minLength": 1 },
+    "pluginPath": { "type": "string", "pattern": "^plugins/[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "relativePluginPath": { "type": "string", "pattern": "^\\./plugins/[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "https": { "type": "string", "pattern": "^https://" },
+    "localized": {
+      "type": "object",
+      "required": ["en", "zh"],
+      "properties": { "en": { "$ref": "#/$defs/label" }, "zh": { "$ref": "#/$defs/label" } },
+      "additionalProperties": false
+    },
+    "claude": {
+      "type": "object",
+      "required": ["name", "owner", "plugins"],
+      "properties": {
+        "name": { "$ref": "#/$defs/label" },
+        "owner": { "type": "object", "required": ["name"], "properties": { "name": { "$ref": "#/$defs/label" } } },
+        "metadata": { "type": "object" },
+        "plugins": { "type": "array", "items": {
+          "type": "object",
+          "required": ["name", "source", "version"],
+          "properties": {
+            "name": { "$ref": "#/$defs/label" },
+            "source": { "$ref": "#/$defs/relativePluginPath" },
+            "version": { "$ref": "#/$defs/label" },
+            "description": { "$ref": "#/$defs/label" },
+            "category": { "$ref": "#/$defs/label" }
+          },
+          "additionalProperties": false
+        } }
+      },
+      "additionalProperties": false
+    },
+    "codex": {
+      "type": "object",
+      "required": ["name", "interface", "plugins"],
+      "properties": {
+        "name": { "$ref": "#/$defs/label" },
+        "interface": { "type": "object", "required": ["displayName"], "properties": { "displayName": { "$ref": "#/$defs/label" } } },
+        "plugins": { "type": "array", "items": {
+          "type": "object",
+          "required": ["name", "source", "policy", "category"],
+          "properties": {
+            "name": { "$ref": "#/$defs/label" },
+            "source": { "type": "object", "required": ["source", "path"], "properties": {
+              "source": { "const": "local" },
+              "path": { "$ref": "#/$defs/relativePluginPath" }
+            }, "additionalProperties": false },
+            "policy": { "type": "object", "required": ["installation", "authentication"], "properties": {
+              "installation": { "const": "AVAILABLE" },
+              "authentication": { "const": "ON_INSTALL" }
+            } },
+            "category": { "$ref": "#/$defs/label" }
+          },
+          "additionalProperties": false
+        } }
+      },
+      "additionalProperties": false
+    },
+    "dsh": {
+      "type": "object",
+      "required": ["format", "title", "plugins"],
+      "properties": {
+        "format": { "const": 1 },
+        "title": { "$ref": "#/$defs/localized" },
+        "description": { "$ref": "#/$defs/localized" },
+        "plugins": { "type": "array", "items": {
+          "type": "object",
+          "required": ["name", "versions"],
+          "properties": {
+            "name": { "$ref": "#/$defs/label" },
+            "title": { "$ref": "#/$defs/localized" },
+            "description": { "$ref": "#/$defs/localized" },
+            "author": { "$ref": "#/$defs/label" },
+            "icon": { "type": "string", "pattern": "^icons/[a-z0-9-]+\\.(png|svg|jpe?g|webp)$" },
+            "homepage": { "$ref": "#/$defs/https" },
+            "repository": { "type": "object", "required": ["url", "directory"], "properties": {
+              "url": { "$ref": "#/$defs/https" },
+              "directory": { "$ref": "#/$defs/pluginPath" }
+            } },
+            "versions": { "type": "array", "minItems": 1, "items": {
+              "type": "object",
+              "required": ["version", "publishTimestamp", "source", "engines"],
+              "properties": {
+                "version": { "$ref": "#/$defs/label" },
+                "publishTimestamp": { "type": "integer", "minimum": 1 },
+                "source": { "type": "object", "required": ["type", "url", "commit", "path"], "properties": {
+                  "type": { "const": "git" },
+                  "url": { "$ref": "#/$defs/https" },
+                  "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+                  "path": { "$ref": "#/$defs/pluginPath" }
+                }, "additionalProperties": false },
+                "engines": { "type": "object", "required": ["dsh"], "properties": { "dsh": { "$ref": "#/$defs/label" } } }
+              }
+            } }
+          },
+          "additionalProperties": false
+        } }
+      },
+      "additionalProperties": false
+    }
+  }
+}
