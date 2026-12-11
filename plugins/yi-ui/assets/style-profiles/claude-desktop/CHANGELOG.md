@@ -1,5 +1,5 @@
-# Changelog
+# 变更记录
 
 ## 1.0.0
 
-Establish the first workspace profile and interaction playground.
+建立首版工作区风格档案和交互预览。

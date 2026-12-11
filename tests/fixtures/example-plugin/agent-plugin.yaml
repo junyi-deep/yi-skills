@@ -1,8 +1,8 @@
 schemaVersion: 1
 id: example-plugin
-name: Example Plugin
+name: 示例插件
 version: 0.1.0
-description: Working fixture for exercises against three plugin adapters.
+description: 用于验证三个插件适配器的测试夹具。
 author:
   name: junyi
 license: MIT

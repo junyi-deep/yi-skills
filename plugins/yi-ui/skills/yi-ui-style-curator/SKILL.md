@@ -1,6 +1,6 @@
 ---
 name: yi-ui-style-curator
-description: 记录用户对 yi-ui 的视觉、布局、排版、组件、交互、动效、密度或可访问性偏好，并发布经确认的 Style Profile 版本。
+description: 记录用户对 yi-ui 的视觉、布局、排版、组件、交互、动效、密度或可访问性偏好，并发布经确认的 风格档案 版本。
 ---
 
 # 风格演进

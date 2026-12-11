@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Review changes to project documentation.
+description: 审查项目文档的改动。
 ---
 
-Read the changed files and report concrete broken paths or commands.
+阅读变更文件，指出具体失效的路径或命令。

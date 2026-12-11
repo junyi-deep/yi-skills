@@ -1,4 +1,4 @@
-name: Validate
+name: 验证
 on:
   pull_request:
   push:
@@ -42,7 +42,7 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Install pinned host CLIs outside the checkout
+      - name: 在工作区外安装指定版本的平台命令行工具
         run: |
           npm install --prefix "$RUNNER_TEMP/yi-hosts" --registry https://registry.npmjs.org --ignore-scripts @anthropic-ai/claude-code@2.1.337 @openai/codex@0.153.4 @deepseek-ai/dsh@0.2.3-alpha.4
           npm rebuild --prefix "$RUNNER_TEMP/yi-hosts" --ignore-scripts=false @anthropic-ai/claude-code

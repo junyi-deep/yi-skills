@@ -1,4 +1,4 @@
-"""Manage yi-ui styles and project context independently of the host agent."""
+"""管理 yi-ui 风格档案和项目设计配置。"""
 import argparse
 from datetime import date
 import difflib
@@ -18,7 +18,14 @@ from yaml.constructor import ConstructorError
 
 PLUGIN = Path(__file__).resolve().parents[1]
 BUILTIN = PLUGIN / "assets" / "style-profiles"
-PROFILE_FILES = ("style.yaml", "DESIGN.md", "tokens.css", "layout.md", "interaction.md", "motion.md", "anti-patterns.md")
+PROFILE_DOCUMENTS = {
+    "DESIGN.md": "设计说明",
+    "layout.md": "布局规则",
+    "interaction.md": "交互规则",
+    "motion.md": "动效规则",
+    "anti-patterns.md": "常见偏离",
+}
+PROFILE_FILES = ("style.yaml", "tokens.css", *PROFILE_DOCUMENTS)
 ID = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 SOURCES = ("project", "personal", "builtin")
@@ -33,7 +40,7 @@ class ProfileLoader(yaml.SafeLoader):
         mapping = {}
         for key, value in pairs:
             if not isinstance(key, str) or key in mapping:
-                raise ConstructorError(None, None, f"Expected a unique string key, got {key!r}", node.start_mark)
+                raise ConstructorError(None, None, f"键必须是唯一的字符串，当前为 {key!r}", node.start_mark)
             mapping[key] = value
         return mapping
 
@@ -46,7 +53,7 @@ ProfileLoader.yaml_implicit_resolvers = {
 def read_yaml(path):
     content = path.read_text(encoding="utf-8")
     if any(isinstance(event, yaml.AliasEvent) for event in yaml.parse(content)):
-        raise ValueError(f"{path}: YAML aliases are unsupported")
+        raise ValueError(f"{path}: YAML 不支持别名")
     return yaml.load(content, Loader=ProfileLoader)
 
 def read_json(path):
@@ -101,7 +108,7 @@ def declarations(block, path):
             continue
         match = re.fullmatch(r"\s*(--yi-[a-z][a-z0-9-]*|color-scheme)\s*:\s*(\S.*?)\s*", declaration, re.S)
         if not match or match[1] in result:
-            raise ValueError(f"{path}: invalid or duplicate CSS declaration: {declaration.strip()}")
+            raise ValueError(f"{path}: CSS 声明无效或重复: {declaration.strip()}")
         result[match[1]] = match[2]
     return result
 
@@ -109,17 +116,17 @@ def validate_profile(directory):
     for name in PROFILE_FILES:
         item = directory / name
         if item.is_symlink() or not item.is_file():
-            raise ValueError(f"{item}: expected a regular profile file")
+            raise ValueError(f"{item}: 风格档案必须为普通文件")
         if name != "tokens.css" and not item.read_text(encoding="utf-8").strip():
-            raise ValueError(f"{item}: empty profile file")
+            raise ValueError(f"{item}: 风格档案文件为空")
     file = directory / "style.yaml"
     data = read_yaml(file)
     validate_schema(data, "style-profile", file)
     if data["createdAt"] > data["updatedAt"]:
-        raise ValueError(f"{file}: updatedAt predates creation")
+        raise ValueError(f"{file}: updatedAt 早于创建日期")
     changes = [item["version"] for item in data["changelog"]]
     if len(set(changes)) != len(changes) or data["version"] not in changes:
-        raise ValueError(f"{file}: changelog needs a unique entry for {data['version']}")
+        raise ValueError(f"{file}: 变更记录必须包含唯一的 {data['version']} 版本条目")
     css_path = directory / "tokens.css"
     css = re.sub(r"/\*[\s\S]*?\*/", "", css_path.read_text(encoding="utf-8"))
     root_pattern = r":root\s*\{([^{}]*)\}"
@@ -127,20 +134,20 @@ def validate_profile(directory):
     for name, pattern in (("light", root_pattern), ("dark", dark_pattern)):
         blocks = re.findall(pattern, css)
         if len(blocks) > 1:
-            raise ValueError(f"{css_path}: duplicate {name} token block")
+            raise ValueError(f"{css_path}: {name} 主题的变量声明块重复")
         colors = data.get("colors", {}).get(name, {})
         if "extends" not in data and not THEME_ROLES <= colors.keys():
-            raise ValueError(f"{file}: {name} requires all semantic theme colors")
+            raise ValueError(f"{file}: {name} 主题缺少必需的语义色值")
         tokens = data.get("tokens", {}) if name == "light" else {}
         expected = {f"--yi-{key}": value for key, value in (colors | tokens).items()}
         if not colors.keys().isdisjoint(tokens):
-            raise ValueError(f"{file}: color names and shared token names must be distinct")
+            raise ValueError(f"{file}: 颜色名称与共享设计变量的名称必须各自唯一")
         actual = declarations(blocks[0], css_path) if blocks else {}
         scheme = actual.pop("color-scheme", name)
         if scheme != name or actual != expected:
-            raise ValueError(f"{css_path}: {name} CSS values differ from style.yaml")
+            raise ValueError(f"{css_path}: {name} 主题的 CSS 值与 style.yaml 不一致")
     if re.sub(root_pattern + "|" + dark_pattern, "", css).strip():
-        raise ValueError(f"{css_path}: use only the two documented theme selectors")
+        raise ValueError(f"{css_path}: 请使用文档规定的两个主题选择器")
     return data
 
 class Library:
@@ -149,7 +156,7 @@ class Library:
         self.state = self.project / ".yi-ui"
         self.home = home.resolve()
         if self.home.is_relative_to(PLUGIN):
-            raise ValueError("YI_UI_HOME must be outside the plugin installation")
+            raise ValueError("YI_UI_HOME 必须位于插件安装目录之外")
         self.roots = {"builtin": BUILTIN, "personal": self.home / "styles", "project": self.state / "styles"}
 
     def config_path(self, scope):
@@ -157,7 +164,7 @@ class Library:
 
     def ensure_external_project(self):
         if self.project.is_relative_to(PLUGIN) or self.state.resolve().is_relative_to(PLUGIN):
-            raise ValueError("Choose a project outside the plugin installation")
+            raise ValueError("请选择插件安装目录之外的项目")
 
     def config(self, scope, required=False):
         path = self.config_path(scope)
@@ -175,7 +182,7 @@ class Library:
     def resolve(self, identifier, *, parent_sources=SOURCES):
         match = re.fullmatch(rf"(?:(project|personal|builtin):)?({ID})(?:@({VERSION}))?", identifier)
         if not match or len(match[2]) > 64:
-            raise ValueError(f"Invalid style identifier: {identifier}")
+            raise ValueError(f"风格档案标识无效: {identifier}")
         source, style_id, version = match.groups()
         for scope in (source,) if source else parent_sources:
             path = self.roots[scope] / style_id
@@ -192,15 +199,15 @@ class Library:
             for candidate in candidates:
                 profile = validate_profile(candidate)
                 if profile["id"] != style_id or (scope != "builtin" and profile["version"] != candidate.name):
-                    raise ValueError(f"{candidate}: wrong profile ID or version")
+                    raise ValueError(f"{candidate}: 风格档案 ID 或版本不匹配")
                 if version is None or profile["version"] == version:
                     return scope, candidate, profile
-        raise ValueError(f"Style not found: {identifier}")
+        raise ValueError(f"未找到风格档案: {identifier}")
 
     def inherited(self, entry, chain=()):
         scope, directory, data = entry
         if directory in chain:
-            raise ValueError(f"Inheritance cycle at {directory}")
+            raise ValueError(f"风格档案 {directory} 存在循环继承")
         parent = data.get("extends")
         if not parent:
             return data, [entry]
@@ -208,7 +215,7 @@ class Library:
         scopes = SOURCES[SOURCES.index(scope):]
         parent_scope = parent.get("source")
         if parent_scope is not None and parent_scope not in scopes:
-            raise ValueError(f"A {scope} profile cannot inherit from a {parent_scope} profile")
+            raise ValueError(f"来源为 {scope} 的档案无法继承来源为 {parent_scope} 的档案")
         parent_reference = (f"{parent_scope}:" if parent_scope else "") + f"{parent['id']}@{parent['version']}"
         ancestor = self.resolve(parent_reference, parent_sources=scopes)
         values, sources = self.inherited(ancestor, (*chain, directory))
@@ -224,7 +231,7 @@ class Library:
             values = read_yaml(overrides)
             allowed = {"layout", "density", "interaction", "motion", "responsive"}
             if not isinstance(values, dict) or not values.keys() <= allowed or not all(isinstance(v, dict) for v in values.values()):
-                raise ValueError(f"{overrides}: may only override {', '.join(sorted(allowed))}")
+                raise ValueError(f"{overrides}: 仅可覆盖 {', '.join(sorted(allowed))}")
             merged = merge(merged, values)
         return {"config": config, "profile": merged, "resources": [str(path) for _, path, _ in trace]}
 
@@ -240,9 +247,9 @@ class Library:
             self.ensure_external_project()
         source, path, profile = self.resolve(identifier)
         if source == "personal" and profile["id"] in self.archived():
-            raise ValueError("Restore the archived style before activation")
+            raise ValueError("请先恢复已归档风格，再将其设为当前风格")
         if scope == "personal" and source == "project":
-            raise ValueError("Personal activation needs a personal or built-in style")
+            raise ValueError("个人配置只能激活个人或内置风格")
         self.inherited((source, path, profile))
         config = self.config(scope) or PROJECT_OPTIONS
         config = config | {"activeStyle": profile["id"], "styleVersion": profile["version"], "styleSource": source}
@@ -254,9 +261,9 @@ class Library:
         style_dir = self.roots["personal"] / data["id"]
         existing = [item.name for item in style_dir.iterdir() if item.is_dir() and re.fullmatch(VERSION, item.name)] if style_dir.is_dir() else []
         if update and (not existing or version_key(data["version"]) <= max(map(version_key, existing))):
-            raise ValueError("Update requires an existing personal style and a higher version")
+            raise ValueError("更新个人风格时，档案必须已存在且版本号必须递增")
         if existing and not update:
-            raise ValueError("The style exists, use update with a higher version")
+            raise ValueError("该风格已存在，请提高版本号并执行 update")
         self.inherited(("personal", source.resolve(), data))
         return save_profile(style_dir / data["version"], profile_files(source))
 
@@ -267,13 +274,13 @@ def profile_files(directory, *, vendored=False):
         data["extends"]["source"] = "project"
         payload["style.yaml"] = yaml.safe_dump(data, sort_keys=False, allow_unicode=True).encode("utf-8")
     changes = data["changelog"]
-    changelog = "# Changelog\n\n" + "\n\n".join(f"## {change['version']}\n\n{change['summary']}" for change in changes) + "\n"
+    changelog = "# 变更记录\n\n" + "\n\n".join(f"## {change['version']}\n\n{change['summary']}" for change in changes) + "\n"
     payload["CHANGELOG.md"] = changelog.encode("utf-8")
     return payload
 
 def save_profile(target, payload):
     if target.exists() or target.is_symlink():
-        raise FileExistsError(f"{target}: destination already exists")
+        raise FileExistsError(f"{target}: 目标路径已存在")
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as stage:
         profile = Path(stage) / "profile"
@@ -285,23 +292,21 @@ def save_profile(target, payload):
 
 def clone(library, identifier, new_id, target):
     if not re.fullmatch(ID, new_id) or len(new_id) > 64:
-        raise ValueError("Invalid derivative ID")
+        raise ValueError("派生档案 ID 无效")
     source, _, parent = library.resolve(identifier)
     if parent["id"] == new_id:
-        raise ValueError("Use a distinct ID for a derivative")
+        raise ValueError("请为派生档案使用新的 ID")
     now = date.today().isoformat()
     derivative = {
-        "id": new_id, "name": new_id, "description": f"Derived from {parent['name']}",
+        "id": new_id, "name": new_id, "description": f"派生自 {parent['name']}",
         "version": "1.0.0", "status": "draft", "extends": {"id": parent["id"], "version": parent["version"], "source": source},
-        "createdAt": now, "updatedAt": now, "changelog": [{"version": "1.0.0", "summary": "Create derivative."}],
+        "createdAt": now, "updatedAt": now, "changelog": [{"version": "1.0.0", "summary": "创建派生档案。"}],
     }
     with tempfile.TemporaryDirectory() as stage:
         staging = Path(stage)
-        for name in PROFILE_FILES[1:]:
-            if name == "tokens.css":
-                (staging / name).write_text("/* Inherits the parent tokens. */\n", encoding="utf-8")
-            else:
-                (staging / name).write_text(f"# {name.removesuffix('.md')}\n\nInherits {parent['id']}@{parent['version']} unless overridden.\n", encoding="utf-8")
+        (staging / "tokens.css").write_text("/* 继承父档案的设计变量。 */\n", encoding="utf-8")
+        for name, title in PROFILE_DOCUMENTS.items():
+            (staging / name).write_text(f"# {title}\n\n默认沿用 {parent['id']}@{parent['version']} 的规则，可在此记录覆盖项。\n", encoding="utf-8")
         (staging / "style.yaml").write_text(yaml.safe_dump(derivative, sort_keys=False, allow_unicode=True), encoding="utf-8")
         validate_profile(staging)
         return save_profile(target, profile_files(staging))
@@ -352,7 +357,7 @@ def init_project(library, style):
     if existing and style:
         scope, _, profile = library.resolve(style)
         if (scope, profile["id"], profile["version"]) != (existing["styleSource"], existing["activeStyle"], existing["styleVersion"]):
-            raise ValueError("This project already has an active style. To switch, use style activate.")
+            raise ValueError("项目已有生效的风格。请使用 style activate 切换。")
     if not existing:
         current = library.selection()
         reference = style or f"{current['styleSource']}:{current['activeStyle']}@{current['styleVersion']}"
@@ -362,10 +367,10 @@ def init_project(library, style):
         write_new(library.config_path("project"), json_text(config))
     resolved = library.project_resolution(required=True)
     generated = []
-    if write_new(library.project / "PRODUCT.md", f"# {library.project.name}\n\nDocument the product's users and core tasks here.\n"):
+    if write_new(library.project / "PRODUCT.md", f"# {library.project.name}\n\n在此记录产品用户及其核心任务。\n"):
         generated.append("PRODUCT.md")
     design = resolved["profile"]
-    design_doc = f"# Design\n\nStyle seed: {design['name']} {design['version']}.\n\n" + design["description"] + "\n"
+    design_doc = f"# 设计说明\n\n初始风格为 {design['name']} {design['version']}。\n\n" + design["description"] + "\n"
     if write_new(library.project / "DESIGN.md", design_doc):
         generated.append("DESIGN.md")
     if greenfield:
@@ -388,7 +393,7 @@ def style_action(args, library):
         return library.inherited(library.resolve(args.reference))[0]
     if action == "compare":
         left, right = [json_text(library.inherited(library.resolve(identifier))[0]).splitlines() for identifier in (args.left, args.right)]
-        return "\n".join(difflib.unified_diff(left, right, args.left, args.right, lineterm="")) or "Profiles match."
+        return "\n".join(difflib.unified_diff(left, right, args.left, args.right, lineterm="")) or "风格档案一致。"
     if action == "activate":
         return library.activate(args.reference, args.scope)
     if action in ("create", "update"):
@@ -414,7 +419,7 @@ def style_action(args, library):
             if target.is_symlink() or not target.is_dir() or any(
                 not (target / file).is_file() or (target / file).read_bytes() != payload[file] for file in PROFILE_FILES
             ):
-                raise ValueError(f"{target}: existing profile differs from the vendored version")
+                raise ValueError(f"{target}: 项目已有的档案与待复制版本不同")
         else:
             pending.append((target, payload))
     return [save_profile(target, payload) for target, payload in pending]
@@ -427,11 +432,11 @@ def feedback_action(args, library):
         return [read_json(path) for path in sorted(directory.glob("*.json"))]
     if args.action == "add":
         if not args.text.strip():
-            raise ValueError("Feedback must include the user's observation")
+            raise ValueError("请填写用户的具体反馈")
         entry = {"id": uuid.uuid4().hex, "category": args.category, "text": args.text, "status": "candidate", "createdAt": date.today().isoformat()}
     else:
         if not re.fullmatch(r"[0-9a-f]{32}", args.id):
-            raise ValueError("Invalid feedback ID")
+            raise ValueError("反馈 ID 无效")
         entry = read_json(directory / f"{args.id}.json")
         entry.update(status=args.status, updatedAt=date.today().isoformat())
     write_atomic(directory / f"{entry['id']}.json", json_text(entry))
@@ -451,7 +456,7 @@ def run(args):
 
 def parser():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--project", default=".", help="target project directory")
+    cli.add_argument("--project", default=".", help="目标项目目录")
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor")
 

@@ -2,6 +2,7 @@
 
 这是 Junyi 的个人 Agent 插件市场。按安装与发布边界划分插件，每个插件可以包含多个技能。新技能与已有插件共享同一工作流时放在该插件内，需要独立安装或发布时创建新插件。
 
+- 项目自述、文档、插件说明、界面文案和面向用户的命令行提示统一使用简体中文。平台名称、命令、路径和协议字段沿用各自规范。
 - 修改插件身份、版本或分发配置时编辑 `plugins/<id>/agent-plugin.yaml`，然后运行 `pnpm marketplace:build`。平台清单和索引由 Builder 生成。
 - 编写技能时将入口置于 `plugins/<id>/skills/<name>/SKILL.md`，在 description 写清触发场景。用相对链接按需加载资料。改动组件发现方式前核对目标平台规范。
 - 插件开发参阅 [插件开发指南](docs/plugin-development.md)。修改 Schema、平台适配或发布流程时参阅 [市场维护指南](docs/marketplace-development.md) 和 [发布指南](docs/publishing.md)。安装语法和覆盖范围以 [兼容性矩阵](docs/platform-compatibility.md) 为准。

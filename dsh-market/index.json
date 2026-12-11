@@ -1,12 +1,12 @@
 {
   "format": 1,
   "title": {
-    "en": "Junyi's Agent Plugins",
-    "zh": "Junyi 的 Agent 插件"
+    "en": "Junyi 的智能体插件",
+    "zh": "Junyi 的智能体插件"
   },
   "description": {
-    "en": "A personal collection of agent skills and plugins.",
-    "zh": "Junyi 的个人 Agent 技能和插件集合。"
+    "en": "Junyi 的个人智能体技能和插件集合。",
+    "zh": "Junyi 的个人智能体技能和插件集合。"
   },
   "plugins": []
 }

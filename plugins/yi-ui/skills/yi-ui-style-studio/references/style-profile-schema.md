@@ -1,4 +1,4 @@
-# Style Profile Schema
+# 风格档案格式
 
 [JSON Schema](../../../schemas/style-profile.schema.json) 定义结构。档案目录包含 `style.yaml`、`DESIGN.md`、`tokens.css`、`layout.md`、`interaction.md`、`motion.md`、`anti-patterns.md`。根档案提供完整语义 Token 和设计规则。派生档案也保留这套文件结构，以便预览和审查。
 

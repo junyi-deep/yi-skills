@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Check a documentation-only diff for broken relative links.
+description: 检查文档改动中失效的相对链接。
 ---
 
-Resolve changed relative Markdown links from their containing file and report the missing targets.
+以各 Markdown 文件所在目录为基准解析改动的相对链接，并指出缺失的目标。

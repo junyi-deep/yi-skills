@@ -46,7 +46,7 @@ class StyleWorkflow(unittest.TestCase):
         custom.write_text("density:\n  default: compact\n", encoding="utf-8")
         self.assertEqual(self.cli("project", "resolve")["profile"]["density"]["default"], "compact")
         custom.write_text("version: 2.0.0\n", encoding="utf-8")
-        self.cli("project", "validate", fail="may only override")
+        self.cli("project", "validate", fail="仅可覆盖")
 
     def test_empty_project_receives_the_versioned_tokens_and_component_directory(self):
         result = self.cli("project", "init")
@@ -62,7 +62,7 @@ class StyleWorkflow(unittest.TestCase):
         self.cli("style", "create", draft)
         self.assertEqual(self.cli("style", "show", "compact")["colors"]["light"]["accent"], "#225943")
         self.cli("style", "activate", "personal:compact@1.0.0")
-        self.cli("project", "init", "--style", "builtin:claude-desktop", fail="use style activate")
+        self.cli("project", "init", "--style", "builtin:claude-desktop", fail="style activate")
         data = yaml.safe_load((draft / "style.yaml").read_text())
         data["version"] = "1.1.0"
         data["density"] = {"default": "compact"}
@@ -80,7 +80,7 @@ class StyleWorkflow(unittest.TestCase):
             self.assertTrue(Path(resource).is_relative_to(self.project.resolve() / ".yi-ui/styles"))
         self.cli("style", "archive", "compact")
         self.assertNotIn("personal:compact", self.cli("style", "list"))
-        self.cli("style", "activate", "personal:compact", fail="archived")
+        self.cli("style", "activate", "personal:compact", fail="已归档风格")
         self.cli("style", "restore", "compact")
         self.assertIn("personal:compact", self.cli("style", "list"))
 

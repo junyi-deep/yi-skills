@@ -26,7 +26,7 @@ export function generate(root: string, release?: ReleaseSource) {
   const codex = plugins.filter(plugin => plugin.metadata.distribution.codex)
   const dsh = plugins.filter(plugin => plugin.metadata.distribution.dsh)
   const packages = dsh.map(packageName)
-  if (new Set(packages).size !== packages.length) throw new Error('Duplicate DSH package name')
+  if (new Set(packages).size !== packages.length) throw new Error('DSH 插件包名称重复')
   const files = new Map<string, string | Buffer>()
   for (const plugin of plugins) {
     const { metadata } = plugin
@@ -46,8 +46,8 @@ export function generate(root: string, release?: ReleaseSource) {
       if (metadata.dsh?.icon) {
         const icon = resolveInside(plugin.root, metadata.dsh.icon)
         const extension = extname(icon)
-        if (!['.png', '.svg', '.jpg', '.jpeg', '.webp'].includes(extension)) throw new Error(`Invalid DSH icon: ${icon}`)
-        if (extension !== extname(metadata.dsh.icon)) throw new Error(`Icon extension mismatch: ${icon}`)
+        if (!['.png', '.svg', '.jpg', '.jpeg', '.webp'].includes(extension)) throw new Error(`DSH 图标无效: ${icon}`)
+        if (extension !== extname(metadata.dsh.icon)) throw new Error(`图标扩展名不匹配: ${icon}`)
         if (release?.versions.has(metadata.id)) files.set(`dsh-market/icons/${metadata.id}${extension}`, readFileSync(icon))
       }
     }
@@ -79,11 +79,11 @@ function validateImplicitFiles({ root, metadata }: LoadedPlugin) {
   ] as const
   for (const [enabled, file, declared] of defaults) {
     if (enabled && existsSync(join(root, file)) && !declared) {
-      throw new Error(`${metadata.id}: declare automatically discovered ${file}`)
+      throw new Error(`${metadata.id}: 请声明自动发现的文件 ${file}`)
     }
     if (enabled && file === 'hooks/hooks.json' && distribution.claude && distribution.codex &&
         existsSync(join(root, file)) && components.hooks?.codex === file) {
-      throw new Error(`${metadata.id}: use separate Claude and Codex hooks files`)
+      throw new Error(`${metadata.id}: 请为 Claude 和 Codex 分别使用独立的钩子文件`)
     }
   }
 }
@@ -97,9 +97,9 @@ export function writeOutputs(root: string, files: GeneratedFiles) {
     for (const part of file.split('/')) {
       current = join(current, part)
       const entry = lstatSync(current, { throwIfNoEntry: false })
-      if (entry?.isSymbolicLink()) throw new Error(`Generated path contains a symbolic link: ${current}`)
+      if (entry?.isSymbolicLink()) throw new Error(`生成路径含有符号链接: ${current}`)
       if (entry && (current === join(root, file) ? !entry.isFile() : !entry.isDirectory())) {
-        throw new Error(`Generated path has the wrong type: ${current}`)
+        throw new Error(`生成路径的类型不符: ${current}`)
       }
     }
   }
@@ -118,5 +118,5 @@ export function checkOutputs(root: string, files: GeneratedFiles) {
       return true
     }
   }).map(([path]) => path)
-  if (stale.length) throw new Error(`Missing or stale generated files. Run pnpm marketplace:build.\n${stale.join('\n')}`)
+  if (stale.length) throw new Error(`生成文件缺失或已过期。请运行 pnpm marketplace:build。\n${stale.join('\n')}`)
 }

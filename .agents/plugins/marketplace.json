@@ -1,7 +1,7 @@
 {
   "name": "yi-skills",
   "interface": {
-    "displayName": "Junyi's Agent Plugins"
+    "displayName": "Junyi 的智能体插件"
   },
   "plugins": [
     {

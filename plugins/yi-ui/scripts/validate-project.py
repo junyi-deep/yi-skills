@@ -7,7 +7,7 @@ import yaml
 
 from yi_ui import Library
 
-parser = argparse.ArgumentParser(description="Validate a yi-ui project configuration and profile ancestry.")
+parser = argparse.ArgumentParser(description="校验 yi-ui 项目配置及风格继承关系。")
 parser.add_argument("directory", type=Path)
 try:
     root = parser.parse_args().directory
@@ -16,7 +16,7 @@ try:
     for name in ("PRODUCT.md", "DESIGN.md"):
         path = root / name
         if not path.read_text(encoding="utf-8").strip():
-            raise ValueError(f"{path}: expected nonempty project guidance")
+            raise ValueError(f"{path}: 项目说明文件为空")
 except (OSError, ValueError, yaml.YAMLError) as error:
     sys.exit(str(error))
-print(f"Validated project using {result['profile']['id']}@{result['profile']['version']}")
+print(f"项目已通过校验，使用风格 {result['profile']['id']}@{result['profile']['version']}")

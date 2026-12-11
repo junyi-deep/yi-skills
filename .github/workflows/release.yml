@@ -1,4 +1,4 @@
-name: Release marketplace plugins
+name: 发布市场插件
 on:
   push:
     tags: ['*@*']
@@ -35,7 +35,7 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
-      - name: Build pinned release
+      - name: 生成固定到提交的发布产物
         run: >
           pnpm marketplace:release --tag "$GITHUB_REF_NAME"
           --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
@@ -44,7 +44,7 @@ jobs:
           name: release-marketplaces
           path: dist/release
           include-hidden-files: true
-      - name: Publish DSH to npm if enabled
+      - name: 按配置发布 DSH 插件包到 npm
         if: vars.PUBLISH_DSH_NPM == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -54,7 +54,7 @@ jobs:
             npm publish "./$package" --access public --ignore-scripts
           fi
       - uses: actions/configure-pages@v5
-      - name: Prepare the Pages directory
+      - name: 准备 Pages 发布目录
         run: |
           mkdir -p dist/pages
           cp -R dist/release/dsh-market dist/pages/
@@ -63,7 +63,7 @@ jobs:
           path: dist/pages
       - uses: actions/deploy-pages@v4
         id: pages
-      - name: Publish GitHub Release
+      - name: 创建 GitHub 发布版本
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

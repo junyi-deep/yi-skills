@@ -1,4 +1,4 @@
-# Claude Desktop Inspired Tool UI
+# 受 Claude Desktop 启发的工具界面风格
 
 工具工作区采用暖色底、细边框与低饱和度绿色强调。设计参考来自 Claude Desktop 的工作区语气和交互布局，色值、比例、排版和组件为 yi-ui 自定义。浅色、深色均以 [语义 Token](tokens.css) 为准。
 

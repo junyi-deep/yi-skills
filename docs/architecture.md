@@ -7,7 +7,7 @@ Builder 读取 Zod 验证后的元数据，为 Claude、Codex 和 DSH 生成各�
 ```text
 marketplace.yaml + plugins/<id>/agent-plugin.yaml + skills/
                            |
-                  marketplace-builder
+                  市场生成工具
                     /      |      \
                 Claude   Codex    DSH
 ```

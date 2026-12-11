@@ -14,11 +14,11 @@ export function configFile(root: string, path: string): unknown {
 export function claudeManifest({ root, metadata }: LoadedPlugin) {
   const { components } = metadata
   for (const path of components.commands?.claude ?? []) {
-    if (!path.endsWith('.md')) throw new Error(`Invalid Claude command path: ${path}`)
+    if (!path.endsWith('.md')) throw new Error(`Claude 命令路径无效: ${path}`)
     z.object({ description: z.string().min(1) }).parse(frontmatter(resolveInside(root, path)))
   }
   for (const path of components.agents?.claude ?? []) {
-    if (!path.endsWith('.md')) throw new Error(`Invalid Claude agent path: ${path}`)
+    if (!path.endsWith('.md')) throw new Error(`Claude 子智能体路径无效: ${path}`)
     z.object({ name: z.string().min(1), description: z.string().min(1) }).parse(frontmatter(resolveInside(root, path)))
   }
   if (components.hooks?.claude) hookConfig.parse(configFile(root, components.hooks.claude))

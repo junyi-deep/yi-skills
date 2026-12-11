@@ -1,4 +1,4 @@
-name: Build marketplaces
+name: 构建插件市场
 on:
   workflow_dispatch:
 

@@ -2,12 +2,17 @@ const byId = (id) => document.getElementById(id);
 const root = document.documentElement;
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const layouts = new Map([
-  ['Conversation', ['conversation', 'Thread and composer', 'Conversation keeps the thread and composer on one reading axis.']],
-  ['Master detail', ['master-detail', 'List and detail panel', 'Master detail keeps the selected record alongside its list.']],
-  ['Settings', ['settings', 'Grouped configuration', 'Settings groups related preferences into a vertical reading order.']],
+  ['conversation', ['对话', '消息与输入框', '对话和输入框沿同一阅读轴排列。']],
+  ['master-detail', ['列表与详情', '列表与详情面板', '所选记录的详情显示在列表旁。']],
+  ['settings', ['设置', '分组配置', '相关设置分组后按顺序纵向排列。']],
+]);
+const legacyLayoutIds = new Map([
+  ['Conversation', 'conversation'],
+  ['Master detail', 'master-detail'],
+  ['Settings', 'settings'],
 ]);
 const sections = [...document.querySelectorAll('.rail a[href^="#"]:not(.brand)')];
-const defaults = { name: 'Research workspace', layout: 'Conversation', restore: true };
+const defaults = { name: '研究工作区', layout: 'conversation', restore: true };
 const configKey = 'yi-ui-playground';
 let preferences = {};
 try {
@@ -35,7 +40,7 @@ function toast(message) {
 }
 
 function drawPalette() {
-  const roles = [['Canvas', 'canvas'], ['Panel', 'panel'], ['Text', 'ink'], ['Accent', 'accent'], ['Danger', 'danger']];
+  const roles = [['背景', 'canvas'], ['面板', 'panel'], ['正文', 'ink'], ['强调色', 'accent'], ['警示色', 'danger']];
   const computed = getComputedStyle(root);
   const buttons = roles.map(([name, role]) => {
     const value = computed.getPropertyValue('--yi-' + role).trim().toUpperCase();
@@ -43,7 +48,7 @@ function drawPalette() {
     button.type = 'button';
     button.className = 'swatch';
     button.style.setProperty('--swatch', value);
-    button.setAttribute('aria-label', 'Copy ' + name + ' color ' + value);
+    button.setAttribute('aria-label', `复制${name}色值 ${value}`);
     const tile = document.createElement('span');
     tile.setAttribute('aria-hidden', 'true');
     const label = document.createElement('span');
@@ -54,9 +59,9 @@ function drawPalette() {
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(value);
-        toast('Copied ' + value);
+        toast(`已复制 ${value}`);
       } catch {
-        toast(value + ' · Select the value to copy.');
+        toast(`请选中并复制 ${value}`);
       }
     });
     return button;
@@ -106,10 +111,10 @@ let active = -1;
 let visible = [];
 let selectedLayout = defaults.layout;
 
-function updatePreview(value) {
-  const [mode, summary, explanation] = layouts.get(value);
+function updatePreview(mode) {
+  const [label, summary, explanation] = layouts.get(mode);
   byId('diagram').dataset.layout = mode;
-  byId('layout-summary').textContent = value + ' · ' + summary;
+  byId('layout-summary').textContent = label + ' · ' + summary;
   byId('help-text').textContent = explanation;
 }
 
@@ -129,7 +134,7 @@ function setActive(index) {
 
 function selectLayout(value) {
   selectedLayout = value;
-  layout.value = value;
+  layout.value = layouts.get(value)[0];
   layout.removeAttribute('aria-invalid');
   layout.removeAttribute('aria-describedby');
   byId('layout-error').hidden = true;
@@ -138,13 +143,13 @@ function selectLayout(value) {
 }
 
 function showOptions(query = '') {
-  visible = [...layouts.keys()].filter((value) => value.toLowerCase().includes(query.trim().toLowerCase()));
+  visible = [...layouts.keys()].filter((value) => layouts.get(value)[0].includes(query.trim()));
   const options = visible.map((value, index) => {
     const option = document.createElement('li');
     option.id = 'layout-option-' + index;
     option.setAttribute('role', 'option');
     option.setAttribute('aria-selected', String(value === selectedLayout));
-    option.textContent = value;
+    option.textContent = layouts.get(value)[0];
     option.addEventListener('mousedown', (event) => event.preventDefault());
     option.addEventListener('click', () => selectLayout(value));
     return option;
@@ -153,7 +158,7 @@ function showOptions(query = '') {
     const empty = document.createElement('li');
     empty.className = 'no-results';
     empty.setAttribute('role', 'presentation');
-    empty.textContent = 'No matching layouts';
+    empty.textContent = '没有匹配的布局';
     options.push(empty);
   }
   listbox.replaceChildren(...options);
@@ -167,6 +172,7 @@ layout.addEventListener('click', () => { if (listbox.hidden) showOptions(); });
 layout.addEventListener('input', () => showOptions(layout.value));
 layout.addEventListener('blur', closeOptions);
 layout.addEventListener('keydown', (event) => {
+  if (event.isComposing) return;
   if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
     event.preventDefault();
     if (listbox.hidden) showOptions();
@@ -184,23 +190,26 @@ layout.addEventListener('keydown', (event) => {
 function loadWorkspace(workspace) {
   byId('workspace-name').value = workspace.name;
   byId('restore-view').checked = workspace.restore;
-  selectLayout(layouts.has(workspace.layout) ? workspace.layout : defaults.layout);
+  const mode = layouts.has(workspace.layout) ? workspace.layout : legacyLayoutIds.get(workspace.layout);
+  selectLayout(mode ?? defaults.layout);
 }
 loadWorkspace({ ...defaults, ...preferences.workspace });
 
 byId('workspace-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  if (!layouts.has(layout.value)) {
+  const entry = [...layouts].find(([, [label]]) => label === layout.value.trim());
+  if (!entry) {
     byId('layout-error').hidden = false;
     layout.setAttribute('aria-invalid', 'true');
     layout.setAttribute('aria-describedby', 'layout-error');
     layout.focus();
     return;
   }
-  selectLayout(layout.value);
-  const workspace = { name: byId('workspace-name').value.trim(), layout: layout.value, restore: byId('restore-view').checked };
+  const [mode] = entry;
+  selectLayout(mode);
+  const workspace = { name: byId('workspace-name').value.trim(), layout: mode, restore: byId('restore-view').checked };
   const saved = savePreference({ workspace });
-  byId('save-status').textContent = saved ? 'Saved in this browser' : 'Saved for this session';
+  byId('save-status').textContent = saved ? '已保存到此浏览器' : '已保存到本次会话';
 });
 
 byId('reset-open').addEventListener('click', () => {
@@ -212,11 +221,11 @@ byId('reset-dialog').addEventListener('close', (event) => {
     loadWorkspace(defaults);
     savePreference({ workspace: defaults });
     byId('save-status').textContent = '';
-    toast('Workspace settings reset');
+    toast('工作区设置已重置');
   }
 });
 for (const button of document.querySelectorAll('.sample-button')) {
-  button.addEventListener('click', () => toast(button.textContent + ' activated'));
+  button.addEventListener('click', () => toast(`已执行${button.textContent}`));
 }
 byId('example-input').addEventListener('input', (event) => {
   const input = event.currentTarget;
@@ -234,7 +243,7 @@ function drawSectionLinks(target, query = '') {
     return copy;
   });
   target.replaceChildren(...links);
-  if (!links.length) target.textContent = 'No matching sections.';
+  if (!links.length) target.textContent = '没有匹配的章节。';
 }
 function updateCurrentSection() {
   const current = location.hash || '#workspace';
@@ -256,6 +265,7 @@ function showCommands() {
 byId('open-commands').addEventListener('click', showCommands);
 byId('command-search').addEventListener('input', (event) => drawSectionLinks(byId('command-results'), event.currentTarget.value));
 byId('command-search').addEventListener('keydown', (event) => {
+  if (event.isComposing) return;
   if (event.key === 'ArrowDown') {
     event.preventDefault();
     byId('command-results').querySelector('a')?.focus();
@@ -274,11 +284,11 @@ function simulateRequest(fail) {
   const status = byId('request-status');
   controls.forEach((button) => { button.disabled = true; });
   status.dataset.state = 'loading';
-  status.textContent = 'Loading workspace…';
+  status.textContent = '正在加载工作区…';
   setTimeout(() => {
     controls.forEach((button) => { button.disabled = false; });
     status.dataset.state = fail ? 'error' : 'success';
-    status.textContent = fail ? 'Could not load the workspace. Run the request again to retry.' : 'Workspace loaded successfully.';
+    status.textContent = fail ? '工作区加载失败。请重新发起请求。' : '工作区已加载。';
   }, 650);
 }
 byId('simulate').addEventListener('click', () => simulateRequest(false));
@@ -288,5 +298,5 @@ byId('motion-demo').addEventListener('click', (event) => {
   const panel = byId('motion-panel');
   panel.hidden = !panel.hidden;
   button.setAttribute('aria-expanded', String(!panel.hidden));
-  button.textContent = panel.hidden ? 'Show activity' : 'Hide activity';
+  button.textContent = panel.hidden ? '显示活动' : '隐藏活动';
 });

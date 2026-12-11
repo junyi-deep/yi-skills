@@ -1,3 +1,3 @@
-# Example plugin
+# 示例插件
 
-The test fixture contains a README workflow, a relative link review skill and a Claude documentation reviewer. Copy it into a temporary marketplace to exercise all three generated manifests.
+测试夹具包含一个 README 解读技能、一个相对链接检查技能，以及一个 Claude 文档审查子智能体。将夹具复制到临时插件市场，可验证三个平台生成的清单。

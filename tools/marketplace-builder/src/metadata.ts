@@ -12,12 +12,12 @@ const localized = z.strictObject({ en: line, zh: line })
 const version = line.refine(value => {
   const parsed = parseVersion(value)
   return parsed && `${parsed.version}${parsed.build.length ? '+' + parsed.build.join('.') : ''}` === value
-}, 'Expected a canonical SemVer')
-const range = line.refine(value => validRange(value) !== null, 'Expected a SemVer range')
+}, '版本必须符合标准 SemVer 格式')
+const range = line.refine(value => validRange(value) !== null, '请使用有效的 SemVer 版本范围')
 const https = z.url({ protocol: /^https$/ }).refine(value => {
   const url = new URL(value)
   return !url.username && !url.password
-}, 'Expected HTTPS without credentials')
+}, '必须使用不含凭据的 HTTPS 地址')
 const componentPath = z.string().regex(/^(?!.*(?:^|\/)\.{1,2}(?:\/|$))[\w.-]+(?:\/[\w.-]+)*$/)
 
 export const marketSchema = z.strictObject({
@@ -78,9 +78,9 @@ function inside(root: string, path: string): boolean {
 
 export function resolveInside(root: string, path: string): string {
   const destination = resolve(root, path)
-  if (isAbsolute(path) || !inside(root, destination)) throw new Error(`Path leaves ${root}: ${path}`)
+  if (isAbsolute(path) || !inside(root, destination)) throw new Error(`路径 ${path} 超出目录 ${root}`)
   const actual = realpathSync(destination)
-  if (!inside(realpathSync(root), actual)) throw new Error(`Symlink leaves ${root}: ${path}`)
+  if (!inside(realpathSync(root), actual)) throw new Error(`符号链接 ${path} 指向目录 ${root} 之外`)
   return actual
 }
 
@@ -100,7 +100,7 @@ export function parseFile<T>(schema: z.ZodType<T>, path: string): T {
 
 export function frontmatter(path: string): unknown {
   const result = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)([\s\S]*)$/.exec(readFileSync(path, 'utf8'))
-  if (!result?.[2].trim()) throw new Error(`${path}: expected YAML frontmatter and a nonempty body`)
+  if (!result?.[2].trim()) throw new Error(`${path}: 需要 YAML 文件头和非空正文`)
   return parse(result[1], { maxAliasCount: 0 })
 }
 
@@ -110,42 +110,42 @@ export function loadPlugin(root: string): LoadedPlugin {
   const metadata = parseFile(pluginSchema, resolveInside(root, 'agent-plugin.yaml'))
   const skills = metadata.components.skills.map(skill => {
     const name = skill.path.split('/').at(-1)
-    if (skill.path !== `skills/${name}`) throw new Error(`${metadata.id}: skills must be directly under skills/`)
+    if (skill.path !== `skills/${name}`) throw new Error(`${metadata.id}: 技能必须直接位于 skills/ 下`)
     const path = resolveInside(root, `${skill.path}/SKILL.md`)
     const info = skillSchema.parse(frontmatter(path))
-    if (info.name !== name) throw new Error(`${path}: name must match the directory`)
-    if (new Set(skill.targets).size !== skill.targets.length) throw new Error(`${path}: duplicate skill target`)
+    if (info.name !== name) throw new Error(`${path}: name 必须与目录名一致`)
+    if (new Set(skill.targets).size !== skill.targets.length) throw new Error(`${path}: 技能目标平台重复`)
     for (const platform of ['claude', 'codex'] as const) {
       if (metadata.distribution[platform] && !skill.targets.includes(platform)) {
-        throw new Error(`${path}: ${platform} scans the shared skills directory; give it access or use another plugin`)
+        throw new Error(`${path}: ${platform} 会扫描共享技能目录。请将其加入目标平台，或将该技能移入独立插件`)
       }
     }
     return { ...skill, ...info }
   })
   const declared = new Set(skills.map(skill => skill.name))
-  if (declared.size !== skills.length) throw new Error(`${metadata.id}: duplicate skill`)
+  if (declared.size !== skills.length) throw new Error(`${metadata.id}: 技能重复`)
   if (skills.length || lstatExists(join(root, 'skills'))) {
     const directories = readdirSync(resolveInside(root, 'skills'), { withFileTypes: true })
     for (const dir of directories) {
       if (dir.isSymbolicLink() || dir.isDirectory() && !declared.has(dir.name)) {
-        throw new Error(`${metadata.id}: undeclared or symlinked skill: ${dir.name}`)
+        throw new Error(`${metadata.id}: 技能未声明或为符号链接: ${dir.name}`)
       }
     }
   }
   if (!skills.length && !metadata.components.agents?.claude.length && !metadata.components.commands?.claude.length &&
       !metadata.components.hooks?.claude && !metadata.components.hooks?.codex &&
       !metadata.components.mcp?.claude && !metadata.components.mcp?.codex) {
-    throw new Error(`${metadata.id}: declare at least one component`)
+    throw new Error(`${metadata.id}: 请至少声明一个组件`)
   }
   if (metadata.distribution.dsh && !skills.some(skill => skill.targets.includes('dsh'))) {
-    throw new Error(`${metadata.id}: DSH bundle requires at least one skill`)
+    throw new Error(`${metadata.id}: DSH 插件包至少需要一个技能`)
   }
   for (const [platform, key] of [['claude', 'claudeCode'], ['codex', 'codex'], ['dsh', 'dsh']] as const) {
     if (metadata.distribution[platform] && !metadata.compatibility[key]) {
-      throw new Error(`${metadata.id}: missing ${key} compatibility range`)
+      throw new Error(`${metadata.id}: 缺少 ${key} 的兼容版本范围`)
     }
   }
-  if (!targets.some(platform => metadata.distribution[platform])) throw new Error(`${metadata.id}: enable a platform`)
+  if (!targets.some(platform => metadata.distribution[platform])) throw new Error(`${metadata.id}: 请至少启用一个平台`)
   return { root, metadata, skills }
 }
 
@@ -159,11 +159,11 @@ export function listPlugins(root: string): LoadedPlugin[] {
   const seen = new Set<string>()
   return entries.filter(entry => entry.isDirectory() || entry.isSymbolicLink()).map(entry => {
     const path = join(directory, entry.name)
-    if (entry.isSymbolicLink()) throw new Error(`Invalid plugin directory: ${path}`)
+    if (entry.isSymbolicLink()) throw new Error(`插件目录无效: ${path}`)
     const plugin = loadPlugin(path)
     const name = plugin.metadata.id
-    if (seen.has(name)) throw new Error(`Duplicate plugin ID: ${name}`)
-    if (name !== entry.name) throw new Error(`${path}: plugin ID must match the directory`)
+    if (seen.has(name)) throw new Error(`插件 ID 重复: ${name}`)
+    if (name !== entry.name) throw new Error(`${path}: 插件 ID 必须与目录名一致`)
     seen.add(name)
     return plugin
   })

@@ -4,14 +4,14 @@
     "name": "junyi"
   },
   "metadata": {
-    "description": "A personal collection of agent skills and plugins."
+    "description": "Junyi 的个人智能体技能和插件集合。"
   },
   "plugins": [
     {
       "name": "yi-ui",
       "source": "./plugins/yi-ui",
-      "description": "A personal design and interaction system for building and evolving tool interfaces.",
-      "version": "0.1.0",
+      "description": "用于设计、开发和持续演进工具型界面的个人设计与交互系统。",
+      "version": "0.1.1",
       "category": "Design"
     }
   ]

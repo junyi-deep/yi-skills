@@ -1,7 +1,7 @@
 {
   "name": "dsh-yi-ui",
-  "version": "0.1.0",
-  "description": "A personal design and interaction system for building and evolving tool interfaces.",
+  "version": "0.1.1",
+  "description": "用于设计、开发和持续演进工具型界面的个人设计与交互系统。",
   "author": "junyi",
   "license": "MIT",
   "type": "module",

@@ -1,26 +1,26 @@
 id: claude-desktop
-name: Claude Desktop Inspired Tool UI
-description: Warm-neutral, content-first design for focused tool workspaces.
+name: 受 Claude Desktop 启发的工具界面风格
+description: 面向专注工作区的设计风格，以内容为中心，采用暖中性色。
 version: 1.0.0
 status: active
 createdAt: '2026-12-11'
 updatedAt: '2026-12-11'
 references:
-- title: Claude Desktop, reference for workspace tone and interaction
+- title: Claude Desktop 工作区风格及交互参考
   url: https://claude.com/download
 designPhilosophy:
-- Premium utilitarian
-- Warm minimalism
-- Content-first
-- Low visual noise
-- Tool-oriented
-- Subtle motion
+- 实用、精致
+- 暖色极简
+- 内容优先
+- 减少视觉干扰
+- 围绕工具操作设计
+- 动效克制
 visual:
-  surfaces: Warm neutrals with a restrained green accent and fine borders.
+  surfaces: 采用暖中性色、低饱和度绿色强调色与细边框。
 typography:
   body: DM Sans
   heading: Instrument Serif
-  numbers: tabular where compared
+  numbers: 需要比较数字时采用等宽数字
   bodySize: 14–16px
 colors:
   light:
@@ -67,41 +67,41 @@ radii:
   panel: 14
 borders:
   width: 1
-  role: Separate adjacent tones
+  role: 区分相邻表面
 shadows:
-  use: Floating popovers and dialogs
+  use: 用于浮层和对话框
 layout:
   patterns:
-  - Workspace
-  - Conversation
-  - Settings
-  - Master detail
-  - Side panel
-  - Command center
+  - 工作区
+  - 对话
+  - 设置
+  - 列表与详情
+  - 侧边面板
+  - 命令中心
 density:
   default: comfortable
-  compact: Opt-in where repetitive actions benefit
+  compact: 由用户选择紧凑布局，适合频繁重复的操作。
 components:
-  controls: Use quiet secondary controls and one clear primary action per task.
+  controls: 每项任务提供一个明确的主操作，弱化次要操作。
 interaction:
-  disclosure: Show task essentials initially, keep disclosure beside the related content.
-  keyboard: Tab navigation and discoverable shortcuts.
+  disclosure: 默认显示任务所需内容，将展开入口放在相关内容旁。
+  keyboard: 支持 Tab 导航，并提供可发现的快捷键。
 motion:
   fast: 120ms
   base: 180ms
-  reduced: Respect system plus a user override.
+  reduced: 遵循系统偏好，允许用户覆盖。
 accessibility:
   target: WCAG 2.2 AA
-  focus: 2px visible ring
-  hitArea: 44px on touch layouts
+  focus: 2px 可见焦点环
+  hitArea: 触控布局使用 44px 的操作目标
 responsive:
-  rail: Static on desktop and modal drawer on small screens
-  panels: Two columns to a single reading axis
+  rail: 桌面使用固定侧栏，小屏使用模态抽屉。
+  panels: 双列布局在窄屏切换为单列。
 antiPatterns:
-- Competing primary actions
-- Low-contrast text
-- Motion required to understand state
-- Decorative visual hierarchy
+- 多个主操作争夺注意力
+- 文字对比度过低
+- 依赖动效才能理解状态
+- 仅用于装饰的视觉层级
 tokens:
   space-1: 4px
   space-2: 8px
@@ -120,4 +120,4 @@ tokens:
   motion-ease: cubic-bezier(.2,.75,.25,1)
 changelog:
 - version: 1.0.0
-  summary: Establish the first workspace profile and interaction playground.
+  summary: 建立首版工作区风格档案和交互预览。

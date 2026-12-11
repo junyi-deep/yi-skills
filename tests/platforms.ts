@@ -111,7 +111,7 @@ async function report(ctx) {
   await writeFile(${JSON.stringify(marker)}, JSON.stringify({
     names: list.map(skill => skill.name).sort(),
     definition: loaded?.content.includes('# 风格管理') ?? false,
-    reference: reference?.includes('Style Profile Schema') ?? false,
+    reference: reference?.includes('风格档案格式') ?? false,
   }))
 }
 `)

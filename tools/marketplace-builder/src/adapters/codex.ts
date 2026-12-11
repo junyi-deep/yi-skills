@@ -17,7 +17,7 @@ export function codexManifest({ root, metadata }: LoadedPlugin) {
     if (!portableMcp(config)) throw new Error(`mcp.json: ${ajv.errorsText(portableMcp.errors)}`)
     for (const { url, cwd } of Object.values(config.mcpServers)) {
       if (url) z.url({ protocol: /^https$/ }).parse(url)
-      if (cwd?.split('/').includes('..')) throw new Error(`Invalid MCP cwd: ${cwd}`)
+      if (cwd?.split('/').includes('..')) throw new Error(`MCP 工作目录无效: ${cwd}`)
       if (cwd?.startsWith('./')) resolveInside(root, cwd)
       if (cwd?.startsWith('${PLUGIN_ROOT}/')) resolveInside(root, cwd.slice('${PLUGIN_ROOT}/'.length) || '.')
     }

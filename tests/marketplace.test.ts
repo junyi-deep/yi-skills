@@ -51,20 +51,20 @@ describe('marketplace generation', () => {
     edit(dir, old => old.replace('skills/../x', 'skills/code-review'))
     expect(generate(root).plugins[0].metadata.version).toBe('0.1.0+test.1')
     writeFileSync(join(dir, 'skills/code-review/SKILL.md'), 'body only')
-    expect(() => generate(root)).toThrow(/frontmatter/)
+    expect(() => generate(root)).toThrow(/YAML 文件头/)
   })
 
   test('rejects duplicates, symlink escapes and stale outputs', () => {
     const { root, dir } = checkout()
     cpSync(dir, join(root, 'plugins/zz-duplicate'), { recursive: true })
-    expect(() => generate(root)).toThrow(/Duplicate plugin ID/)
+    expect(() => generate(root)).toThrow(/插件 ID 重复/)
     rmSync(join(root, 'plugins/zz-duplicate'), { recursive: true })
     symlinkSync(join(root, 'marketplace.yaml'), join(dir, 'outside'))
-    expect(() => resolveInside(dir, 'outside')).toThrow(/Symlink leaves/)
+    expect(() => resolveInside(dir, 'outside')).toThrow(/符号链接/)
     const { files } = generate(root)
     writeOutputs(root, files)
     writeFileSync(join(dir, 'plugin.json'), '{}\n')
-    expect(() => checkOutputs(root, files)).toThrow(/stale/)
+    expect(() => checkOutputs(root, files)).toThrow(/已过期/)
   })
 
   test('validates real portable MCP shape and separate hook configuration without running it', () => {
@@ -113,7 +113,7 @@ describe('marketplace generation', () => {
     })
     expect(index.plugins[0].versions[1]).toMatchObject({ version: '0.1.0', source: { commit: first } })
     expect(readFileSync(join(root, 'release/release-notes.md'), 'utf8')).toBe('- Revised fixture.\n')
-    expect(() => generate(root, { repository: 'https://example.test/market', versions: new Map() })).toThrow(/repository path/)
+    expect(() => generate(root, { repository: 'https://example.test/market', versions: new Map() })).toThrow(/路径需包含/)
     expect(() => generate(root, { repository: 'https://example.test/junyi/market', versions: new Map([
       [fixture, [{ version: '0.1.0', commit: 'main', timestamp: 1, dsh: '*' }]],
     ]) })).toThrow(/pattern/)
@@ -138,7 +138,7 @@ describe('marketplace generation', () => {
     const entries = await provider!.list()
     expect(entries.map(skill => skill.name)).toEqual(['example-workflow', 'code-review'])
     const definition = await provider!.get(entries[0])
-    expect(definition.content).toMatch(/^Read the README/)
+    expect(definition.content).toMatch(/^阅读 README/)
     expect(definition.resourceBase.path).toContain('/skills/example-workflow')
     disposers.forEach(dispose => dispose())
     expect(provider).toBeUndefined()
