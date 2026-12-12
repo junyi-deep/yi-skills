@@ -16,8 +16,8 @@
         "zh": "HTML 演示稿"
       },
       "description": {
-        "en": "把材料编排为可离线播放的浅色 HTML 演示稿，支持发布会讲述与多卡片分析两种风格。",
-        "zh": "把材料编排为可离线播放的浅色 HTML 演示稿，支持发布会讲述与多卡片分析两种风格。"
+        "en": "从目标访谈、材料分析和逐章审稿到制作离线 HTML 演示稿，支持跨会话续作、发布会讲述与多卡片分析。",
+        "zh": "从目标访谈、材料分析和逐章审稿到制作离线 HTML 演示稿，支持跨会话续作、发布会讲述与多卡片分析。"
       },
       "author": "junyi",
       "homepage": "https://github.com/junyi-deep/yi-skills/tree/main/plugins/yi-slides",
@@ -27,12 +27,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1797070998,
+          "version": "0.2.0",
+          "publishTimestamp": 1797086006,
           "source": {
             "type": "git",
             "url": "https://github.com/junyi-deep/yi-skills.git",
-            "commit": "8cd9cca0ee49fbe0f6d3ad19f58a8116d94fb966",
+            "commit": "c7331443e12fa37c80792e0a38e3662e2dada11b",
             "path": "plugins/yi-slides"
           },
           "engines": {
