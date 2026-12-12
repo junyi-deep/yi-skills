@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['dsh-market/main/**']
+    paths: ['dsh-market/main/**', '.github/workflows/build-marketplaces.yml']
 
 permissions:
   contents: read
@@ -33,6 +33,7 @@ jobs:
             .agents/plugins/marketplace.json
             dsh-market/
       - id: bootstrap
+        if: github.event.repository.has_pages
         run: |
           if [ -z "$(git tag --list '*@*')" ]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
