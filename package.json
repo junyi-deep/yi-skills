@@ -5,6 +5,7 @@
   "packageManager": "pnpm@10.32.1",
   "engines": { "node": ">=22" },
   "scripts": {
+    "marketplace:dsh": "tsx tools/marketplace-builder/src/cli.ts dsh",
     "marketplace:build": "tsx tools/marketplace-builder/src/cli.ts build",
     "marketplace:validate": "tsx tools/marketplace-builder/src/cli.ts validate",
     "marketplace:check": "tsx tools/marketplace-builder/src/cli.ts check",

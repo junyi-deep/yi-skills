@@ -1,6 +1,6 @@
 # yi-skills
 
-Junyi 的个人智能体技能集合。仓库根目录提供 Claude Code 和 Codex 的插件市场。DeepSeek Harness（DSH）支持从 Git 安装插件包，并可在版本发布后从 GitHub Pages 读取索引。插件按领域和安装边界拆分。当前市场提供前端设计与交互插件 [yi-ui](plugins/yi-ui/README.md)。
+Junyi 的个人智能体技能集合。仓库根目录提供 Claude Code 和 Codex 的插件市场。DeepSeek Harness（DSH）支持从 Git 安装插件包，并可直接订阅主分支索引。插件按领域和安装边界拆分。当前市场提供前端设计与交互插件 [yi-ui](plugins/yi-ui/README.md)。
 
 ## 安装与更新
 
@@ -33,14 +33,14 @@ codex plugin list
 dsh plugin --profile web add "$PWD/plugins/yi-ui"
 ```
 
-首次版本发布和 Pages 部署完成后，在 Plugins 的 Experimental Plugins 中启用 Custom Plugin Indexes，在 Discover 添加 `https://junyi-deep.github.io/yi-skills/dsh-market/index.json` 并选中 **dsh-yi-ui** 安装。重新加载 Discover 可刷新索引。选择新版本并确认即可更新。CLI 也支持通过完整提交 SHA 安装 Git 子目录。
+在 Plugins 的 Experimental Plugins 中启用 Custom Plugin Indexes，在 Discover 添加 `https://raw.githubusercontent.com/junyi-deep/yi-skills/main/dsh-market/main/index.json` 并选中 **dsh-yi-ui** 安装。重新加载 Discover 可刷新索引。选择新版本并确认即可更新。CLI 也支持通过完整提交 SHA 安装 Git 子目录。
 
 ```sh
 dsh plugin --profile web add 'git+https://github.com/junyi-deep/yi-skills.git#<40 位 SHA>&path:/plugins/yi-ui'
 dsh plugin --profile web remove dsh-yi-ui
 ```
 
-移除索引在 Discover 中单独完成。DSH 技能提供器加载共享技能，可以直接请求「使用 yi-ui 初始化当前项目」。发布前本地索引为空，插件包可直接安装。
+移除索引在 Discover 中单独完成。DSH 技能提供器加载共享技能，可以直接请求「使用 yi-ui 初始化当前项目」。主分支索引无需启用 Pages。根目录下的 `dsh-market/index.json` 是空模板，请使用上方含 `main/` 的订阅地址。
 
 ## 目录
 
@@ -50,7 +50,7 @@ yi-skills/
 ├── marketplace.yaml           # 市场设置
 ├── .claude-plugin/             # Claude Code 市场
 ├── .agents/plugins/            # Codex 市场
-├── dsh-market/                 # DSH 索引，公开版由标签生成
+├── dsh-market/                 # DSH 主分支订阅索引与发布模板
 ├── plugins/
 │   └── yi-ui/                  # 首个插件，十个技能和风格管理工具
 ├── tools/marketplace-builder/  # 元数据解析、校验和平台适配

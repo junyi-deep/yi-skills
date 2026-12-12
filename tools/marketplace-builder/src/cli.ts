@@ -12,6 +12,37 @@ const program = new Command().name('marketplace').option('--root <path>', '插�
 const rootDir = () => resolve(program.opts().root)
 const git = (root: string, ...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
 
+program.command('dsh').option('--check', '只校验主分支索引').description('按插件最近一次提交生成 DSH 订阅索引')
+  .action(({ check }: { check?: boolean }) => {
+    const root = rootDir()
+    const local = generate(root)
+    checkOutputs(root, local.files)
+    if (!local.market.repository) throw new Error('请在 marketplace.yaml 配置 repository')
+    if (git(root, 'rev-parse', '--is-shallow-repository') === 'true') throw new Error('请获取完整 Git 历史后再生成索引')
+    const versions = new Map<string, TaggedVersion[]>()
+    for (const { metadata } of local.plugins) {
+      if (!metadata.distribution.dsh) continue
+      const path = `plugins/${metadata.id}`
+      if (git(root, 'status', '--porcelain', '--', path)) throw new Error(`请先提交 ${path} 的变更`)
+      const [commit, time] = git(root, 'log', '-1', '--format=%H %ct', '--', path).split(' ')
+      if (!commit) throw new Error(`未找到 ${path} 的提交`)
+      versions.set(metadata.id, [{
+        version: metadata.version, commit, timestamp: Number(time), dsh: metadata.compatibility.dsh!,
+      }])
+    }
+    const { files } = generate(root, { repository: local.market.repository, versions })
+    const index = new Map<string, string | Buffer>()
+    for (const [path, data] of files) {
+      if (path.startsWith('dsh-market/')) index.set(path.replace('dsh-market/', 'dsh-market/main/'), data)
+    }
+    if (check) {
+      try { checkOutputs(root, index) } catch (error) {
+        throw new Error('主分支索引已过期，请运行 pnpm marketplace:dsh', { cause: error })
+      }
+    } else writeOutputs(root, index)
+    console.log(`DSH 主分支索引包含 ${versions.size} 个插件。`)
+  })
+
 program.command('build').description('生成本地清单与索引').action(() => {
   const root = rootDir()
   const { files } = generate(root)

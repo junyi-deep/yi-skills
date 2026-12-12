@@ -13,3 +13,5 @@
 工作区中没有真实公开标签时，DSH 开发索引保留格式与标题，插件条目由 Release Builder 根据实际标签生成。Claude 和 Codex 将本地相对路径解析到市场 checkout，注册远程 GitHub 市场时也使用同一相对路径。关闭 distribution 后运行 build，索引会移除插件；下架包时一并删除对应平台的过期清单。
 
 新增平台时，在 `tools/marketplace-builder/src/adapters/` 实现清单与索引函数，在 Zod 元数据中声明目标和能力，在生成器中接入校验。添加一个测试夹具覆盖平台入口与资源解析，再更新兼容性表。
+
+独立的 `dsh-market/main/index.json` 是可订阅的主分支索引。按[发布指南](publishing.md#dsh-主分支订阅)在提交插件后运行 `pnpm marketplace:dsh`，CI 使用 `pnpm marketplace:dsh --check` 检查同步状态。

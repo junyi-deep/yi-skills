@@ -8,3 +8,4 @@
 - 插件开发参阅 [插件开发指南](docs/plugin-development.md)。修改 Schema、平台适配或发布流程时参阅 [市场维护指南](docs/marketplace-development.md) 和 [发布指南](docs/publishing.md)。安装语法和覆盖范围以 [兼容性矩阵](docs/platform-compatibility.md) 为准。
 - 提交前运行 `pnpm typecheck`、`pnpm marketplace:check` 和 `pnpm test`。涉及 Playground 时运行 `pnpm test:browser`；涉及平台安装时运行 `pnpm test:platforms`，使用隔离配置。
 - 若仓库根目录已有 `.codegraph/`，定位或理解代码前先使用 `codegraph_explore` 或 `codegraph explore`。CodeGraph 索引由用户管理。
+- 新增、修改或下架插件时，必须同步维护 DSH 分发开关、包名、版本、兼容范围和索引源。可安装内容更新时提升版本。运行 `pnpm marketplace:build` 并先提交插件和生成清单，再用完整 Git 历史运行 `pnpm marketplace:dsh` 和 `pnpm marketplace:dsh --check`，将 `dsh-market/main/` 的变更单独提交并一起推送。保留被索引的提交，避免压缩合并；变基后重新生成。索引地址变更时同步更新 README 和发布指南。

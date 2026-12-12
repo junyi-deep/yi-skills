@@ -9,3 +9,9 @@
 5. Claude Code、Codex 用户添加 GitHub 仓库市场后可更新插件。DSH 用户添加 Pages 的 `/dsh-market/index.json`，索引中每个历史版本对应自己的标签提交。
 
 发布流程自动从 `GITHUB_SERVER_URL` 与 `GITHUB_REPOSITORY` 得到 Git 来源，使用仓库自带的 `GITHUB_TOKEN` 创建发布版本。Pages 使用 `pages: write` 与 `id-token: write` 权限。通过 Git 分发无需 npm 访问令牌。需要发布到 npm 时，先取得包名权限，在仓库设置 `PUBLISH_DSH_NPM=true` 和名为 `NPM_TOKEN` 的密钥，并按包名配置发布权限。
+
+## DSH 主分支订阅
+
+直接添加 `https://raw.githubusercontent.com/junyi-deep/yi-skills/main/dsh-market/main/index.json`。此地址不依赖 Pages，每个插件提供当前版本。使用完整 Git 历史，先提交插件与生成清单，再运行 `pnpm marketplace:dsh`、`pnpm marketplace:dsh --check` 并单独提交索引。保留两次提交，避免压缩合并或改写索引引用的 SHA。发布标签应指向包含索引的最终提交。
+
+首次打标签前，若 Pages 已配置 GitHub Actions，主分支工作流可将订阅索引部署到 `https://junyi-deep.github.io/yi-skills/dsh-market/index.json`。此后由标签发布流程维护 Pages 历史版本。

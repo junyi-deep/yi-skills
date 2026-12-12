@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Junyi 的智能体插件",
+    "zh": "Junyi 的智能体插件"
+  },
+  "description": {
+    "en": "Junyi 的个人智能体技能和插件集合。",
+    "zh": "Junyi 的个人智能体技能和插件集合。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-yi-ui",
+      "title": {
+        "en": "yi-ui",
+        "zh": "yi-ui"
+      },
+      "description": {
+        "en": "用于设计、开发和持续演进工具型界面的个人设计与交互系统。",
+        "zh": "用于设计、开发和持续演进工具型界面的个人设计与交互系统。"
+      },
+      "author": "junyi",
+      "homepage": "https://github.com/junyi-deep/yi-skills/tree/main/plugins/yi-ui",
+      "repository": {
+        "url": "https://github.com/junyi-deep/yi-skills",
+        "directory": "plugins/yi-ui"
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1797038748,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/junyi-deep/yi-skills.git",
+            "commit": "c95ddfaa15d45724b0d331c418e8e3bb8d53d8c9",
+            "path": "plugins/yi-ui"
+          },
+          "engines": {
+            "dsh": "0.2.3-alpha.4"
+          }
+        }
+      ]
+    }
+  ]
+}

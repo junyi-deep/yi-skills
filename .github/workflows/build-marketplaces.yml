@@ -1,6 +1,9 @@
 name: 构建插件市场
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['dsh-market/main/**']
 
 permissions:
   contents: read
@@ -10,13 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm marketplace:build
+      - run: pnpm marketplace:dsh --check
       - run: pnpm marketplace:check
       - uses: actions/upload-artifact@v4
         with:
@@ -26,4 +31,29 @@ jobs:
           path: |
             .claude-plugin/marketplace.json
             .agents/plugins/marketplace.json
-            dsh-market/index.json
+            dsh-market/
+      - id: bootstrap
+        run: |
+          if [ -z "$(git tag --list '*@*')" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            mkdir -p dist/pages
+            cp -R dsh-market/main dist/pages/dsh-market
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.bootstrap.outputs.deploy == 'true'
+        with:
+          path: dist/pages
+    outputs:
+      deploy: ${{ steps.bootstrap.outputs.deploy }}
+
+  pages:
+    if: needs.build.outputs.deploy == 'true' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4

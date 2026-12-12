@@ -97,9 +97,15 @@ describe('marketplace generation', () => {
     const cli = (...args: string[]) => spawnSync(join(repo, 'node_modules/.bin/tsx'), [
       resolve('tools/marketplace-builder/src/cli.ts'), ...args, '--root', root,
     ], { encoding: 'utf8' })
+    expect(cli('dsh', '--check').status).toBe(1)
+    expect(cli('dsh').status).toBe(0)
+    expect(collect(join(root, 'dsh-market/main/index.json')).plugins[0].versions[0].source)
+      .toMatchObject({ commit: first, path: 'plugins/example-plugin' })
+    expect(cli('dsh', '--check').status).toBe(0)
     expect(cli('bump', fixture, 'patch').status).toBe(0)
     git('add', '.')
     git('-c', 'user.email=test@example.test', '-c', 'user.name=Fixture', 'commit', '-qm', 'Revise fixture')
+    expect(cli('dsh', '--check').status).toBe(1)
     git('tag', 'example-plugin@0.1.1')
     const result = cli('release', '--tag', 'example-plugin@0.1.1', '--repository', 'https://example.test/junyi/market', '--out', 'release')
     expect(result.stderr).toBe('')
