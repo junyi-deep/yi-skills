@@ -1,3 +1,14 @@
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+function applyPreferences() {
+  let settings = {};
+  try { settings = JSON.parse(localStorage.getItem('yi-ui-playground')) ?? {}; } catch {}
+  const dark = settings.theme === 'dark' || (settings.theme !== 'light' && systemTheme.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.dataset.motion = settings.motion ?? 'system';
+}
+applyPreferences();
+systemTheme.addEventListener('change', applyPreferences);
+
 class SiteHeader extends HTMLElement {
   connectedCallback() {
     if (this.firstElementChild) return;

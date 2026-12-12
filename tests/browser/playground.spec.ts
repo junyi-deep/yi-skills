@@ -16,7 +16,7 @@ for (const [name, width, height] of [['桌面', 1440, 970], ['平板', 820, 1180
     }
     await page.getByRole('button', { name: '深色主题' }).click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-    await expect(page.getByRole('button', { name: /复制背景色值 #22231F/ })).toBeVisible()
+    await expect(page.getByRole('button', { name: /复制背景色值 #262624/ })).toBeVisible()
     await page.reload()
     await expect(page.getByRole('button', { name: '深色主题' })).toHaveAttribute('aria-pressed', 'true')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)

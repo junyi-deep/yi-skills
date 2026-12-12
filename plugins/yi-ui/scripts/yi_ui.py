@@ -177,7 +177,7 @@ class Library:
 
     def selection(self):
         return self.config("project") or self.config("personal") or {
-            "activeStyle": "claude-desktop", "styleVersion": "1.0.0", "styleSource": "builtin", **PROJECT_OPTIONS,
+            "activeStyle": "claude-desktop", "styleVersion": "1.1.0", "styleSource": "builtin", **PROJECT_OPTIONS,
         }
 
     def resolve(self, identifier, *, parent_sources=SOURCES):
@@ -191,6 +191,11 @@ class Library:
                 continue
             if scope == "builtin":
                 candidates = [path]
+                # 已锁定的项目仍可解析旧版变量和设计文档。
+                if version is not None:
+                    archived = BUILTIN.parent / "style-archive" / style_id / version
+                    if archived.is_dir():
+                        candidates = [archived]
             else:
                 candidates = [entry for entry in path.iterdir()
                               if re.fullmatch(VERSION, entry.name) and entry.is_dir() and not entry.is_symlink()]
@@ -394,6 +399,11 @@ def init_project(library, style):
         generated.append("PRODUCT.md")
     design = resolved["profile"]
     design_doc = f"# 设计说明\n\n初始风格为 {design['name']} {design['version']}。\n\n" + design["description"] + "\n"
+    for field, title in (("visual", "视觉层级"), ("interaction", "交互"), ("motion", "动效"), ("responsive", "响应式")):
+        rules = [value for key, value in design.get(field, {}).items()
+                 if isinstance(value, str) and key not in {"fast", "base"}]
+        if rules:
+            design_doc += f"\n## {title}\n\n" + "".join(f"- {rule}\n" for rule in rules)
     if write_new(library.project / "DESIGN.md", design_doc):
         generated.append("DESIGN.md")
     if greenfield:

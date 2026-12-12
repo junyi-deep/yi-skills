@@ -1,0 +1,12 @@
+.settings { max-width: 620px; }
+.settings h1 { font-size: 1.55rem; font-weight: 600; }
+fieldset { border: 0; min-width: 0; margin: 40px 0 0; padding: 0; }
+legend { font-size: .81rem; font-weight: 600; color: var(--yi-muted); padding-bottom: 10px; border-bottom: 1px solid var(--yi-line); width: 100%; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; min-height: 44px; }
+.row > span { display: flex; gap: 12px; align-items: center; }
+.row > button { flex: none; }
+#clear { color: var(--yi-danger); border-radius: 10px; padding-inline: 14px; }
+dialog { width: min(380px, calc(100% - 30px)); padding: 22px; }
+dialog h2 { margin: 0; font-size: 1.1rem; }
+dialog form { display: flex; justify-content: end; gap: 12px; }
+button[value=clear] { color: var(--yi-danger); background: var(--yi-danger-soft); }

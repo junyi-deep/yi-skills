@@ -1,17 +1,22 @@
+import { mountChoice } from '../../components/choice-menu/index.js';
 import { applyPreferences, getPreferences, historyKey, savePreferences, writeLocal } from '../../preferences.js';
 
 const settings = getPreferences();
 const status = document.getElementById('status');
 const confirm = document.getElementById('confirm');
 applyPreferences();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyPreferences);
 for (const name of ['theme', 'motion']) {
-  const control = document.getElementById(name);
-  control.value = settings[name];
-  control.addEventListener('change', () => {
-    settings[name] = control.value;
-    const saved = savePreferences(settings);
+  mountChoice(name, settings[name], value => {
+    settings[name] = value;
+    if (!savePreferences(settings)) {
+      Object.assign(settings, getPreferences());
+      status.textContent = '当前浏览器无法保存设置';
+      return false;
+    }
     applyPreferences();
-    status.textContent = saved ? '设置已保存' : '当前浏览器无法保存设置';
+    status.textContent = '设置已保存';
+    return true;
   });
 }
 document.getElementById('clear').addEventListener('click', () => {

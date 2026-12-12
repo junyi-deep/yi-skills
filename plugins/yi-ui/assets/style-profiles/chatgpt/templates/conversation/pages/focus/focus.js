@@ -3,6 +3,7 @@ import { applyPreferences } from '../../preferences.js';
 import { simulateReply } from '../../replies.js';
 
 applyPreferences();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyPreferences);
 const composer = document.getElementById('composer');
 const response = document.getElementById('response');
 const status = document.getElementById('status');

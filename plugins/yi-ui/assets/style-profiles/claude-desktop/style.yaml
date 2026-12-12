@@ -1,10 +1,10 @@
 id: claude-desktop
 name: 受 Claude Desktop 启发的工具界面风格
-description: 面向专注工作区的设计风格，以内容为中心，采用暖中性色。
-version: 1.0.0
+description: 暖纸画布与墨色正文，陶色只标识主动作与品牌。
+version: 1.1.0
 status: active
 createdAt: '2026-12-11'
-updatedAt: '2026-12-11'
+updatedAt: '2026-12-12'
 references:
 - title: Claude Desktop 工作区风格及交互参考
   url: https://claude.com/download
@@ -16,43 +16,43 @@ designPhilosophy:
 - 围绕工具操作设计
 - 动效克制
 visual:
-  surfaces: 采用暖中性色、低饱和度绿色强调色与细边框。
+  surfaces: 暖纸画布与墨色正文，陶色只标识主动作与品牌。
 typography:
-  body: DM Sans
-  heading: Instrument Serif
+  body: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif
+  heading: Georgia, "Songti SC", "Noto Serif CJK SC", serif
   numbers: 需要比较数字时采用等宽数字
   bodySize: 14–16px
 colors:
   light:
-    canvas: '#f8f7f4'
-    panel: '#fffefa'
-    rail: '#f0eee8'
-    hover: '#f4f0e8'
-    ink: '#252521'
-    muted: '#625d52'
-    line: '#ded9ce'
-    control-border: '#978f7f'
-    accent: '#225943'
-    accent-soft: '#e2ede5'
-    on-accent: '#fffefa'
-    danger: '#972f2e'
-    danger-soft: '#f8e8e4'
-    focus: '#387a60'
+    canvas: '#faf9f5'
+    panel: '#ffffff'
+    rail: '#f3f2ed'
+    hover: '#eae9e2'
+    ink: '#292823'
+    muted: '#69675f'
+    line: '#e3e1d9'
+    control-border: '#87847b'
+    accent: '#ae492c'
+    accent-soft: '#eae8e1'
+    on-accent: '#ffffff'
+    danger: '#a02d27'
+    danger-soft: '#fae9e6'
+    focus: '#974026'
   dark:
-    canvas: '#22231f'
-    panel: '#292b26'
-    rail: '#20211d'
-    hover: '#32362d'
-    ink: '#f4f0e7'
-    muted: '#bcb7aa'
-    line: '#494b40'
-    control-border: '#74786b'
-    accent: '#a6cfb5'
-    accent-soft: '#364b3d'
-    on-accent: '#1a2c21'
-    danger: '#f5a59e'
-    danger-soft: '#422b29'
-    focus: '#98cfaf'
+    canvas: '#262624'
+    panel: '#30302e'
+    rail: '#1f1f1d'
+    hover: '#393936'
+    ink: '#f6f5ef'
+    muted: '#bab9b1'
+    line: '#444440'
+    control-border: '#94948e'
+    accent: '#f4a488'
+    accent-soft: '#41413d'
+    on-accent: '#30201a'
+    danger: '#ffa8a5'
+    danger-soft: '#502b29'
+    focus: '#f5b399'
 spacing:
   base: 4
   scale:
@@ -67,7 +67,7 @@ radii:
   panel: 14
 borders:
   width: 1
-  role: 区分相邻表面
+  role: 输入轮廓或组间分隔，普通回复和导航项不描边
 shadows:
   use: 用于浮层和对话框
 layout:
@@ -82,20 +82,22 @@ density:
   default: comfortable
   compact: 由用户选择紧凑布局，适合频繁重复的操作。
 components:
-  controls: 每项任务提供一个明确的主操作，弱化次要操作。
+  controls: 图标与动作同列对齐。配置显示当前值、选中标记和键盘焦点。
 interaction:
-  disclosure: 默认显示任务所需内容，将展开入口放在相关内容旁。
+  disclosure: 搜索历史显示匹配片段，方向键遍历，取消时恢复触发点。回复方式菜单展示各选项的影响。
   keyboard: 支持 Tab 导航，并提供可发现的快捷键。
 motion:
   fast: 120ms
   base: 180ms
-  reduced: 遵循系统偏好，允许用户覆盖。
+  reduced: 系统或应用要求减少运动时，取消位移，保留选中与完成提示。
+  history: 对话框淡入并上移 4px，历史内容整体切换，避免逐行重播
+  press: 按下位移 1px，松开复原
 accessibility:
   target: WCAG 2.2 AA
   focus: 2px 可见焦点环
   hitArea: 触控布局使用 44px 的操作目标
 responsive:
-  rail: 桌面使用固定侧栏，小屏使用模态抽屉。
+  rail: 宽屏可折叠，手机用带遮罩的侧栏，支持 Esc 返回。
   panels: 双列布局在窄屏切换为单列。
 antiPatterns:
 - 多个主操作争夺注意力
@@ -112,12 +114,14 @@ tokens:
   radius-control: 8px
   radius-panel: 14px
   border-width: 1px
-  shadow-float: '0 10px 30px #181a1724'
-  font-body: '"DM Sans", system-ui, sans-serif'
-  font-heading: '"Instrument Serif", Georgia, serif'
+  shadow-float: '0 8px 32px #00000014, 0 2px 6px #0000000a'
+  font-body: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif
+  font-heading: Georgia, "Songti SC", "Noto Serif CJK SC", serif
   motion-fast: 120ms
   motion-base: 180ms
   motion-ease: cubic-bezier(.2,.75,.25,1)
 changelog:
+- version: 1.1.0
+  summary: 暖纸画布与墨色正文，陶色只标识主动作与品牌。更新历史、配置、反馈和动效规范。
 - version: 1.0.0
   summary: 建立首版工作区风格档案和交互预览。

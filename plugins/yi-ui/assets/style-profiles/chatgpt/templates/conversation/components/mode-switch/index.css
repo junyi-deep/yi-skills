@@ -1,4 +1,5 @@
-.mode-switch { display: inline-flex; gap: 3px; padding: 3px; background: var(--yi-rail); border: 1px solid var(--yi-line); border-radius: 8px; }
-.mode-switch button { padding: 4px 12px; border-radius: 5px; font-size: .84rem; transition: background 130ms, color 130ms; white-space: nowrap; }
-.mode-switch button[aria-pressed='true'] { background: var(--yi-panel); color: var(--yi-accent); font-weight: 700; box-shadow: 0 1px 4px #10272215; }
-.mode-switch button:not([aria-pressed='true']):hover { background: var(--yi-hover); }
+.mode-switch { display: flex; align-items: center; gap: 3px; }
+.mode-switch button { padding: 7px 14px; border-radius: 12px; font-size: .9rem; white-space: nowrap; color: var(--yi-muted); }
+.mode-switch button:hover { color: var(--yi-ink); background: var(--yi-rail); }
+.mode-switch button[aria-pressed=true] { background: var(--yi-hover); color: var(--yi-ink); font-weight: 600; }
+@media (max-width: 420px) { .mode-switch button { padding-inline: 9px; } }

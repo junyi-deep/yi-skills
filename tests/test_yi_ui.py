@@ -52,6 +52,10 @@ class StyleWorkflow(unittest.TestCase):
     def test_empty_project_receives_the_versioned_tokens_and_component_directory(self):
         result = self.cli("project", "init")
         self.assertIn("src/styles/tokens.css", result["created"])
+        self.assertEqual(result["profile"]["version"], "1.1.0")
+        design = (self.project / "DESIGN.md").read_text()
+        self.assertIn("## 动效", design)
+        self.assertIn("## 响应式", design)
         source = Path(result["resources"][0]) / "tokens.css"
         self.assertEqual((self.project / "src/styles/tokens.css").read_bytes(), source.read_bytes())
         self.assertTrue((self.project / "src/components").is_dir())
@@ -67,7 +71,7 @@ class StyleWorkflow(unittest.TestCase):
         self.assertTrue(Path(chatgpt["entry"]).is_file())
         self.assertEqual({Path(page).name for page in chatgpt["pages"]}, {"workspace", "focus", "settings"})
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [])
-        templates = self.project / ".yi-ui/styles/chatgpt/1.0.0/templates"
+        templates = self.project / ".yi-ui/styles/chatgpt/1.1.0/templates"
         shutil.rmtree(templates)
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [str(templates.resolve())])
         self.assertTrue(Path(chatgpt["entry"]).is_file())

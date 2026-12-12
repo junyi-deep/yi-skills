@@ -6,8 +6,10 @@
   <title>织语 · 智能体工作台</title>
   <link rel="stylesheet" href="../../../../tokens.css">
   <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../components/choice-menu/index.css">
   <link rel="stylesheet" href="../../components/composer/index.css">
   <link rel="stylesheet" href="../../components/mode-switch/index.css">
+  <link rel="stylesheet" href="../../components/usage/index.css">
   <link rel="stylesheet" href="workspace.css">
   <script type="module" src="workspace.js"></script>
 </head>
@@ -15,34 +17,34 @@
   <a href="#main" class="skip">跳到主要内容</a>
   <div id="shell" class="shell">
     <aside class="sidebar" id="sidebar" aria-label="会话侧栏">
-      <div class="brand"><span class="logo" aria-hidden="true">织</span><strong>织语</strong></div>
-      <button id="new" type="button" class="new">＋ 新建任务</button>
-      <button id="open-search" type="button" class="side-link">搜索历史 <kbd>⌘ K</kbd></button>
+      <div class="brand"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#weave"/></svg><strong>织语</strong><small class="muted">本地演示</small></div>
+      <button id="new" type="button" class="new"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#write"/></svg>新建任务</button>
+      <button id="open-search" type="button" class="side-link"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#search"/></svg>搜索历史 <kbd aria-hidden="true">Ctrl K</kbd></button>
       <section class="recent" aria-labelledby="recent-title">
         <h2 id="recent-title">最近任务</h2>
         <div id="history"></div>
       </section>
       <nav class="side-footer" aria-label="工作台入口">
-        <a href="../focus/">专注输入 <span aria-hidden="true">↗</span></a>
-        <a href="../settings/">工作台设置</a>
+        <a href="../focus/"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#focus"/></svg>专注输入</a>
+        <a href="../settings/"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#sliders"/></svg>工作台设置</a>
       </nav>
     </aside>
+    <div class="scrim" hidden></div>
     <main id="main" tabindex="-1">
       <header class="page-top">
-        <button type="button" id="toggle-sidebar" class="quiet" aria-controls="sidebar" aria-expanded="true">侧栏</button>
+        <button type="button" id="toggle-sidebar" class="quiet" aria-controls="sidebar" aria-expanded="true" aria-label="侧栏" title="侧栏"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#panel"/></svg></button>
         <div id="modes" class="mode-switch" role="group" aria-label="工作模式">
           <button type="button" data-mode="chat" aria-pressed="true">对话</button>
           <button type="button" data-mode="work" aria-pressed="false">工作</button>
           <button type="button" data-mode="code" aria-pressed="false">代码</button>
         </div>
-        <span class="offline">本地演示</span>
+        <yi-usage></yi-usage>
       </header>
       <div class="work-area" id="work-area">
         <div id="stage" class="stage">
           <section id="start" class="start">
-            <div class="thread-sign" aria-hidden="true"><i></i><i></i><i></i></div>
-            <h1 id="stage-title">把接下来的一步说清楚</h1>
-            <p id="stage-detail">先问一个问题，或请工作台帮你梳理一段材料。</p>
+            <h1 id="stage-title">今天想聊什么？</h1>
+            <p class="sr-only" id="stage-detail">先问一个问题，或请工作台帮你梳理一段材料。</p>
           </section>
           <div id="thread" class="transcript" aria-label="任务消息"></div>
           <div class="draft">
@@ -53,15 +55,28 @@
         </div>
         <aside class="mode-context" id="mode-context" aria-label="任务上下文" hidden>
           <section id="plan" hidden>
-            <h2>任务清单</h2>
+            <h2><svg class="icon" aria-hidden="true"><use href="../../icons.svg#list"/></svg>任务清单</h2><progress max="3" value="0" aria-label="任务完成数"></progress>
             <p id="plan-progress" role="status">已完成 0 / 3 项</p>
             <label><input type="checkbox">核对材料与目标</label>
             <label><input type="checkbox">安排执行顺序</label>
             <label><input type="checkbox">检查交付结果</label>
           </section>
           <section id="snippet" hidden>
-            <h2>代码片段</h2>
-            <p>空状态只在列表没有记录时显示。</p>
+            <h2><svg class="icon" aria-hidden="true"><use href="../../icons.svg#code"/></svg>代码片段</h2>
+            <div class="review-controls">
+              <button class="choice" id="review" aria-label="代码回复方式" popovertarget="review-menu"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#sliders"/></svg><span id="review-value"></span><svg class="icon" aria-hidden="true"><use href="../../icons.svg#down"/></svg></button>
+              <div id="review-menu" popover role="menu" aria-label="代码回复方式">
+                <div role="group" aria-label="分析"><h3>分析</h3>
+                  <button role="menuitemradio" aria-checked="false" data-value="diagnose"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#search"/></svg>定位问题<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
+                  <button role="menuitemradio" aria-checked="false" data-value="inspect"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#book"/></svg>解释逻辑<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
+                </div>
+                <div role="group" aria-label="交付"><h3>交付</h3>
+                  <button role="menuitemradio" aria-checked="false" data-value="patch"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#code"/></svg>建议改动<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
+                  <button role="menuitemradio" aria-checked="false" data-value="test"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#list"/></svg>测试清单<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <p>示例 · 列表的空状态</p>
             <pre><code>if (items.length === 0) {
   renderEmptyState();
 }</code></pre>
@@ -72,8 +87,8 @@
     </main>
   </div>
   <dialog id="finder" aria-labelledby="finder-title">
-    <header><h2 id="finder-title">搜索历史</h2><form method="dialog"><button class="quiet">关闭</button></form></header>
-    <label class="sr-only" for="query">搜索标题</label><input id="query" type="search" placeholder="搜索标题…" autofocus>
+    <header><h2 id="finder-title">搜索历史</h2><form method="dialog"><button class="quiet" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#close"/></svg></button></form></header>
+    <label class="sr-only" for="query">搜索任务或消息</label><input id="query" type="search" placeholder="搜索任务或消息…" autofocus>
     <div id="results"></div>
   </dialog>
 </body>

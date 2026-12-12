@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>设计预览 · yi-ui</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap">
   <link rel="stylesheet" href="../../../../tokens.css">
   <link rel="stylesheet" href="playground.css">
   <script src="playground.js" type="module"></script>
@@ -15,12 +14,12 @@
     <aside class="rail" id="rail">
       <a class="brand" href="#main"><span aria-hidden="true" class="mark">Y</span><span>yi-ui<small>设计预览</small></span></a>
       <nav aria-label="页面导航">
-        <a href="#workspace" aria-current="location">工作区</a>
-        <a href="#foundations">设计基础</a>
-        <a href="#components">组件</a>
-        <a href="#feedback">反馈与动效</a>
+        <a href="#workspace" aria-current="location"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#panel"/></svg>工作区</a>
+        <a href="#foundations"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#layers"/></svg>设计基础</a>
+        <a href="#components"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#grid"/></svg>组件</a>
+        <a href="#feedback"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#chat"/></svg>反馈与动效</a>
       </nav>
-      <div class="rail-footer"><a href="#settings">设置</a><span>工具界面风格 · 1.0</span></div>
+      <div class="rail-footer"><a href="#settings"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#sliders"/></svg>设置</a><span>工具界面风格 · 1.1</span></div>
     </aside>
     <div class="content">
       <header class="toolbar">
@@ -70,7 +69,7 @@
           <h2 id="foundations-heading">设计基础</h2>
           <div id="palette" class="palette" aria-label="调色板"></div>
           <div class="foundation-grid">
-            <div><h3>排版</h3><p class="specimen">让思路更清晰的工作区。</p><p class="muted">西文标题用 Instrument Serif，西文正文用 DM Sans。中文使用系统字体。</p></div>
+            <div><h3>排版</h3><p class="specimen">让思路更清晰的工作区。</p><p class="muted">展示标题使用宋体或 Georgia，正文使用系统无衬线字体。</p></div>
             <div><h3>间距</h3><div id="spacing" class="spacing"></div></div>
           </div>
         </section>
@@ -93,8 +92,8 @@
 
         <section class="gallery" id="settings" aria-labelledby="settings-heading">
           <h2 id="settings-heading">预览设置</h2>
-          <div class="settings-row"><label for="theme">颜色主题</label><select id="theme"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></div>
-          <div class="settings-row"><label for="motion">动效</label><select id="motion"><option value="system">跟随系统</option><option value="reduce">减少动效</option></select></div>
+          <div class="settings-row"><span id="theme-label">颜色主题</span><div class="choices" role="radiogroup" aria-labelledby="theme-label" id="theme"><label><input type="radio" name="theme" value="system"><span>跟随系统</span></label><label><input type="radio" name="theme" value="light"><span>浅色</span></label><label><input type="radio" name="theme" value="dark"><span>深色</span></label></div></div>
+          <div class="settings-row"><span id="motion-label">动效</span><div class="choices" role="radiogroup" aria-labelledby="motion-label" id="motion"><label><input type="radio" name="motion" value="system"><span>跟随系统</span></label><label><input type="radio" name="motion" value="reduce"><span>减少动效</span></label></div></div>
         </section>
       </main>
     </div>

@@ -55,7 +55,7 @@ python3 -m venv .venv
 python -m pip install -r scripts/requirements.txt
 python scripts/yi_ui.py --project /path/to/project doctor
 python scripts/yi_ui.py style list
-python scripts/yi_ui.py style clone builtin:claude-desktop@1.0.0 claude-compact --into ./claude-compact
+python scripts/yi_ui.py style clone builtin:claude-desktop@1.1.0 claude-compact --into ./claude-compact
 python scripts/yi_ui.py style create ./claude-compact
 python scripts/yi_ui.py --project /path/to/project project init --style personal:claude-compact
 python scripts/yi_ui.py --project /path/to/project style vendor personal:claude-compact
@@ -64,3 +64,9 @@ python scripts/yi_ui.py --project /path/to/project project validate
 ```
 
 个人库使用 `~/.yi-ui` 或 `YI_UI_HOME`。项目配置和允许的覆盖存放在目标项目 `.yi-ui`。风格档案以独立版本目录保存，各版本带有从元数据生成的 CHANGELOG.md，沿用固定的父档案版本。初始化保留已存在的 PRODUCT.md、DESIGN.md 和配置，并为真正的空项目创建 `src/styles/tokens.css` 与组件目录。已有项目的 Token 与组件由开发技能检查后按技术栈接入。 [风格档案结构](skills/yi-ui-style-studio/references/style-profile-schema.md)
+
+## 1.1 风格档案
+
+[场景与设计判断](references/design-principles.md)说明如何选布局、菜单和反馈。织语使用黑白灰阶，拾页使用暖纸色与陶色。两套档案均提供键盘搜索和动效规格。用量、任务和回复均为本地演示。织语的历史存储在当前浏览器；拾页的会话在刷新后重置。
+
+新项目默认选择 1.1.0。已固定到 1.0.0 的内置档案继续提供原变量和设计文档，最新模板请使用 1.1.0。用 `style activate builtin:chatgpt@1.1.0` 或 `style activate builtin:claude-desktop@1.1.0` 切换，再核对项目内已复制的变量和文档；脚本不会覆盖已有文件。

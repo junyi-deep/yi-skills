@@ -11,7 +11,12 @@ const messages = byId('messages');
 const search = byId('search-dialog');
 const searchInput = byId('search-input');
 const notify = createFeedback(byId('feedback'));
-const recents = ['项目文档初稿', '本周待跟进事项', '界面评审笔记'];
+const recents = [
+  ['项目文档初稿', '把会议结论按背景、范围和验收标准写成草稿。'],
+  ['本周待跟进事项', '周三前确认打样时间，周五收集试用反馈。'],
+  ['界面评审笔记', '检查窄屏侧栏、键盘顺序和搜索返回位置。'],
+].map(([title, text]) => ({ title, messages: [{ text, role: 'assistant' }] }));
+let active;
 const responses = {
   balanced: '先按目标、现状和下一步整理。把已知事实与待确认问题分别记录，再选择一个可以独立完成的小步骤。',
   brief: '建议先写清目标，再列出一件现在能做的事。',
@@ -26,6 +31,8 @@ function setRail(open) {
   frame.classList.toggle('rail-open', open);
   railToggle.setAttribute('aria-expanded', String(open));
   byId('rail').inert = !open;
+  document.querySelector('.scrim').hidden = !(mobile.matches && open);
+  document.querySelector('.workbench').inert = mobile.matches && open;
 }
 setRail(!mobile.matches);
 mobile.addEventListener('change', () => setRail(!mobile.matches));
@@ -37,10 +44,13 @@ mountOptionMenu(byId('mode-trigger'), byId('mode-menu'), (value, label) => {
 });
 
 function resetChat(title, focusInput = true) {
+  if (pending) active.messages.at(-1).text = '已停止生成。';
+  active = undefined;
   clearTimeout(pending);
   pending = undefined;
   byId('crumb').textContent = title;
-  byId('title').textContent = title === '编辑工作台' ? '先从一件手头的事开始' : title;
+  byId('topic-title').textContent = title === '编辑工作台' ? '今天想写点什么？' : title;
+  renderRecents();
   byId('welcome').hidden = false;
   byId('prompts').hidden = false;
   messages.replaceChildren();
@@ -50,24 +60,44 @@ function resetChat(title, focusInput = true) {
   if (focusInput) prompt.focus();
 }
 
-function createRecent(title, closeSearch = false) {
+function renderRecents() {
+  byId('recent').replaceChildren(...recents.map(item => createRecent(item)));
+}
+function createRecent(item, closeSearch = false) {
+  const { title } = item;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'item';
-  button.textContent = title;
+  const name = document.createElement('span');
+  name.textContent = title;
+  button.append(name);
+  if (active === item) button.setAttribute('aria-current', 'true');
+  if (closeSearch) {
+    const preview = document.createElement('small');
+    const text = searchInput.value.trim();
+    const match = (text && item.messages.find(part => part.text.includes(text))) || item.messages.at(-1);
+    const start = Math.max(0, match.text.indexOf(text) - 8);
+    preview.textContent = (start ? '…' : '') + match.text.slice(start, start + 90);
+    button.append(preview);
+  }
   button.addEventListener('click', () => {
     if (closeSearch) {
       lastTrigger = prompt;
       search.close();
     }
     resetChat(title);
+    active = item;
+    byId('prompts').hidden = true;
+    for (const part of item.messages) appendMessage(part.text, part.role);
+    renderRecents();
   });
   return button;
 }
 
 function renderSearch() {
-  const matches = recents.filter((title) => title.includes(searchInput.value.trim()));
-  byId('search-results').replaceChildren(...matches.map((title) => createRecent(title, true)));
+  const matches = recents.filter(({ title, messages }) =>
+    [title, ...messages.map(part => part.text)].some(text => text.includes(searchInput.value.trim())));
+  byId('search-results').replaceChildren(...matches.map(item => createRecent(item, true)));
   if (!matches.length) byId('search-results').textContent = '没有匹配的会话。';
 }
 
@@ -96,7 +126,7 @@ document.addEventListener('keydown', (event) => {
     railToggle.focus();
   }
 });
-byId('recent').replaceChildren(...recents.map((title) => createRecent(title)));
+renderRecents();
 byId('new-chat').addEventListener('click', () => resetChat('新会话'));
 for (const button of document.querySelectorAll('[data-topic]')) {
   button.addEventListener('click', () => {
@@ -110,7 +140,8 @@ for (const button of document.querySelectorAll('[data-topic]')) {
 
 function updateSend() {
   send.disabled = !prompt.value.trim() && !pending;
-  send.textContent = pending ? '停止回复' : '发送 ↑';
+  send.setAttribute('aria-label', pending ? '停止回复' : '发送');
+  send.querySelector('use').setAttribute('href', '../../icons.svg#' + (pending ? 'stop' : 'arrow'));
 }
 function appendMessage(text, role) {
   const message = document.createElement('p');
@@ -138,7 +169,7 @@ byId('composer').addEventListener('submit', (event) => {
   if (pending) {
     clearTimeout(pending);
     pending = undefined;
-    messages.lastElementChild.textContent = '已停止生成。';
+    messages.lastElementChild.textContent = active.messages.at(-1).text = '已停止生成。';
     updateSend();
     return;
   }
@@ -146,20 +177,68 @@ byId('composer').addEventListener('submit', (event) => {
   if (!text) return;
   byId('welcome').hidden = true;
   byId('prompts').hidden = true;
+  if (!active) {
+    active = { title: text.slice(0, 42), messages: [] };
+    recents.unshift(active);
+    byId('crumb').textContent = active.title;
+    renderRecents();
+  }
+  active.messages.push({ text, role: 'user' }, { text: '正在整理…', role: 'assistant' });
   appendMessage(text, 'user');
   const reply = appendMessage('正在整理…', 'assistant');
+  reply.scrollIntoView({ block: 'center' });
   prompt.value = '';
   pending = setTimeout(() => {
-    reply.textContent = responses[mode];
+    reply.textContent = active.messages.at(-1).text = responses[mode];
     pending = undefined;
     updateSend();
     notify('回复已完成');
-  }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 900);
+  }, reduced() ? 80 : 900);
   updateSend();
 });
 
+let preferences = {};
+try { preferences = JSON.parse(localStorage.getItem('yi-ui-playground')) || {}; } catch {}
+const darkMode = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+  const dark = preferences.theme === 'dark' || (preferences.theme !== 'light' && darkMode.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.dataset.motion = preferences.motion ?? 'system';
+  byId('theme').setAttribute('aria-pressed', String(dark));
+}
+applyTheme();
+darkMode.addEventListener('change', applyTheme);
 byId('theme').addEventListener('click', () => {
   const dark = document.documentElement.dataset.theme !== 'dark';
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  byId('theme').setAttribute('aria-pressed', String(dark));
+  preferences.theme = dark ? 'dark' : 'light';
+  try { localStorage.setItem('yi-ui-playground', JSON.stringify(preferences)); } catch { notify('仅本页生效'); }
+  applyTheme();
+});
+
+function reduced() {
+  return document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+const scrim = document.querySelector('.scrim');
+scrim.addEventListener('click', () => {
+  railToggle.click();
+  railToggle.focus();
+});
+railToggle.addEventListener('click', () => {
+  if (!scrim.hidden) document.getElementById('new-chat').focus();
+});
+document.querySelector('kbd').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+const results = document.getElementById('search-results');
+results.addEventListener('keydown', event => {
+  if (event.isComposing) return;
+  const rows = [...results.querySelectorAll('button')];
+  const index = rows.indexOf(document.activeElement);
+  const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: rows.length - 1 }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  (next < 0 ? document.getElementById('search-input') : rows[Math.min(next, rows.length - 1)]).focus();
+});
+search.addEventListener('click', event => {
+  const box = search.getBoundingClientRect();
+  if (event.target === search && (event.clientX < box.left || event.clientX > box.right ||
+    event.clientY < box.top || event.clientY > box.bottom)) search.close();
 });

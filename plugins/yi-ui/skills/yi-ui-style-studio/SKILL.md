@@ -16,4 +16,4 @@ CLI 位于 [yi_ui.py](../../scripts/yi_ui.py)，用 `python3 <脚本绝对路径
 | 从默认列表隐藏个人风格或重新显示 | `style archive ID`、`style restore ID` |
 | 导出跨项目目录或随项目分发 | `style export IDENTIFIER --into DIRECTORY`、`style vendor IDENTIFIER` |
 
-IDENTIFIER 可写为 `builtin:claude-desktop@1.0.0` 或 `my-style@1.1.0`。未指定版本时，命令会先按来源顺序选中风格库，再取最高版本。项目激活时固定来源和版本。新 Profile 流程见 [创建流程](references/style-creation-workflow.md)，字段、布局及继承规则见 [档案格式](references/style-profile-schema.md)。
+IDENTIFIER 可写为 `builtin:claude-desktop@1.1.0` 或 `my-style@1.1.0`。未指定版本时，命令会先按来源顺序选中风格库，再取最高版本。项目激活时固定来源和版本。新 Profile 流程见 [创建流程](references/style-creation-workflow.md)，字段、布局及继承规则见 [档案格式](references/style-profile-schema.md)。

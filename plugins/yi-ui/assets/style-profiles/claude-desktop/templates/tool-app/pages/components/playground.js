@@ -75,13 +75,13 @@ function applyTheme() {
   const theme = ['light', 'dark'].includes(preferences.theme) ? preferences.theme : 'system';
   const dark = theme === 'dark' || (theme === 'system' && systemTheme.matches);
   root.dataset.theme = dark ? 'dark' : 'light';
-  byId('theme').value = theme;
+  byId('theme').querySelector(`[value="${theme}"]`).checked = true;
   byId('theme-toggle').setAttribute('aria-pressed', String(dark));
   drawPalette();
 }
 
 byId('theme').addEventListener('change', (event) => {
-  savePreference({ theme: event.currentTarget.value });
+  savePreference({ theme: event.target.value });
   applyTheme();
 });
 byId('theme-toggle').addEventListener('click', () => {
@@ -91,11 +91,11 @@ byId('theme-toggle').addEventListener('click', () => {
 systemTheme.addEventListener('change', applyTheme);
 applyTheme();
 
-byId('motion').value = preferences.motion === 'reduce' ? 'reduce' : 'system';
-root.dataset.motion = byId('motion').value;
+root.dataset.motion = preferences.motion === 'reduce' ? 'reduce' : 'system';
+byId('motion').querySelector(`[value="${root.dataset.motion}"]`).checked = true;
 byId('motion').addEventListener('change', (event) => {
-  savePreference({ motion: event.currentTarget.value });
-  root.dataset.motion = event.currentTarget.value;
+  savePreference({ motion: event.target.value });
+  root.dataset.motion = event.target.value;
 });
 
 for (const token of ['space-1', 'space-2', 'space-3', 'space-4', 'space-6', 'space-8']) {
@@ -194,7 +194,7 @@ function showCommands() {
   byId('command-dialog').showModal();
 }
 byId('open-commands').addEventListener('click', showCommands);
-byId('command-search').addEventListener('input', (event) => drawSectionLinks(byId('command-results'), event.currentTarget.value));
+byId('command-search').addEventListener('input', (event) => drawSectionLinks(byId('command-results'), event.target.value));
 byId('command-search').addEventListener('keydown', (event) => {
   if (event.isComposing) return;
   if (event.key === 'ArrowDown') {

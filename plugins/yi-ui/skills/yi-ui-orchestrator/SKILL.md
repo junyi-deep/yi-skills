@@ -5,6 +5,8 @@ description: 处理明确要求使用 yi-ui、Junyi 个人 UI 风格或 Claude D
 
 # yi-ui
 
+创建、重构或审查界面时先按[场景与设计判断](../../references/design-principles.md)确定任务、首屏与反馈范围，再进入对应流程。
+
 从当前技能文件定位插件根目录（上两级）。所有相对资源均从其链接所在文件解析。调用共享脚本时使用该根目录下的绝对脚本路径，将目标项目通过 `--project` 传入。
 
 1. 识别目标是新项目、现有页面、风格库还是设计质量。项目任务先读取现有 `PRODUCT.md`、`DESIGN.md`、`.yi-ui/config.json` 和相关实现。

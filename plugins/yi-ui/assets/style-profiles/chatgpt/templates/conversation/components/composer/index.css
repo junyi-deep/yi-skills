@@ -1,23 +1,24 @@
 yi-composer { display: block; }
-.compose {
-  padding: 12px;
-  background: var(--yi-panel);
-  border: 1px solid var(--yi-line);
-  border-radius: 13px;
-  box-shadow: 0 6px 24px #1027220b;
-  transition: border-color var(--yi-motion-fast), box-shadow var(--yi-motion-base);
-}
-.compose:focus-within { border-color: var(--yi-control-border); box-shadow: 0 6px 24px #1027221c; }
-.compose textarea {
-  background: transparent; border: 0; width: 100%; min-height: 52px; max-height: 155px; field-sizing: content; resize: none;
-  outline: 0; display: block; padding: 4px;
-}
+.compose { padding: 12px; background: var(--yi-panel); border: 1px solid var(--yi-line); border-radius: 26px; box-shadow: 0 2px 8px #0000000d; transition: border-color var(--yi-motion-fast); }
+.compose:focus-within { border-color: var(--yi-control-border); }
+.compose textarea { background: transparent; border: 0; width: 100%; min-height: 36px; line-height: 26px; max-height: 25dvh; field-sizing: content; resize: none; outline: 0; display: block; padding: 5px 9px; font-size: 1rem; }
 .compose textarea::placeholder { color: var(--yi-muted); }
-.compose-bar { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
-.compose-hint { margin-left: auto; font-size: .73rem; color: var(--yi-muted); }
-.compose-send { background: var(--yi-accent); color: var(--yi-on-accent); min-height: 34px; padding: 5px 11px; border-radius: 8px; font-size: .83rem; font-weight: 700; }
-.compose-send:not(:disabled):hover { filter: brightness(1.07); }
-.attachments { display: flex; flex-wrap: wrap; gap: 6px; }
+.compose-bar { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.compose-hint { margin-left: auto; font-size: .75rem; color: var(--yi-muted); }
+.compose-send, .attach { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; color: var(--yi-ink); }
+.compose-send { background: var(--yi-accent); color: var(--yi-on-accent); }
+.compose-send:disabled { opacity: .32; }
+.compose-send .icon { stroke-width: 2.3; }
+.compose-send[aria-label="停止回复"] .icon { fill: currentColor; }
+.attach .icon { width: 22px; height: 22px; }
+.attachments { display: flex; flex-wrap: wrap; gap: 6px; max-height: 18dvh; overflow: auto; }
 .attachments:empty { display: none; }
-.attachment { background: var(--yi-accent-soft); color: var(--yi-accent); border-radius: 5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 8px; font-size: .77rem; }
-.attach { font-size: .77rem; }
+.attachment { background: var(--yi-hover); border-radius: 10px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; font-size: .8rem; }
+@media (max-width: 740px), (pointer: coarse) { .compose-send, .attach { width: 44px; height: 44px; } .compose-hint { visibility: hidden; } }
+/* 空白对话只留一行，附加文件或换行时工具栏移到下方。 */
+.stage .compose:not(.expanded) { display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 9px; border-radius: 30px; }
+.stage .compose:not(.expanded) .compose-bar { display: contents; }
+.stage .compose:not(.expanded) .compose-hint { display: none; }
+.stage .compose:not(.expanded) textarea { min-height: 0; min-width: 0; grid-area: 1 / 2; line-height: 26px; }
+.stage .compose:not(.expanded) .attach { grid-area: 1 / 1; }
+.stage .compose:not(.expanded) .compose-send { grid-area: 1 / 3; }

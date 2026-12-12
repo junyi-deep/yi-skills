@@ -6,27 +6,29 @@
   <title>织语 · 工作台设置</title>
   <link rel="stylesheet" href="../../../../tokens.css">
   <link rel="stylesheet" href="../../base.css">
-  <style>
-    .settings { max-width: 560px; }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--yi-line); }
-    .row select { padding: 5px 7px; border: 1px solid var(--yi-control-border); background: var(--yi-panel); border-radius: 6px; }
-    fieldset { margin: 20px 0 0; padding: 0; border: 0; }
-    legend { font-weight: 700; }
-    dialog { width: min(370px, calc(100% - 24px)); background: var(--yi-panel); color: var(--yi-ink); border: 1px solid var(--yi-line); border-radius: 12px; }
-    dialog::backdrop { background: #0d1c2266; }
-    dialog h2 { font-size: 1rem; }
-    dialog[open] { animation: enter 150ms ease-out both; }
-  </style>
+  <link rel="stylesheet" href="../../components/choice-menu/index.css">
+  <link rel="stylesheet" href="settings.css">
   <script type="module" src="settings.js"></script>
 </head>
 <body>
-  <header class="page-top"><a href="../workspace/">返回工作台</a><span class="muted">织语</span></header>
+  <header class="page-top"><a href="../workspace/"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#back"/></svg>返回工作台</a><span class="muted">织语</span></header>
   <main class="content settings">
     <h1>工作台设置</h1>
     <fieldset>
       <legend>显示</legend>
-      <div class="row"><label for="theme">颜色主题</label><select id="theme"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></div>
-      <div class="row"><label for="motion">动效</label><select id="motion"><option value="system">跟随系统</option><option value="reduce">减少动效</option></select></div>
+      <div class="row"><span id="theme-label"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#moon"/></svg>颜色主题</span>
+        <button id="theme" class="choice" aria-labelledby="theme-label theme-value" popovertarget="theme-menu"><span id="theme-value"></span><svg class="icon" aria-hidden="true"><use href="../../icons.svg#down"/></svg></button>
+        <div id="theme-menu" role="menu" aria-labelledby="theme-label" popover>
+          <button type="button" role="menuitemradio" data-value="system" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#system"/></svg>跟随系统<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
+          <button type="button" role="menuitemradio" data-value="light" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#sun"/></svg>浅色<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
+          <button type="button" role="menuitemradio" data-value="dark" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#moon"/></svg>深色<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
+        </div></div>
+      <div class="row"><span id="motion-label"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#motion"/></svg>动效</span>
+        <button id="motion" class="choice" aria-labelledby="motion-label motion-value" popovertarget="motion-menu"><span id="motion-value"></span><svg class="icon" aria-hidden="true"><use href="../../icons.svg#down"/></svg></button>
+        <div id="motion-menu" role="menu" aria-labelledby="motion-label" popover>
+          <button type="button" role="menuitemradio" data-value="system" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#motion"/></svg>跟随系统<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
+          <button type="button" role="menuitemradio" data-value="reduce" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#layers"/></svg>减少动效<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
+        </div></div>
     </fieldset>
     <fieldset>
       <legend>本地数据</legend>

@@ -2,9 +2,9 @@
 :root[data-motion='reduce'] { --reply-step: 0ms; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; font: 15px/1.6 system-ui, sans-serif; color: var(--yi-ink); background: var(--yi-canvas); }
+body { margin: 0; font: 15px/1.6 var(--yi-font-body); color: var(--yi-ink); background: var(--yi-canvas); }
 a { color: inherit; text-underline-offset: .22em; }
-button, textarea, input, select { color: inherit; font: inherit; }
+button, textarea, input { color: inherit; font: inherit; }
 button { border: 0; background: transparent; cursor: pointer; border-radius: 6px; transition: background 130ms, transform 130ms; }
 button:disabled { cursor: default; opacity: .43; }
 button:not(:disabled):active { transform: translateY(1px); }
@@ -14,7 +14,7 @@ button:not(:disabled):active { transform: translateY(1px); }
 .quiet { min-height: 32px; padding: 5px 8px; color: var(--yi-muted); }
 .quiet:hover:not(:disabled) { background: var(--yi-hover); color: var(--yi-ink); }
 .bordered { border: 1px solid var(--yi-line); }
-.page-top { min-height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 8px clamp(13px, 3vw, 31px); border-block-end: 1px solid var(--yi-line); background: var(--yi-panel); gap: 8px; }
+.page-top { min-height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 8px clamp(13px, 3vw, 31px); gap: 8px; }
 .page-top a { font-size: .81rem; }
 .muted { color: var(--yi-muted); }
 .content { width: min(710px, calc(100% - 36px)); margin: 45px auto; }
@@ -25,4 +25,13 @@ button:not(:disabled):active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
   :root { --reply-step: 0ms; }
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}
+.icon { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.page-top a, .choice { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 6px 10px; border-radius: 10px; }
+.page-top a:hover, .choice:hover, .choice[aria-expanded=true] { background: var(--yi-hover); }
+[popover], dialog { padding: 6px; border: 1px solid var(--yi-line); border-radius: 16px; box-shadow: var(--yi-shadow-float); color: var(--yi-ink); background: var(--yi-panel); }
+[popover]:popover-open, dialog[open] { animation: enter var(--yi-motion-base) var(--yi-motion-ease); }
+dialog::backdrop { background: #0005; }
+@media (pointer: coarse), (max-width: 740px) {
+  button:not(:disabled), .page-top a { min-height: 44px; }
 }

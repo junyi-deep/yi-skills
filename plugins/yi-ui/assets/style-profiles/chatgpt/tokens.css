@@ -1,18 +1,18 @@
 :root {
-  --yi-canvas: #f7faf9;
+  --yi-canvas: #ffffff;
   --yi-panel: #ffffff;
-  --yi-rail: #e9f2f1;
-  --yi-hover: #edf5f4;
-  --yi-ink: #142925;
-  --yi-muted: #465e59;
-  --yi-line: #d1dfdb;
-  --yi-control-border: #748d87;
-  --yi-accent: #006352;
-  --yi-accent-soft: #d7ece7;
+  --yi-rail: #f9f9f9;
+  --yi-hover: #eeeeee;
+  --yi-ink: #171717;
+  --yi-muted: #636363;
+  --yi-line: #e6e6e6;
+  --yi-control-border: #888888;
+  --yi-accent: #171717;
+  --yi-accent-soft: #ebebeb;
   --yi-on-accent: #ffffff;
-  --yi-danger: #a02d37;
-  --yi-danger-soft: #f8e7e8;
-  --yi-focus: #087668;
+  --yi-danger: #b42328;
+  --yi-danger-soft: #fceeee;
+  --yi-focus: #454545;
   --yi-space-1: 4px;
   --yi-space-2: 8px;
   --yi-space-3: 12px;
@@ -22,9 +22,9 @@
   --yi-radius-control: 8px;
   --yi-radius-panel: 14px;
   --yi-border-width: 1px;
-  --yi-shadow-float: 0 10px 30px #181a1724;
-  --yi-font-body: "DM Sans", system-ui, sans-serif;
-  --yi-font-heading: "DM Sans", system-ui, sans-serif;
+  --yi-shadow-float: 0 8px 32px #00000014, 0 2px 6px #0000000a;
+  --yi-font-body: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --yi-font-heading: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   --yi-motion-fast: 120ms;
   --yi-motion-base: 180ms;
   --yi-motion-ease: cubic-bezier(.2,.75,.25,1);
@@ -32,19 +32,19 @@
 }
 
 :root[data-theme="dark"] {
-  --yi-canvas: #101e23;
-  --yi-panel: #16272d;
-  --yi-rail: #132329;
-  --yi-hover: #1b3239;
-  --yi-ink: #eff8f6;
-  --yi-muted: #a9c0bc;
-  --yi-line: #314951;
-  --yi-control-border: #68858a;
-  --yi-accent: #83dcca;
-  --yi-accent-soft: #1c4948;
-  --yi-on-accent: #102722;
-  --yi-danger: #ffb0b4;
-  --yi-danger-soft: #512c34;
-  --yi-focus: #88e3d2;
+  --yi-canvas: #212121;
+  --yi-panel: #303030;
+  --yi-rail: #181818;
+  --yi-hover: #363636;
+  --yi-ink: #f5f5f5;
+  --yi-muted: #b4b4b4;
+  --yi-line: #414141;
+  --yi-control-border: #929292;
+  --yi-accent: #f5f5f5;
+  --yi-accent-soft: #383838;
+  --yi-on-accent: #171717;
+  --yi-danger: #ffaaa6;
+  --yi-danger-soft: #47282a;
+  --yi-focus: #dadada;
   color-scheme: dark;
 }
