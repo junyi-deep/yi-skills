@@ -10,6 +10,38 @@
   },
   "plugins": [
     {
+      "name": "dsh-yi-slides",
+      "title": {
+        "en": "yi-slides",
+        "zh": "HTML 演示稿"
+      },
+      "description": {
+        "en": "把材料编排为可离线播放的浅色 HTML 演示稿，支持发布会讲述与多卡片分析两种风格。",
+        "zh": "把材料编排为可离线播放的浅色 HTML 演示稿，支持发布会讲述与多卡片分析两种风格。"
+      },
+      "author": "junyi",
+      "homepage": "https://github.com/junyi-deep/yi-skills/tree/main/plugins/yi-slides",
+      "repository": {
+        "url": "https://github.com/junyi-deep/yi-skills",
+        "directory": "plugins/yi-slides"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797070998,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/junyi-deep/yi-skills.git",
+            "commit": "8cd9cca0ee49fbe0f6d3ad19f58a8116d94fb966",
+            "path": "plugins/yi-slides"
+          },
+          "engines": {
+            "dsh": "0.2.3-alpha.4"
+          }
+        }
+      ]
+    },
+    {
       "name": "dsh-yi-ui",
       "title": {
         "en": "yi-ui",
