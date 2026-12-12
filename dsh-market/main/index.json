@@ -27,12 +27,12 @@
       },
       "versions": [
         {
-          "version": "0.2.0",
-          "publishTimestamp": 1797038748,
+          "version": "0.3.0",
+          "publishTimestamp": 1797068239,
           "source": {
             "type": "git",
             "url": "https://github.com/junyi-deep/yi-skills.git",
-            "commit": "c95ddfaa15d45724b0d331c418e8e3bb8d53d8c9",
+            "commit": "349e328ab0aeaa993b55d880f11e2b130e4dc364",
             "path": "plugins/yi-ui"
           },
           "engines": {
