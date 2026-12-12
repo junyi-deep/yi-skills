@@ -39,7 +39,7 @@ describe('marketplace generation', () => {
     expect(collect(join(dir, 'package.json'))).toMatchObject({ name: 'dsh-example-plugin', version: '0.1.0' })
     expect(collect(join(root, '.agents/plugins/marketplace.json')).plugins[0].source.path).toBe('./plugins/example-plugin')
     expect(collect(join(root, 'dsh-market/index.json')).plugins).toEqual([])
-    expect(generate(repo).plugins.map(plugin => plugin.metadata.id)).toEqual(['yi-ui'])
+    expect(generate(repo).plugins.map(plugin => plugin.metadata.id)).toEqual(['yi-slides', 'yi-ui'])
   })
 
   test('rejects invalid versions, paths and skill metadata', () => {

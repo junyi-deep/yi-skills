@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/agent-plugin.schema.json
+schemaVersion: 1
+id: yi-slides
+name: yi-slides
+title:
+  en: yi-slides
+  zh: HTML 演示稿
+version: 0.1.0
+description: 把材料编排为可离线播放的浅色 HTML 演示稿，支持发布会讲述与多卡片分析两种风格。
+author:
+  name: junyi
+license: MIT
+homepage: https://github.com/junyi-deep/yi-skills/tree/main/plugins/yi-slides
+repository: https://github.com/junyi-deep/yi-skills
+keywords: [slides, presentation, html, keynote, insight]
+category: Design
+compatibility:
+  claudeCode: ">=2.1.337"
+  codex: ">=0.153.4"
+  dsh: "0.2.3-alpha.4"
+distribution:
+  claude: true
+  codex: true
+  dsh: true
+components:
+  skills:
+    - path: skills/yi-slides
+      targets: [claude, codex, dsh]

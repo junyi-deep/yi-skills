@@ -15,6 +15,6 @@
 | 市场更新 | Marketplace refresh | Marketplace upgrade | 自定义索引为实验功能 |
 | 版本 | 每插件 SemVer | 每插件 SemVer | 索引发布时按提交固定版本 |
 
-yi-ui 交付共享技能、Claude 命令和 DSH Provider。Hook 与 MCP 配置能力用于其他有真实组件的插件；yi-ui 不启用这些组件。
+yi-slides 在三个平台共享同一技能、生成器和模板，生成时需要 Python 3.9+，播放时使用现代浏览器。yi-ui 交付共享技能、Claude 命令和 DSH Provider。Hook 与 MCP 配置能力用于其他有真实组件的插件；yi-ui 不启用这些组件。
 
 规范来源 [Claude Manifest](https://code.claude.com/docs/en/plugins/manifest-reference) · [Claude Marketplace](https://code.claude.com/docs/en/plugins/marketplace-reference) · [Codex Portable Plugins](https://developers.openai.com/plugins/build/plugins) · [DSH Skills](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) · [DSH 市场](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.md)。

@@ -5,6 +5,18 @@
   },
   "plugins": [
     {
+      "name": "yi-slides",
+      "source": {
+        "source": "local",
+        "path": "./plugins/yi-slides"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    },
+    {
       "name": "yi-ui",
       "source": {
         "source": "local",

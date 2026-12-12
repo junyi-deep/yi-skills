@@ -1,6 +1,11 @@
 # yi-skills
 
-Junyi 的个人智能体技能集合。仓库根目录提供 Claude Code 和 Codex 的插件市场。DeepSeek Harness（DSH）支持从 Git 安装插件包，并可直接订阅主分支索引。插件按领域和安装边界拆分。当前市场提供前端设计与交互插件 [yi-ui](plugins/yi-ui/README.md)。
+Junyi 的个人智能体技能集合。仓库根目录提供 Claude Code 和 Codex 的插件市场。DeepSeek Harness（DSH）支持从 Git 安装插件包，并可直接订阅主分支索引。插件按领域和安装边界拆分。当前市场提供两个独立插件。
+
+- [yi-ui](plugins/yi-ui/README.md) 用于前端设计与交互。
+- [yi-slides](plugins/yi-slides/README.md) 将材料制作成单文件离线 HTML 演示稿，支持 Keynote 发布会和 Insight 多卡片分析。
+
+下面按需选择对应插件的安装命令。
 
 ## 安装与更新
 
@@ -11,6 +16,7 @@ Junyi 的个人智能体技能集合。仓库根目录提供 Claude Code 和 Cod
 ```sh
 claude plugin marketplace add junyi-deep/yi-skills
 claude plugin install yi-ui@yi-skills
+claude plugin install yi-slides@yi-skills
 ```
 
 从本地仓库副本注册时，在仓库根目录用 `claude plugin marketplace add "$PWD"`。刷新市场用 `claude plugin marketplace update yi-skills`，更新插件用 `claude plugin update yi-ui@yi-skills`，卸载用 `claude plugin uninstall yi-ui@yi-skills`。如需移除市场，运行 `claude plugin marketplace remove yi-skills`。新会话中可用 `/yi-ui:doctor`、`/yi-ui:init` 或 `/yi-ui:style list`。
@@ -20,6 +26,7 @@ claude plugin install yi-ui@yi-skills
 ```sh
 codex plugin marketplace add junyi-deep/yi-skills
 codex plugin add yi-ui@yi-skills
+codex plugin add yi-slides@yi-skills
 codex plugin list
 ```
 
@@ -31,9 +38,10 @@ codex plugin list
 
 ```sh
 dsh plugin --profile web add "$PWD/plugins/yi-ui"
+dsh plugin --profile web add "$PWD/plugins/yi-slides"
 ```
 
-在 Plugins 的 Experimental Plugins 中启用 Custom Plugin Indexes，在 Discover 添加 `https://raw.githubusercontent.com/junyi-deep/yi-skills/main/dsh-market/main/index.json` 并选中 **dsh-yi-ui** 安装。重新加载 Discover 可刷新索引。选择新版本并确认即可更新。CLI 也支持通过完整提交 SHA 安装 Git 子目录。
+在 Plugins 的 Experimental Plugins 中启用 Custom Plugin Indexes，在 Discover 添加 `https://raw.githubusercontent.com/junyi-deep/yi-skills/main/dsh-market/main/index.json` 并选中 **dsh-yi-ui** 或 **dsh-yi-slides** 安装。重新加载 Discover 可刷新索引。选择新版本并确认即可更新。CLI 也支持通过完整提交 SHA 安装 Git 子目录。
 
 ```sh
 dsh plugin --profile web add 'git+https://github.com/junyi-deep/yi-skills.git#<40 位 SHA>&path:/plugins/yi-ui'
@@ -52,7 +60,8 @@ yi-skills/
 ├── .agents/plugins/            # Codex 市场
 ├── dsh-market/                 # DSH 主分支订阅索引与发布模板
 ├── plugins/
-│   └── yi-ui/                  # 首个插件，十个技能和风格管理工具
+│   ├── yi-slides/              # HTML 演示稿技能和离线生成器
+│   └── yi-ui/                  # 前端设计技能和风格管理工具
 ├── tools/marketplace-builder/  # 元数据解析、校验和平台适配
 ├── schemas/                    # 生成元数据与平台格式定义
 ├── tests/                     # 测试与 example-plugin 夹具

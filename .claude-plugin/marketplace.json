@@ -8,6 +8,13 @@
   },
   "plugins": [
     {
+      "name": "yi-slides",
+      "source": "./plugins/yi-slides",
+      "description": "把材料编排为可离线播放的浅色 HTML 演示稿，支持发布会讲述与多卡片分析两种风格。",
+      "version": "0.1.0",
+      "category": "Design"
+    },
+    {
       "name": "yi-ui",
       "source": "./plugins/yi-ui",
       "description": "用于设计、开发和持续演进工具型界面的个人设计与交互系统。",
