@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "yi-slides",
-  "version": "0.1.0",
-  "description": "把材料编排为可离线播放的浅色 HTML 演示稿，支持发布会讲述与多卡片分析两种风格。",
+  "version": "0.2.0",
+  "description": "从目标访谈、材料分析和逐章审稿到制作离线 HTML 演示稿，支持跨会话续作、发布会讲述与多卡片分析。",
   "author": {
     "name": "junyi"
   },
