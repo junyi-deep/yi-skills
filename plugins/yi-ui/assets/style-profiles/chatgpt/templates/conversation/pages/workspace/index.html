@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>织语 · 智能体工作台</title>
+  <link rel="stylesheet" href="../../../../tokens.css">
+  <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../components/composer/index.css">
+  <link rel="stylesheet" href="../../components/mode-switch/index.css">
+  <link rel="stylesheet" href="workspace.css">
+  <script type="module" src="workspace.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳到主要内容</a>
+  <div id="shell" class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="会话侧栏">
+      <div class="brand"><span class="logo" aria-hidden="true">织</span><strong>织语</strong></div>
+      <button id="new" type="button" class="new">＋ 新建任务</button>
+      <button id="open-search" type="button" class="side-link">搜索历史 <kbd>⌘ K</kbd></button>
+      <section class="recent" aria-labelledby="recent-title">
+        <h2 id="recent-title">最近任务</h2>
+        <div id="history"></div>
+      </section>
+      <nav class="side-footer" aria-label="工作台入口">
+        <a href="../focus/">专注输入 <span aria-hidden="true">↗</span></a>
+        <a href="../settings/">工作台设置</a>
+      </nav>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="page-top">
+        <button type="button" id="toggle-sidebar" class="quiet" aria-controls="sidebar" aria-expanded="true">侧栏</button>
+        <div id="modes" class="mode-switch" role="group" aria-label="工作模式">
+          <button type="button" data-mode="chat" aria-pressed="true">对话</button>
+          <button type="button" data-mode="work" aria-pressed="false">工作</button>
+          <button type="button" data-mode="code" aria-pressed="false">代码</button>
+        </div>
+        <span class="offline">本地演示</span>
+      </header>
+      <div class="work-area" id="work-area">
+        <div id="stage" class="stage">
+          <section id="start" class="start">
+            <div class="thread-sign" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h1 id="stage-title">把接下来的一步说清楚</h1>
+            <p id="stage-detail">先问一个问题，或请工作台帮你梳理一段材料。</p>
+          </section>
+          <div id="thread" class="transcript" aria-label="任务消息"></div>
+          <div class="draft">
+            <yi-composer id="composer"></yi-composer>
+            <div id="tasks" class="tasks" aria-label="示例任务"></div>
+            <p id="status" class="status" role="status"></p>
+          </div>
+        </div>
+        <aside class="mode-context" id="mode-context" aria-label="任务上下文" hidden>
+          <section id="plan" hidden>
+            <h2>任务清单</h2>
+            <p id="plan-progress" role="status">已完成 0 / 3 项</p>
+            <label><input type="checkbox">核对材料与目标</label>
+            <label><input type="checkbox">安排执行顺序</label>
+            <label><input type="checkbox">检查交付结果</label>
+          </section>
+          <section id="snippet" hidden>
+            <h2>代码片段</h2>
+            <p>空状态只在列表没有记录时显示。</p>
+            <pre><code>if (items.length === 0) {
+  renderEmptyState();
+}</code></pre>
+            <button type="button" class="quiet bordered" id="use-snippet">加入输入框</button>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <dialog id="finder" aria-labelledby="finder-title">
+    <header><h2 id="finder-title">搜索历史</h2><form method="dialog"><button class="quiet">关闭</button></form></header>
+    <label class="sr-only" for="query">搜索标题</label><input id="query" type="search" placeholder="搜索标题…" autofocus>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ---
 name: yi-ui-impeccable-bridge
-description: 检查 yi-ui 环境、项目配置和 Impeccable 安装版本，使用已可调用的 Impeccable 命令或通过 yi-ui 内置流程继续设计工作。
+description: 检查 yi-ui 环境、项目配置和 Impeccable 安装版本以及可用的 Modern Web Guidance 文件，使用已可调用的 Impeccable 命令或通过 yi-ui 内置流程继续设计工作。
 ---
 
 # 环境与 Impeccable
@@ -8,3 +8,5 @@ description: 检查 yi-ui 环境、项目配置和 Impeccable 安装版本，使
 运行 [yi_ui.py](../../scripts/yi_ui.py) 的 `--project <目录> doctor`。分别报告发现的技能文件和当前宿主实际可用的调用入口。需要调用或确认 Hook 时读取 [集成说明](references/impeccable-integration.md)。
 
 Impeccable 未加载时，用 yi-ui 完成产品上下文、风格种子、实现和浏览器审查。有明确安装请求和用户同意时，按官方步骤安装，通过重载后的宿主技能列表确认。
+
+浏览器原生能力、兼容性或性能问题参见 [Modern Web Guidance 接入](references/modern-web-guidance.md)。

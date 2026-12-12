@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "yi-ui",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "用于设计、开发和持续演进工具型界面的个人设计与交互系统。",
   "author": {
     "name": "junyi"

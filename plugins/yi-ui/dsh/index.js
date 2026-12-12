@@ -8,7 +8,7 @@ const invocation = { modelInvocable: true, userInvocable: true }
 const candidates = [
   {
     "name": "yi-ui-orchestrator",
-    "description": "处理明确要求使用 yi-ui、Junyi 个人 UI 风格或 Claude Desktop 灵感风格的前端任务。根据用户意图选择 yi-ui 的设计、开发、演进或检查流程。"
+    "description": "处理明确要求使用 yi-ui、Junyi 个人 UI 风格或 Claude Desktop、ChatGPT 灵感风格的前端任务。根据用户意图选择 yi-ui 的设计、开发、演进或检查流程。"
   },
   {
     "name": "yi-ui-style-studio",
@@ -36,7 +36,15 @@ const candidates = [
   },
   {
     "name": "yi-ui-impeccable-bridge",
-    "description": "检查 yi-ui 环境、项目配置和 Impeccable 安装版本，使用已可调用的 Impeccable 命令或通过 yi-ui 内置流程继续设计工作。"
+    "description": "检查 yi-ui 环境、项目配置和 Impeccable 安装版本以及可用的 Modern Web Guidance 文件，使用已可调用的 Impeccable 命令或通过 yi-ui 内置流程继续设计工作。"
+  },
+  {
+    "name": "yi-ui-template-library",
+    "description": "查找和复用 yi-ui 风格下的工具、官网、对话模板，或将已验证的页面和组件沉淀为项目或个人模板。"
+  },
+  {
+    "name": "grill-me-design",
+    "description": "以交互访谈澄清界面设计的真实诉求。可单独调用，也可在 yi-ui 初始化、界面重构或沉淀页面、组件与设计规则时使用。"
   }
 ].map(skill => {
   const base = new URL(`../skills/${skill.name}/`, import.meta.url)

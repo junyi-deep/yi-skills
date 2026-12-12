@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>织语 · 专注输入</title>
+  <link rel="stylesheet" href="../../../../tokens.css">
+  <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../components/composer/index.css">
+  <style>
+    .content { margin-block-start: clamp(30px, 12vh, 115px); max-width: 545px; }
+    #response { white-space: pre-wrap; padding: 14px; border: 1px solid var(--yi-line); background: var(--yi-panel); border-radius: 8px; }
+    #response:empty { display: none; }
+  </style>
+  <script type="module" src="focus.js"></script>
+</head>
+<body>
+  <header class="page-top"><a href="../workspace/">返回工作台</a><span class="muted">本地演示</span></header>
+  <main class="content">
+    <h1>专注写下一个任务</h1>
+    <p class="muted">输入内容与附件名，查看本地示例回复。</p>
+    <yi-composer id="composer"></yi-composer>
+    <p id="status" class="status" role="status"></p>
+    <p id="response" aria-label="示例回复"></p>
+  </main>
+</body>
+</html>

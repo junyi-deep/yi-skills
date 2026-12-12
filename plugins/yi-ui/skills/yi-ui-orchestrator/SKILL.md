@@ -1,6 +1,6 @@
 ---
 name: yi-ui-orchestrator
-description: 处理明确要求使用 yi-ui、Junyi 个人 UI 风格或 Claude Desktop 灵感风格的前端任务。根据用户意图选择 yi-ui 的设计、开发、演进或检查流程。
+description: 处理明确要求使用 yi-ui、Junyi 个人 UI 风格或 Claude Desktop、ChatGPT 灵感风格的前端任务。根据用户意图选择 yi-ui 的设计、开发、演进或检查流程。
 ---
 
 # yi-ui
@@ -13,10 +13,12 @@ description: 处理明确要求使用 yi-ui、Junyi 个人 UI 风格或 Claude D
 
 | 意图 | 技能 |
 | --- | --- |
+| 单独追问界面诉求或验证设计方案 | [设计追问](../grill-me-design/SKILL.md) |
 | 创建、切换、比较、导出风格 | [风格管理](../yi-ui-style-studio/SKILL.md) |
 | 初始化产品和设计上下文 | [项目初始化](../yi-ui-project-init/SKILL.md) |
 | 开发新页面或优化已有页面 | [前端开发](../yi-ui-frontend-builder/SKILL.md) |
 | 展开、输入、导航、反馈和动效 | [交互设计](../yi-ui-interaction-designer/SKILL.md) |
 | 记录偏好或演进正式风格 | [风格演进](../yi-ui-style-curator/SKILL.md) |
 | 审查设计和可访问性 | [设计审查](../yi-ui-design-auditor/SKILL.md) |
-| 检查环境或使用 Impeccable | [Impeccable](../yi-ui-impeccable-bridge/SKILL.md) |
+| 复用或沉淀模板、页面和组件 | [模板库](../yi-ui-template-library/SKILL.md) |
+| 检查环境或使用外部技能 | [Impeccable](../yi-ui-impeccable-bridge/SKILL.md) |

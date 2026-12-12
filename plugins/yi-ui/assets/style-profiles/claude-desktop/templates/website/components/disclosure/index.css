@@ -1,0 +1,5 @@
+.disclosure { border-block-end: 1px solid var(--yi-line); padding: 12px 0; }
+.disclosure summary { cursor: pointer; color: var(--yi-ink); font-weight: 650; }
+.disclosure[open] p { animation: disclose 180ms var(--yi-motion-ease) both; }
+@keyframes disclose { from { opacity: 0; transform: translateY(-3px); } }
+@media(prefers-reduced-motion: reduce) { .disclosure[open] p { animation: none; } }

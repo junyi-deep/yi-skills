@@ -1,0 +1,5 @@
+{
+  "name": "织语 · 智能体工作台",
+  "description": "包含对话、工作、代码演示，以及专注输入和设置。",
+  "entry": "pages/workspace/index.html"
+}

@@ -1,3 +1,5 @@
+import { mountCombobox } from '../../components/combobox/index.js';
+
 const byId = (id) => document.getElementById(id);
 const root = document.documentElement;
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
@@ -106,85 +108,14 @@ for (const token of ['space-1', 'space-2', 'space-3', 'space-4', 'space-6', 'spa
 }
 
 const layout = byId('layout');
-const listbox = byId('layout-options');
-let active = -1;
-let visible = [];
-let selectedLayout = defaults.layout;
-
-function updatePreview(mode) {
+const { select: selectLayout } = mountCombobox(layout, byId('layout-options'), layouts, (mode) => {
   const [label, summary, explanation] = layouts.get(mode);
   byId('diagram').dataset.layout = mode;
   byId('layout-summary').textContent = label + ' · ' + summary;
   byId('help-text').textContent = explanation;
-}
-
-function closeOptions() {
-  listbox.hidden = true;
-  layout.setAttribute('aria-expanded', 'false');
-  layout.removeAttribute('aria-activedescendant');
-}
-
-function setActive(index) {
-  active = index;
-  const options = [...listbox.querySelectorAll('[role="option"]')];
-  options.forEach((option, i) => option.toggleAttribute('data-active', i === index));
-  if (options[index]) layout.setAttribute('aria-activedescendant', options[index].id);
-  else layout.removeAttribute('aria-activedescendant');
-}
-
-function selectLayout(value) {
-  selectedLayout = value;
-  layout.value = layouts.get(value)[0];
   layout.removeAttribute('aria-invalid');
   layout.removeAttribute('aria-describedby');
   byId('layout-error').hidden = true;
-  updatePreview(value);
-  closeOptions();
-}
-
-function showOptions(query = '') {
-  visible = [...layouts.keys()].filter((value) => layouts.get(value)[0].includes(query.trim()));
-  const options = visible.map((value, index) => {
-    const option = document.createElement('li');
-    option.id = 'layout-option-' + index;
-    option.setAttribute('role', 'option');
-    option.setAttribute('aria-selected', String(value === selectedLayout));
-    option.textContent = layouts.get(value)[0];
-    option.addEventListener('mousedown', (event) => event.preventDefault());
-    option.addEventListener('click', () => selectLayout(value));
-    return option;
-  });
-  if (!options.length) {
-    const empty = document.createElement('li');
-    empty.className = 'no-results';
-    empty.setAttribute('role', 'presentation');
-    empty.textContent = '没有匹配的布局';
-    options.push(empty);
-  }
-  listbox.replaceChildren(...options);
-  listbox.hidden = false;
-  layout.setAttribute('aria-expanded', 'true');
-  setActive(-1);
-}
-
-layout.addEventListener('focus', () => showOptions());
-layout.addEventListener('click', () => { if (listbox.hidden) showOptions(); });
-layout.addEventListener('input', () => showOptions(layout.value));
-layout.addEventListener('blur', closeOptions);
-layout.addEventListener('keydown', (event) => {
-  if (event.isComposing) return;
-  if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
-    event.preventDefault();
-    if (listbox.hidden) showOptions();
-    const direction = event.key === 'ArrowDown' ? 1 : -1;
-    if (visible.length) setActive((active < 0 && direction < 0 ? visible.length - 1 : active + direction + visible.length) % visible.length);
-  } else if (event.key === 'Enter' && !listbox.hidden && active >= 0) {
-    event.preventDefault();
-    selectLayout(visible[active]);
-  } else if (event.key === 'Escape' && !listbox.hidden) {
-    event.preventDefault();
-    selectLayout(selectedLayout);
-  }
 });
 
 function loadWorkspace(workspace) {

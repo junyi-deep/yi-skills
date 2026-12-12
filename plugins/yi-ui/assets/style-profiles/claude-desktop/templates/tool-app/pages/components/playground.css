@@ -135,3 +135,11 @@ dialog p, dialog form, dialog nav { margin-top: 12px; }
   button, input:not([type="checkbox"]), select { min-height: 44px; }
   .diagram { min-height: 160px; }
 }
+
+[role="listbox"]:not([hidden]) {
+  max-height: min(245px, 40dvh); overflow: auto;
+  border: 1px solid var(--yi-line); scrollbar-width: thin; animation: listbox-in 135ms var(--yi-motion-ease) both;
+}
+[role="option"] { position: relative; padding-right: 30px; }
+[role="option"][aria-selected="true"]::after { content: "✓"; position: absolute; right: 10px; color: var(--yi-accent); }
+@keyframes listbox-in { from { opacity: 0; transform: translateY(-4px) scale(.99); } }

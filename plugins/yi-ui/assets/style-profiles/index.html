@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>yi-ui · 风格与模板</title>
+<link rel="stylesheet" href="claude-desktop/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--yi-ink); background: var(--yi-canvas); font: 16px/1.7 system-ui, sans-serif; }
+  main { max-width: 840px; margin: clamp(35px, 9vw, 106px) auto; padding: 0 22px; }
+  h1 { font: 650 clamp(2rem, 5vw, 3rem)/1.25 'Songti SC', serif; margin: 0; }
+  h2 { font-size: 1.04rem; margin-top: 32px; }
+  ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--yi-line); }
+  li { display: grid; grid-template-columns: minmax(165px, 1fr) 2fr; gap: 8px 25px; border-bottom: 1px solid var(--yi-line); padding: 10px 0; }
+  a { color: var(--yi-accent); font-weight: 650; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--yi-focus); outline-offset: 3px; }
+  p, span { color: var(--yi-muted); }
+  @media (max-width: 570px) { li { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <h1>风格与模板</h1>
+  <p>选择一个工作区或页面模板，查看它的布局和交互。</p>
+  <h2>Claude Desktop 灵感</h2>
+  <ul>
+    <li><a href="claude-desktop/templates/tool-app/pages/workspace/">拾页 · 工具工作区</a><span>项目侧栏、会话搜索、输入设置与本地回复。</span></li>
+    <li><a href="claude-desktop/templates/tool-app/pages/components/">拾页 · 组件预览</a><span>组合框、主题和反馈状态。</span></li>
+    <li><a href="claude-desktop/templates/website/pages/home/">拾页 · 产品官网</a><span>产品首页和使用指南。</span></li>
+  </ul>
+  <h2>ChatGPT 灵感</h2>
+  <ul>
+    <li><a href="chatgpt/templates/conversation/pages/workspace/">织语 · 智能体工作台</a><span>对话、工作与代码模式，以及历史搜索。</span></li>
+    <li><a href="chatgpt/templates/conversation/pages/focus/">织语 · 专注输入</a><span>独立的轻量输入页面，与工作区共用组件。</span></li>
+  </ul>
+</main>
+</html>

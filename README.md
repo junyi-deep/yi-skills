@@ -52,7 +52,7 @@ yi-skills/
 ├── .agents/plugins/            # Codex 市场
 ├── dsh-market/                 # DSH 索引，公开版由标签生成
 ├── plugins/
-│   └── yi-ui/                  # 首个插件，八个技能和风格管理工具
+│   └── yi-ui/                  # 首个插件，十个技能和风格管理工具
 ├── tools/marketplace-builder/  # 元数据解析、校验和平台适配
 ├── schemas/                    # 生成元数据与平台格式定义
 ├── tests/                     # 测试与 example-plugin 夹具
@@ -80,6 +80,6 @@ pnpm test:platforms
 
 平台验证使用隔离配置。缺少宿主命令行工具时会跳过，`REQUIRE_PLATFORM_TESTS=1` 将跳过视为失败。DSH 桌面版的命令包装程序可能覆盖 `DSH_HOME`，可将 `DSH_TEST_BIN` 指向独立安装的命令行工具，运行隔离测试。
 
-`python3 -m http.server 8000 --directory plugins/yi-ui/assets` 启动 [设计预览](http://localhost:8000/templates/tool-app/)。
+`python3 -m http.server 8000 --directory plugins/yi-ui/assets` 启动 [风格与模板预览](http://localhost:8000/style-profiles/)。
 
 维护参阅 [架构](docs/architecture.md)、[插件开发](docs/plugin-development.md)、[市场维护](docs/marketplace-development.md)、[兼容性](docs/platform-compatibility.md)、[发布](docs/publishing.md) 和 [安全](docs/security.md)。

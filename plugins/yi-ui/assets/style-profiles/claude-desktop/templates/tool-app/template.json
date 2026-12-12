@@ -1,0 +1,5 @@
+{
+  "name": "拾页 · 工具工作区",
+  "description": "项目侧栏、任务工作台、搜索与组件预览。",
+  "entry": "pages/workspace/index.html"
+}

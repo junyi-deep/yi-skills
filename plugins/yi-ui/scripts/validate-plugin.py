@@ -6,6 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 import yaml
 
+from template_library import describe_template, template_files
 from yi_ui import BUILTIN, ID, PLUGIN, read_yaml, validate_profile
 
 def validate():
@@ -34,9 +35,16 @@ def validate():
     for directory in BUILTIN.iterdir():
         if directory.is_dir():
             validate_profile(directory)
+            templates = directory / "templates"
+            if templates.is_dir():
+                for template in templates.iterdir():
+                    if template.is_dir():
+                        if not describe_template(template)["entry"]:
+                            raise ValueError(f"{template}: 内置模板需要入口页面")
+                        list(template_files(template))
 
 try:
     validate()
 except (KeyError, TypeError, OSError, ValueError, yaml.YAMLError) as error:
     sys.exit(str(error))
-print("已校验 yi-ui 清单、技能元数据、引用链接和内置风格档案。")
+print("已校验 yi-ui 清单、技能元数据、引用链接、内置风格档案和模板。")

@@ -1,0 +1,118 @@
+id: chatgpt
+name: ChatGPT 灵感 · 织语工作台
+description: 冷白与深墨表面配合蓝绿色操作提示，面向对话、工作与代码场景。
+version: 1.0.0
+status: active
+createdAt: '2026-12-11'
+updatedAt: '2026-12-11'
+references:
+- title: ChatGPT 桌面应用的模式与工作区参考
+  url: https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app
+designPhilosophy:
+- 操作区连续可见
+- 通过模式切换明确任务范围
+- 信息状态贴近内容
+- 保持键盘可操作
+visual:
+  surfaces: 浅色采用冷白与雾蓝灰，深色采用蓝墨色，操作强调色为蓝绿色。
+typography:
+  body: DM Sans
+  heading: DM Sans
+  numbers: 需要比较数字时采用等宽数字
+  bodySize: 14–16px
+colors:
+  light:
+    canvas: '#f7faf9'
+    panel: '#ffffff'
+    rail: '#e9f2f1'
+    hover: '#edf5f4'
+    ink: '#142925'
+    muted: '#465e59'
+    line: '#d1dfdb'
+    control-border: '#748d87'
+    accent: '#006352'
+    accent-soft: '#d7ece7'
+    on-accent: '#ffffff'
+    danger: '#a02d37'
+    danger-soft: '#f8e7e8'
+    focus: '#087668'
+  dark:
+    canvas: '#101e23'
+    panel: '#16272d'
+    rail: '#132329'
+    hover: '#1b3239'
+    ink: '#eff8f6'
+    muted: '#a9c0bc'
+    line: '#314951'
+    control-border: '#68858a'
+    accent: '#83dcca'
+    accent-soft: '#1c4948'
+    on-accent: '#102722'
+    danger: '#ffb0b4'
+    danger-soft: '#512c34'
+    focus: '#88e3d2'
+spacing:
+  base: 4
+  scale:
+  - 4
+  - 8
+  - 12
+  - 16
+  - 24
+  - 32
+radii:
+  control: 8
+  panel: 14
+borders:
+  width: 1
+  role: 区分相邻表面
+shadows:
+  use: 用于浮层和对话框
+layout:
+  patterns:
+  - 模式工作台
+  - 专注输入
+  - 设置面板
+density:
+  default: comfortable
+  compact: 由用户选择紧凑布局，适合频繁重复的操作。
+components:
+  controls: 使用低对比度静态表面、明确焦点和区域标题。
+interaction:
+  disclosure: 对话可搜索，模式与附件在输入区可见。
+  keyboard: 支持带焦点恢复的搜索、按键发送和停止回复。
+motion:
+  fast: 120ms
+  base: 180ms
+  reduced: 遵循系统偏好，允许用户覆盖。
+accessibility:
+  target: WCAG 2.2 AA
+  focus: 2px 可见焦点环
+  hitArea: 触控布局使用 44px 的操作目标
+responsive:
+  rail: 桌面使用固定侧栏，小屏使用模态抽屉。
+  panels: 双列布局在窄屏切换为单列。
+antiPatterns:
+- 多个主操作争夺注意力
+- 文字对比度过低
+- 依赖动效才能理解状态
+- 仅用于装饰的视觉层级
+tokens:
+  space-1: 4px
+  space-2: 8px
+  space-3: 12px
+  space-4: 16px
+  space-6: 24px
+  space-8: 32px
+  radius-control: 8px
+  radius-panel: 14px
+  border-width: 1px
+  shadow-float: '0 10px 30px #181a1724'
+  font-body: '"DM Sans", system-ui, sans-serif'
+  font-heading: '"DM Sans", system-ui, sans-serif'
+  motion-fast: 120ms
+  motion-base: 180ms
+  motion-ease: cubic-bezier(.2,.75,.25,1)
+changelog:
+- version: 1.0.0
+  summary: 建立带有对话、工作、代码和专注输入布局的首版风格。

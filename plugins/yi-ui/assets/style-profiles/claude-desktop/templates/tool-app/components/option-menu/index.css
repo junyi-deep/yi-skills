@@ -1,0 +1,28 @@
+.option-menu[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(290px, calc(100vw - 24px));
+  border: 1px solid var(--yi-line);
+  border-radius: 12px;
+  background: var(--yi-panel);
+  color: var(--yi-ink);
+  box-shadow: var(--yi-shadow-float);
+  padding: 6px;
+}
+.option-menu:popover-open { animation: option-in 145ms var(--yi-motion-ease) both; }
+.option-menu button {
+  width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px;
+  padding: 9px 10px; border-radius: 7px; white-space: normal; line-height: 1.36;
+}
+.option-menu button:hover, .option-menu button:focus-visible { background: var(--yi-hover); }
+.option-menu button[aria-checked="true"]::after { content: "✓"; grid-column: 2; grid-row: 1; color: var(--workspace-accent); }
+.option-menu strong, .option-menu small { grid-column: 1; }
+.option-menu small { color: var(--yi-muted); font-weight: 400; }
+@keyframes option-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+@supports (transition-behavior: allow-discrete) {
+  .option-menu[popover] { opacity: 0; transform: translateY(-4px) scale(.98); transition: opacity 145ms, transform 145ms, display 145ms allow-discrete, overlay 145ms allow-discrete; }
+  .option-menu:popover-open { opacity: 1; transform: none; animation: none; }
+  @starting-style { .option-menu:popover-open { opacity: 0; transform: translateY(-4px) scale(.98); } }
+}
+@media (prefers-reduced-motion: reduce) { .option-menu[popover] { animation: none; transition: none; } }

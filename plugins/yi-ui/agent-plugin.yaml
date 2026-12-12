@@ -5,7 +5,7 @@ name: yi-ui
 title:
   en: yi-ui
   zh: yi-ui
-version: 0.1.1
+version: 0.2.0
 description: 用于设计、开发和持续演进工具型界面的个人设计与交互系统。
 author:
   name: junyi
@@ -40,5 +40,9 @@ components:
       targets: [claude, codex, dsh]
     - path: skills/yi-ui-impeccable-bridge
       targets: [claude, codex, dsh]
+    - path: skills/yi-ui-template-library
+      targets: [claude, codex, dsh]
+    - path: skills/grill-me-design
+      targets: [claude, codex, dsh]
   commands:
-    claude: [commands/init.md, commands/style.md, commands/build.md, commands/evolve.md, commands/audit.md, commands/doctor.md]
+    claude: [commands/init.md, commands/style.md, commands/build.md, commands/evolve.md, commands/audit.md, commands/doctor.md, commands/template.md]

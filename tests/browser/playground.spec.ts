@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const url = '/templates/tool-app/'
+const url = '/style-profiles/claude-desktop/templates/tool-app/pages/components/'
 for (const [name, width, height] of [['桌面', 1440, 970], ['平板', 820, 1180], ['手机', 390, 844]] as const) {
   test(`${name} 支持两种主题且页面不会横向溢出`, async ({ page }) => {
     await page.setViewportSize({ width, height })

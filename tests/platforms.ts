@@ -37,13 +37,13 @@ function testClaude() {
   run(claude, ['plugin', 'validate', root, '--strict'], env)
   const report = run(claude, ['plugin', 'validate', directory, '--strict'], env)
   for (const skill of expected) assert.ok(report.includes(`yi-ui:${skill}`))
-  for (const command of ['audit', 'build', 'doctor', 'evolve', 'init', 'style']) assert.ok(report.includes(`commands: yi-ui:${command}`))
+  for (const command of ['audit', 'build', 'doctor', 'evolve', 'init', 'style', 'template']) assert.ok(report.includes(`commands: yi-ui:${command}`))
   run(claude, ['plugin', 'marketplace', 'add', root], env)
   run(claude, ['plugin', 'install', 'yi-ui@yi-skills'], env)
   assert.ok(run(claude, ['plugin', 'list', '--json'], env).includes('yi-ui@yi-skills'))
   run(claude, ['plugin', 'uninstall', 'yi-ui@yi-skills'], env)
   run(claude, ['plugin', 'marketplace', 'remove', 'yi-skills'], env)
-  console.log(`PASS Claude Code ${run(claude, ['--version'], env).trim()} — marketplace, install, 8 skills, 6 commands, uninstall`)
+  console.log(`PASS Claude Code ${run(claude, ['--version'], env).trim()} — marketplace, install, ${expected.length} skills, 7 commands, uninstall`)
 }
 
 function testCodex() {

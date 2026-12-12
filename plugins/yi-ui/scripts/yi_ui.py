@@ -15,6 +15,7 @@ import uuid
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from yaml.constructor import ConstructorError
+from template_library import capture_template_piece, template_catalog, template_files
 
 PLUGIN = Path(__file__).resolve().parents[1]
 BUILTIN = PLUGIN / "assets" / "style-profiles"
@@ -269,6 +270,10 @@ class Library:
 
 def profile_files(directory, *, vendored=False):
     payload = {name: (directory / name).read_bytes() for name in PROFILE_FILES}
+    templates = directory / "templates"
+    if templates.exists() or templates.is_symlink():
+        for path in template_files(templates):
+            payload[path.relative_to(directory).as_posix()] = path.read_bytes()
     data = read_yaml(directory / "style.yaml")
     if vendored and "extends" in data:
         data["extends"]["source"] = "project"
@@ -286,7 +291,9 @@ def save_profile(target, payload):
         profile = Path(stage) / "profile"
         profile.mkdir()
         for name, contents in payload.items():
-            (profile / name).write_bytes(contents)
+            destination = profile / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(contents)
         os.rename(profile, target)
     return str(target)
 
@@ -319,16 +326,11 @@ def doctor(library):
     components = [name for name in deps if name.startswith(("@radix-ui/", "@mui/", "@headlessui/", "@ariakit/"))]
     locks = [name for name in ("pnpm-lock.yaml", "package-lock.json", "yarn.lock", "bun.lock", "bun.lockb") if (project / name).is_file()]
     roots = [project / folder for folder in (".agents/skills", ".claude/skills", ".dsh/skills")]
-    roots += [Path.home() / ".agents/skills", Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "skills",
-              Path(os.environ.get("CLAUDE_CONFIG_DIR", Path.home() / ".claude")) / "skills",
+    codex_home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
+    claude_home = Path(os.environ.get("CLAUDE_CONFIG_DIR", Path.home() / ".claude"))
+    roots += [Path.home() / ".agents/skills", codex_home / "skills", claude_home / "skills",
               Path(os.environ.get("DSH_HOME", Path.home() / ".dsh")) / "skills"]
-    entries = []
-    for root in roots:
-        skill = root / "impeccable" / "SKILL.md"
-        if skill.is_file():
-            parts = skill.read_text(encoding="utf-8").split("---", 2)
-            meta = read_skill_yaml(parts)
-            entries.append({"path": str(skill), "version": meta.get("version") or (meta.get("metadata") or {}).get("version")})
+    caches = [home / "plugins" / "cache" for home in (codex_home, claude_home)]
     token_paths = [str(path.relative_to(project)) for folder in (project, project / "src", project / "app", project / "styles")
                    if folder.is_dir() for path in folder.glob("*token*.css") if path.is_file()]
     return {
@@ -336,9 +338,30 @@ def doctor(library):
         "lockfiles": locks, "componentLibraries": components, "tokenFiles": token_paths,
         "projectFiles": [name for name in ("PRODUCT.md", "DESIGN.md", ".yi-ui/config.json", ".impeccable/config.json")
                          if (project / name).is_file()],
-        "impeccableSkillFiles": entries, "impeccableExecutable": shutil.which("impeccable"),
+        "impeccableSkillFiles": discover_skill("impeccable", roots, caches), "impeccableExecutable": shutil.which("impeccable"),
+        "modernWebGuidanceSkillFiles": discover_skill("modern-web-guidance", roots, caches),
+        "modernWebGuidanceExecutable": shutil.which("modern-web-guidance"),
+        "modernWebGuidanceProjectConfig": (project / ".mwgrc").is_file(),
         "python": sys.version.split()[0], "yaml": importlib.metadata.version("PyYAML"),
     }
+
+def discover_skill(name, roots, caches):
+    candidates = [root / name / "SKILL.md" for root in roots]
+    for cache in caches:
+        candidates.extend(sorted(cache.glob(f"*/{name}/*/skills/{name}/SKILL.md")))
+    entries = []
+    seen = set()
+    for skill in candidates:
+        if not skill.is_file() or skill.resolve() in seen:
+            continue
+        seen.add(skill.resolve())
+        meta = read_skill_yaml(skill.read_text(encoding="utf-8").split("---", 2))
+        extra = meta.get("metadata")
+        version = meta.get("version") or (extra.get("version") if isinstance(extra, dict) else None)
+        if not version and skill.parents[3].name == name:
+            version = skill.parents[2].name
+        entries.append({"path": str(skill), "version": version})
+    return entries
 
 def read_skill_yaml(parts):
     if len(parts) < 3 or parts[0].strip():
@@ -420,6 +443,12 @@ def style_action(args, library):
                 not (target / file).is_file() or (target / file).read_bytes() != payload[file] for file in PROFILE_FILES
             ):
                 raise ValueError(f"{target}: 项目已有的档案与待复制版本不同")
+            templates = target / "templates"
+            if not templates.exists() and not templates.is_symlink():
+                template_payload = {key.removeprefix("templates/"): value for key, value in payload.items()
+                                    if key.startswith("templates/")}
+                if template_payload:
+                    pending.append((templates, template_payload))
         else:
             pending.append((target, payload))
     return [save_profile(target, payload) for target, payload in pending]
@@ -450,6 +479,13 @@ def run(args):
         return style_action(args, library)
     if args.command == "feedback":
         return feedback_action(args, library)
+    if args.command == "template":
+        if args.action == "list":
+            active = library.selection()
+            reference = args.profile or f"{active['styleSource']}:{active['activeStyle']}@{active['styleVersion']}"
+            return template_catalog(library, reference)
+        return capture_template_piece(library, args.profile, args.template, args.kind,
+                                      args.name, Path(args.directory), args.scope)
     if args.action == "init":
         return init_project(library, args.style)
     return library.project_resolution(required=args.action == "validate")
@@ -459,6 +495,17 @@ def parser():
     cli.add_argument("--project", default=".", help="目标项目目录")
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor")
+
+    template = commands.add_parser("template", help="查看模板并保存可复用的页面或组件")
+    template_actions = template.add_subparsers(dest="action", required=True)
+    template_actions.add_parser("list", help="列出指定风格或当前风格的模板").add_argument("--profile")
+    capture = template_actions.add_parser("capture", help="保存已验证的页面或组件目录")
+    capture.add_argument("kind", choices=("page", "component"))
+    capture.add_argument("name")
+    capture.add_argument("directory")
+    capture.add_argument("--profile", required=True)
+    capture.add_argument("--template", required=True)
+    capture.add_argument("--scope", choices=("project", "personal"), default="project")
 
     project = commands.add_parser("project").add_subparsers(dest="action", required=True)
     project.add_parser("init").add_argument("--style")

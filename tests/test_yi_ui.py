@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -55,6 +56,49 @@ class StyleWorkflow(unittest.TestCase):
         self.assertEqual((self.project / "src/styles/tokens.css").read_bytes(), source.read_bytes())
         self.assertTrue((self.project / "src/components").is_dir())
         self.assertEqual(self.cli("project", "init")["created"], [])
+
+    def test_style_templates_are_discoverable_and_vendored_with_the_profile(self):
+        claude = self.cli("template", "list", "--profile", "builtin:claude-desktop")
+        self.assertEqual([item["id"] for item in claude], ["tool-app", "website"])
+        self.cli("style", "vendor", "builtin:chatgpt")
+        chatgpt = self.cli("template", "list", "--profile", "project:chatgpt")[0]
+        self.assertEqual(chatgpt["id"], "conversation")
+        self.assertTrue(Path(chatgpt["entry"]).is_relative_to(self.project.resolve()))
+        self.assertTrue(Path(chatgpt["entry"]).is_file())
+        self.assertEqual({Path(page).name for page in chatgpt["pages"]}, {"workspace", "focus", "settings"})
+        self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [])
+        templates = self.project / ".yi-ui/styles/chatgpt/1.0.0/templates"
+        shutil.rmtree(templates)
+        self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [str(templates.resolve())])
+        self.assertTrue(Path(chatgpt["entry"]).is_file())
+
+    def test_can_capture_a_page_and_component_under_their_style(self):
+        source = self.root / "source"
+        source.mkdir()
+        (source / "index.html").write_text("<h1>示例</h1>")
+        (source / ".env").write_text("demo=fake")
+        options = ["--profile", "builtin:claude-desktop", "--template", "tool-app"]
+        component = self.cli("template", "capture", "component", "date-filter", source, *options, "--scope", "personal")
+        page = self.cli("template", "capture", "page", "reports", source, *options)
+        component_path = Path(component["path"])
+        page_path = Path(page["path"])
+        self.assertTrue(component_path.is_relative_to(self.home.resolve()))
+        self.assertTrue(page_path.is_relative_to(self.project.resolve()))
+        self.assertFalse((component_path / ".env").exists())
+        catalog = self.cli("template", "list", "--profile", "builtin:claude-desktop")[0]
+        self.assertIn(str(component_path), catalog["components"])
+        self.assertIn(str(page_path), catalog["pages"])
+        self.cli("template", "capture", "page", "reports", source, *options, fail="同名条目已存在")
+        self.cli("template", "capture", "page", "../outside", source, *options, fail="ID 无效")
+
+    def test_doctor_detects_modern_web_guidance_without_running_it(self):
+        skill = self.project / ".agents/skills/modern-web-guidance/SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text("---\nname: modern-web-guidance\nversion: 1.0.4\n---\n网页指南\n")
+        (self.project / ".mwgrc").write_text('{"telemetry": false}')
+        outcome = self.cli("doctor")
+        self.assertIn({"path": str(skill.resolve()), "version": "1.0.4"}, outcome["modernWebGuidanceSkillFiles"])
+        self.assertTrue(outcome["modernWebGuidanceProjectConfig"])
 
     def test_inheritance_versions_archiving_and_project_vendoring(self):
         draft = self.root / "draft"

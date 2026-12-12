@@ -5,7 +5,7 @@ description: 记录用户对 yi-ui 的视觉、布局、排版、组件、交互
 
 # 风格演进
 
-1. 把明确反馈和适用范围写入 [yi_ui.py](../../scripts/yi_ui.py) 的 `--project <目录> feedback add <类别> <原话>`，初始为 candidate。再区分项目例外或跨项目偏好。
+1. 把明确反馈和适用范围写入 [yi_ui.py](../../scripts/yi_ui.py) 的 `--project <目录> feedback add <类别> <原话>`，初始为 candidate。评估能否纳入风格档案时，运行 [设计追问](../grill-me-design/SKILL.md) 的「沉淀变更」阶段，核对适用场景、影响范围和验证依据。
 2. 用户确认或多次明确重复的偏好进入 accepted；拒绝进入 rejected；已采纳后退出的规则标为 deprecated。用 `feedback status ID STATUS` 更新记录。沉淀跨项目规则前评估现有使用方。
 3. 读取当前版本，准备包含变更说明的新版本。需要改动 Token 时一同更新 CSS 和实际组件。用验证脚本核对后，使用 `style update` 发布。保留历史版本及用户验证的设计选择。
 

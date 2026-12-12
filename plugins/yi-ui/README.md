@@ -1,6 +1,6 @@
 # yi-ui
 
-Junyi 的个人前端设计与交互系统。内置工具界面风格 1.0，灵感来自 Claude Desktop。它采用暖中性色和克制的动效，支持浅色与深色主题、键盘交互和渐进式披露。设计变量和示例均为独立编写。
+Junyi 的个人前端设计与交互系统。内置 Claude Desktop 灵感和 ChatGPT 灵感两套风格档案。各风格包含独立编写的页面、组件和设计变量，可在不同项目中复用。
 
 ## 使用
 
@@ -11,19 +11,39 @@ Claude Code 也可使用 `/plugin install yi-ui --marketplace junyi-deep/yi-skil
 | Claude Code | Codex / DSH 技能 | 用法 |
 | --- | --- | --- |
 | 自然语言选择 `yi-ui` | `yi-ui-orchestrator` | 按用户目标选择工作流 |
+| `/yi-ui:grill-me-design` | `grill-me-design` | 独立访谈，逐步澄清界面需求与验收条件 |
 | `/yi-ui:init` | `yi-ui-project-init` | 建立项目上下文与风格配置 |
 | `/yi-ui:style list` | `yi-ui-style-studio` | 创建、比较、切换、派生和导出风格 |
 | `/yi-ui:build 订单工作区` | `yi-ui-frontend-builder` | 用项目的风格开发或改进界面 |
+| `/yi-ui:template` | `yi-ui-template-library` | 查找模板并保存页面与组件 |
 | 请求设计交互 | `yi-ui-interaction-designer` | 设计披露、输入、导航及状态反馈 |
 | `/yi-ui:evolve 降低设置页动效` | `yi-ui-style-curator` | 记录反馈与发布确认的风格改动 |
 | `/yi-ui:audit` | `yi-ui-design-auditor` | 检查设计质量、键盘及可访问性 |
-| `/yi-ui:doctor` | `yi-ui-impeccable-bridge` | 检查项目、依赖与宿主中的 Impeccable |
+| `/yi-ui:doctor` | `yi-ui-impeccable-bridge` | 检查项目、Impeccable 和 Modern Web Guidance |
 
-Codex 用 `$yi-ui-orchestrator` 或对应技能名称。DSH 可从当前会话的技能入口调用，也可用自然语言指定技能。Impeccable 由用户独立安装，`doctor` 可识别常见位置，宿主的可用技能与 Hook 状态应在相应界面确认。 [Impeccable 集成](skills/yi-ui-impeccable-bridge/references/impeccable-integration.md)
+Codex 用 `$yi-ui-orchestrator` 或对应技能名称。DSH 可从当前会话的技能入口调用，也可用自然语言指定技能。
+
+## 设计追问
+
+可单独调用 `grill-me-design` 讨论界面方案。它先从已有材料找事实，再逐次追问会改变设计的决定。项目初始化聚焦用户任务与首版范围，界面重构聚焦现有阻碍和回归，沉淀变更聚焦适用范围及复用边界。 [设计追问技能](skills/grill-me-design/SKILL.md)
+
+## 可选外部技能
+
+安装 yi-ui 不触发检查或安装外部技能。`doctor` 只读检查当前环境中的 Impeccable 和 Modern Web Guidance。开发工作流按需参考已启用的技能。安装软件包或启用钩子由用户决定。
+
+- [Impeccable](skills/yi-ui-impeccable-bridge/references/impeccable-integration.md) 用于设计评估与细化。
+- [Modern Web Guidance](skills/yi-ui-impeccable-bridge/references/modern-web-guidance.md) 用于网页技术选型、可访问性和浏览器兼容性。
 
 ## 本地设计预览
 
-在插件目录运行 `python3 -m http.server 8000`，打开 [设计预览](http://localhost:8000/assets/templates/tool-app/)。配色和间距来自插件内置的设计变量。示例设置保存在当前浏览器中。
+在插件目录运行 `python3 -m http.server 8000 --directory assets`，打开 [风格与模板](http://localhost:8000/style-profiles/)。
+
+| 风格 | 模板 |
+| --- | --- |
+| Claude Desktop 灵感 | [工具工作区](assets/style-profiles/claude-desktop/templates/tool-app/README.md)、[产品官网](assets/style-profiles/claude-desktop/templates/website/README.md) |
+| ChatGPT 灵感 | [智能体工作台](assets/style-profiles/chatgpt/templates/conversation/README.md) |
+
+模板位于 `assets/style-profiles/<风格>/templates/<模板>/`，其中 `pages/` 存页面，`components/` 存可复用组件。用 `template list` 找入口，用 `template capture page` 或 `template capture component` 保存可复用实现。 [模板工作流](references/template-workflow.md)
 
 ## 风格管理命令
 
