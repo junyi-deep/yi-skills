@@ -5,7 +5,7 @@ description: 为新项目建立 yi-ui 产品上下文及设计系统，或在兼
 
 # 初始化项目
 
-在首个任务中落实[紧凑布局与渐进式披露](../../references/compact-disclosure.md)。
+在首个任务中落实[紧凑布局与渐进式披露](../../references/compact-disclosure.md)，按首版功能从[场景交互规则](../../references/interaction-rules.md)选取验收场景。
 
 涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
 

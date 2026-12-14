@@ -45,6 +45,8 @@ Codex 用 `$yi-ui-orchestrator` 或对应技能名称。DSH 可从当前会话�
 
 所有风格和模板遵循[紧凑布局与渐进式披露](references/compact-disclosure.md)。派生风格和项目覆盖可适配密度与动效，仍保留状态语义、主要操作与风险提示。
 
+[20 条场景交互规则](references/interaction-rules.md)覆盖操作反馈、防错与恢复、编辑与列表、快捷操作。根据实际功能选用，例如可逆归档提供撤销，简单删除需要确认时原位换成实心确认图标，永久清空使用对话框。`project init` 将规则写入新项目的 `DESIGN.md`，已有项目用 `project sync` 更新生成区块。
+
 模板位于 `assets/style-profiles/<风格>/templates/<模板>/`，其中 `pages/` 存页面，`components/` 存可复用组件。用 `template list` 找入口，用 `template capture page` 或 `template capture component` 保存可复用实现。 [模板工作流](references/template-workflow.md)
 
 ## 风格管理命令

@@ -55,6 +55,9 @@ class StyleWorkflow(unittest.TestCase):
         self.assertEqual(result["profile"]["version"], "1.3.1")
         design = (self.project / "DESIGN.md").read_text()
         self.assertIn("## 紧凑布局与渐进式披露", design)
+        self.assertIn("简单二次确认在原位完成", design)
+        rules = (PLUGIN / "references/interaction-rules.md").read_text(encoding="utf-8")
+        self.assertIn("#" + rules, design)
         self.assertIn("## 动效", design)
         self.assertIn("## 响应式", design)
         source = Path(result["resources"][0]) / "tokens.css"
@@ -76,6 +79,7 @@ class StyleWorkflow(unittest.TestCase):
             active = self.cli("project", "validate")
             self.assertEqual(css.read_bytes(), (Path(active["resources"][0]) / "tokens.css").read_bytes())
             self.assertIn(active["reference"], doc.read_text())
+            self.assertEqual(doc.read_text().count("## 按场景应用交互规则"), 1)
             self.assertIn("保留此段。", doc.read_text())
             for mode in ("light", "dark"):
                 self.assertIn(active["profile"]["colors"][mode]["accent"], doc.read_text())
@@ -94,6 +98,7 @@ class StyleWorkflow(unittest.TestCase):
         self.cli("project", "validate", fail="project sync")
         self.assertEqual(len(self.cli("project", "sync")["updated"]), 2)
         self.assertIn("builtin:chatgpt@1.3.1", doc.read_text())
+        self.assertIn("## 按场景应用交互规则", doc.read_text())
         self.assertIn("--yi-accent: #171717;", css.read_text())
         custom = css.read_text().replace("--yi-accent: #f5f5f5;", "--yi-accent: #83dcca;")
         css.write_text(custom)

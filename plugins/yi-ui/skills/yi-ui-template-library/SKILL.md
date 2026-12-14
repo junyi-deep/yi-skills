@@ -5,7 +5,7 @@ description: 查找和复用 yi-ui 风格下的工具、官网、对话模板，
 
 # 页面与组件模板库
 
-复用与沉淀时验证[紧凑布局与渐进式披露](../../references/compact-disclosure.md)，交接时记录默认可见的主任务、披露入口、风险提示和静态替代。
+复用与沉淀时验证[紧凑布局与渐进式披露](../../references/compact-disclosure.md)，按页面和组件的实际功能匹配[场景交互规则](../../references/interaction-rules.md)。交接时记录适用条件、默认可见的主任务、披露入口、风险提示和静态替代。
 
 涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
 

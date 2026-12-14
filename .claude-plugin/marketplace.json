@@ -18,7 +18,7 @@
       "name": "yi-ui",
       "source": "./plugins/yi-ui",
       "description": "用于设计、开发和持续演进工具型界面的个人设计与交互系统。",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "category": "Design"
     }
   ]

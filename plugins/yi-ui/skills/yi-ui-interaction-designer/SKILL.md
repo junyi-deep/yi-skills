@@ -5,7 +5,7 @@ description: 为 yi-ui 项目设计或修复渐进式披露、输入、导航、
 
 # 交互设计
 
-所有控制与反馈均遵循[紧凑布局与渐进式披露](../../references/compact-disclosure.md)。
+所有控制与反馈均遵循[紧凑布局与渐进式披露](../../references/compact-disclosure.md)。按[场景交互规则](../../references/interaction-rules.md)确定具体行为，先区分直接执行后可撤销、原位二次确认和高风险对话框。
 
 涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
 
@@ -18,7 +18,7 @@ description: 为 yi-ui 项目设计或修复渐进式披露、输入、导航、
 | --- | --- |
 | 隐藏次要选项、复杂配置或分步流程 | [渐进式披露](references/progressive-disclosure.md) |
 | 智能输入、键盘、导航、快捷操作 | [交互模式](references/interaction-patterns.md) |
-| 反馈、异步和可逆操作 | [反馈](references/feedback-system.md) |
+| 反馈、二次确认、异步和可逆操作 | [反馈](references/feedback-system.md) |
 | 动画、过渡与 reduced motion | [动效](references/motion-system.md) |
 
 完成时用键盘和触屏走完整流程，确认展开、提交及退出后的焦点、内容和反馈。

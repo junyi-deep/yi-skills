@@ -5,7 +5,7 @@ description: 使用 yi-ui 或现有 yi-ui 项目的设计规范开发功能、�
 
 # 前端开发
 
-新建或改造界面时，落实[紧凑布局与渐进式披露](../../references/compact-disclosure.md)。
+新建或改造界面时，落实[紧凑布局与渐进式披露](../../references/compact-disclosure.md)。按[场景交互规则](../../references/interaction-rules.md)核对组件的触发条件、状态变化与失败恢复，在实际页面验证对应行为。
 
 涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
 
