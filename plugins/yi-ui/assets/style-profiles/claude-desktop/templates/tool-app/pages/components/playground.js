@@ -1,6 +1,9 @@
+import { mountStatus } from '../../components/feedback/index.js';
 import { mountCombobox } from '../../components/combobox/index.js';
 
 const byId = (id) => document.getElementById(id);
+const saveStatus = mountStatus(byId('save-status'));
+const requestStatus = mountStatus(byId('request-status'));
 const root = document.documentElement;
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const layouts = new Map([
@@ -143,7 +146,7 @@ byId('workspace-form').addEventListener('submit', (event) => {
   const workspace = { name: byId('workspace-name').value.trim(), layout: mode, restore: byId('restore-view').checked };
   const saved = savePreference({ workspace });
   if (!saved) loadWorkspace({ ...defaults, ...preferences.workspace });
-  byId('save-status').textContent = saved ? '已保存到此浏览器' : '保存失败，已恢复原设置';
+  saveStatus(saved ? 'success' : 'error', saved ? '已保存到此浏览器' : '保存失败，已恢复原设置');
 });
 
 byId('reset-open').addEventListener('click', () => {
@@ -154,7 +157,7 @@ byId('reset-dialog').addEventListener('close', (event) => {
   if (event.currentTarget.returnValue === 'reset') {
     if (!savePreference({ workspace: defaults })) return;
     loadWorkspace(defaults);
-    byId('save-status').textContent = '';
+    saveStatus();
     toast('工作区设置已重置');
   }
 });
@@ -215,14 +218,11 @@ document.addEventListener('keydown', (event) => {
 
 function simulateRequest(fail) {
   const controls = [byId('simulate'), byId('simulate-error')];
-  const status = byId('request-status');
   controls.forEach((button) => { button.disabled = true; });
-  status.dataset.state = 'loading';
-  status.textContent = '正在加载工作区…';
+  requestStatus('loading', '正在加载工作区…');
   setTimeout(() => {
     controls.forEach((button) => { button.disabled = false; });
-    status.dataset.state = fail ? 'error' : 'success';
-    status.textContent = fail ? '工作区加载失败。请重新发起请求。' : '工作区已加载。';
+    requestStatus(fail ? 'error' : 'success', fail ? '工作区加载失败。请重新发起请求。' : '工作区已加载。');
   }, 650);
 }
 byId('simulate').addEventListener('click', () => simulateRequest(false));

@@ -7,3 +7,7 @@
 - [工作台设置](pages/settings/index.html) 支持浅色、深色、减少动效和清除本地演示记录。
 
 页面在浏览器中运行，输入和附件名不会发送到模型服务。交互参考 [ChatGPT 桌面应用说明](https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app)。
+
+## 紧凑布局与按需披露
+
+对话与专注页共用输入区图标反馈，代码正文按需展开，工作清单和完成数同一行。设置成功用图标确认，保存失败与清除数据影响保留可见文字。

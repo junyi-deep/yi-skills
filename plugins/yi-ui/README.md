@@ -43,6 +43,8 @@ Codex 用 `$yi-ui-orchestrator` 或对应技能名称。DSH 可从当前会话�
 | Claude Desktop 灵感 | [工具工作区](assets/style-profiles/claude-desktop/templates/tool-app/README.md)、[产品官网](assets/style-profiles/claude-desktop/templates/website/README.md) |
 | ChatGPT 灵感 | [智能体工作台](assets/style-profiles/chatgpt/templates/conversation/README.md) |
 
+所有风格和模板遵循[紧凑布局与渐进式披露](references/compact-disclosure.md)。派生风格和项目覆盖可适配密度与动效，仍保留状态语义、主要操作与风险提示。
+
 模板位于 `assets/style-profiles/<风格>/templates/<模板>/`，其中 `pages/` 存页面，`components/` 存可复用组件。用 `template list` 找入口，用 `template capture page` 或 `template capture component` 保存可复用实现。 [模板工作流](references/template-workflow.md)
 
 ## 风格管理命令
@@ -55,7 +57,7 @@ python3 -m venv .venv
 python -m pip install -r scripts/requirements.txt
 python scripts/yi_ui.py --project /path/to/project doctor
 python scripts/yi_ui.py style list
-python scripts/yi_ui.py style clone builtin:claude-desktop@1.2.0 claude-compact --into ./claude-compact
+python scripts/yi_ui.py style clone builtin:claude-desktop@1.3.0 claude-compact --into ./claude-compact
 python scripts/yi_ui.py style create ./claude-compact
 python scripts/yi_ui.py --project /path/to/project project init --style personal:claude-compact
 python scripts/yi_ui.py --project /path/to/project style vendor personal:claude-compact

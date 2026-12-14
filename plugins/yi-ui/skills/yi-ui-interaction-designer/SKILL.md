@@ -5,6 +5,8 @@ description: 为 yi-ui 项目设计或修复渐进式披露、输入、导航、
 
 # 交互设计
 
+所有控制与反馈均遵循[紧凑布局与渐进式披露](../../references/compact-disclosure.md)。
+
 涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
 
 从[场景表](../../references/design-principles.md)判断信息应常驻、就近展开还是阻断流程。对每次切换写清触发、被改变的对象、打断路径、焦点落点与静态替代。

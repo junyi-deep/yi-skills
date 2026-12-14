@@ -40,14 +40,12 @@ main { min-width: 0; }
 .tasks .icon { width: 16px; }
 .mode-context { min-width: 0; align-self: start; margin-top: 24px; padding: 18px; background: var(--yi-rail); border-radius: var(--yi-radius-panel); }
 .mode-context h2 { font-size: .92rem; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 8px; }
-.mode-context progress { width: 100%; height: 6px; accent-color: var(--yi-ink); }
 .mode-context label:has(:checked) { color: var(--yi-muted); text-decoration: line-through; }
 .message { max-width: 100%; min-width: 0; font-size: 1rem; line-height: 1.8; }
 .message.user { padding: 9px 17px; justify-self: end; background: var(--yi-hover); max-width: 84%; border-radius: var(--yi-radius-bubble); }
 .message h2 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .transcript { grid-template-columns: minmax(0,1fr); gap: 26px; }
 .transcript[aria-busy=true] .assistant:last-child { animation: enter var(--yi-motion-base) both; }
-.status { margin: 6px 0; text-align: center; }
 .history-link small { font-size: 12px; }
 .history-link { font-size: .875rem; min-height: 38px; border-radius: var(--yi-radius-nav); }
 @media (max-width: 980px) {
@@ -94,15 +92,12 @@ dialog[open] { animation-duration: var(--yi-motion-search); }
 
 .message p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .message .quiet { margin: 4px 0 0 -8px; }
-.mode-context progress, .mode-context #plan-progress { font-variant-numeric: tabular-nums; }
 .message .icon { width: 16px; }
 #results h3, #history p { margin: 14px 8px 6px; color: var(--yi-muted); font-size: .8rem; font-weight: 450; }
 .mode-context label { display: flex; align-items: center; gap: 8px; font-size: .85rem; padding-block: 5px; cursor: pointer; }
 .mode-context input { accent-color: var(--yi-ink); width: 16px; height: 16px; }
-.mode-context p { font-size: .8rem; color: var(--yi-muted); margin: 8px 0 14px; }
 .mode-context pre { overflow: auto; background: var(--yi-canvas); padding: 12px; font-size: .78rem; border-radius: var(--yi-radius-nav); }
 #use-snippet { font-size: .85rem; color: var(--yi-ink); }
-.review-controls { margin: 10px 0 15px -8px; }
 @media (max-width: 740px) {
   body:has(.scrim:not([hidden])) { overflow: hidden; }
   .scrim:not([hidden]) { animation: shade var(--yi-motion-base) both; }
@@ -110,3 +105,17 @@ dialog[open] { animation-duration: var(--yi-motion-search); }
 @keyframes shade { from { opacity: 0; } }
 .brand small { font-size: .75rem; margin-left: auto; }
 .message .quiet:hover .icon { stroke-width: 2; }
+
+.context-row, .plan-count { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.code-context { flex-wrap: wrap; gap: 2px 8px; }
+.code-context .choice { margin-inline-start: auto; }
+.plan-count { gap: 4px; color: var(--yi-muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.plan-count .icon { width: 14px; height: 14px; }
+.snippet-actions { position: relative; }
+.snippet-preview summary { max-width: calc(100% - 44px); }
+#use-snippet { position: absolute; inset: 0 0 auto auto; width: 36px; }
+.snippet-preview summary { display: flex; align-items: center; gap: 5px; width: fit-content; min-height: 32px; cursor: pointer; color: var(--yi-muted); font-size: .8rem; }
+.snippet-preview summary::-webkit-details-marker { display: none; }
+.snippet-preview summary .icon { width: 14px; height: 14px; transition: transform var(--yi-motion-fast); }
+.snippet-preview[open] summary .icon { transform: rotate(180deg); }
+@media (max-width: 740px), (pointer: coarse) { .snippet-preview summary { min-height: 44px; } }

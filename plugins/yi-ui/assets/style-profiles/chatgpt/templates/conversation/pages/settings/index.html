@@ -6,6 +6,7 @@
   <title>织语 · 工作台设置</title>
   <link rel="stylesheet" href="../../../../tokens.css">
   <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../components/status/index.css">
   <link rel="stylesheet" href="../../components/choice-menu/index.css">
   <link rel="stylesheet" href="settings.css">
   <script type="module" src="settings.js"></script>
@@ -13,7 +14,7 @@
 <body>
   <header class="page-top"><a href="../workspace/"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#back"/></svg>返回工作台</a><span class="muted">织语</span></header>
   <main class="content settings">
-    <h1>工作台设置</h1>
+    <div class="settings-heading"><h1>工作台设置</h1><span id="status" class="compact-status" role="status"></span></div>
     <fieldset>
       <legend>显示</legend>
       <div class="row"><span id="theme-label"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#moon"/></svg>颜色主题</span>
@@ -32,9 +33,8 @@
     </fieldset>
     <fieldset>
       <legend>本地数据</legend>
-      <div class="row"><span>清除当前浏览器中的演示任务</span><button type="button" class="quiet bordered" id="clear">清除历史</button></div>
+      <div class="row"><span>清除后将失去本浏览器的任务和消息。</span><button type="button" class="quiet bordered" id="clear">清除历史</button></div>
     </fieldset>
-    <p id="status" class="status" role="status"></p>
   </main>
   <dialog id="confirm" aria-labelledby="confirm-title">
     <h2 id="confirm-title">清除本地演示历史？</h2>

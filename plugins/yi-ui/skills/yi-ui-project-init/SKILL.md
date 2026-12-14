@@ -5,6 +5,8 @@ description: 为新项目建立 yi-ui 产品上下文及设计系统，或在兼
 
 # 初始化项目
 
+在首个任务中落实[紧凑布局与渐进式披露](../../references/compact-disclosure.md)。
+
 涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
 
 1. 运行 [yi_ui.py](../../scripts/yi_ui.py) 的 `--project <目录> doctor`，核对框架、包管理器、组件和 Token，再检查 [Impeccable](../yi-ui-impeccable-bridge/SKILL.md)。

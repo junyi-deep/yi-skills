@@ -1,8 +1,9 @@
-.usage-button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.usage-button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
 .usage-button:hover, yi-usage:has(:popover-open) button { background: var(--yi-hover); }
-.usage-button svg { width: 25px; transform: rotate(-90deg); stroke: var(--yi-line); fill: none; stroke-width: 2.8; }
+.usage-button svg:first-child { width: 25px; transform: rotate(-90deg); stroke: var(--yi-line); fill: none; stroke-width: 2.8; }
 .usage-button [pathLength] { stroke: currentColor; transition: stroke-dasharray var(--yi-motion-base); }
 .usage-button .limit { stroke: var(--yi-danger); }
+.usage-alert { position: absolute; inset: 2px 1px auto auto; width: 16px; height: 16px; padding: 1px; color: var(--yi-danger); background: var(--yi-panel); border-radius: 50%; }
 .usage-panel { position: fixed; margin: 0; inset: 58px clamp(12px, 3vw, 32px) auto auto; width: min(312px, calc(100% - 24px)); max-height: calc(100dvh - 72px); padding: 8px; font-size: .9rem; }
 .usage-panel header, .periods > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 9px 12px; }
 .usage-panel b { font-variant-numeric: tabular-nums; font-weight: 550; }

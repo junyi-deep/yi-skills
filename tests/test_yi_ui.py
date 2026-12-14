@@ -52,8 +52,9 @@ class StyleWorkflow(unittest.TestCase):
     def test_empty_project_receives_the_versioned_tokens_and_component_directory(self):
         result = self.cli("project", "init")
         self.assertIn("src/styles/tokens.css", result["created"])
-        self.assertEqual(result["profile"]["version"], "1.2.0")
+        self.assertEqual(result["profile"]["version"], "1.3.0")
         design = (self.project / "DESIGN.md").read_text()
+        self.assertIn("## 紧凑布局与渐进式披露", design)
         self.assertIn("## 动效", design)
         self.assertIn("## 响应式", design)
         source = Path(result["resources"][0]) / "tokens.css"
@@ -92,7 +93,7 @@ class StyleWorkflow(unittest.TestCase):
         shutil.copyfile(legacy / "tokens.css", css)
         self.cli("project", "validate", fail="project sync")
         self.assertEqual(len(self.cli("project", "sync")["updated"]), 2)
-        self.assertIn("builtin:chatgpt@1.2.0", doc.read_text())
+        self.assertIn("builtin:chatgpt@1.3.0", doc.read_text())
         self.assertIn("--yi-accent: #171717;", css.read_text())
         custom = css.read_text().replace("--yi-accent: #f5f5f5;", "--yi-accent: #83dcca;")
         css.write_text(custom)
@@ -105,8 +106,8 @@ class StyleWorkflow(unittest.TestCase):
         self.assertEqual(doc.read_text(), modified)
 
     def test_original_templates_ignore_captured_pieces_and_old_versions_remain_pinned(self):
-        self.cli("project", "init", "--style", "builtin:chatgpt@1.1.0")
-        self.assertEqual(self.cli("template", "list")[0]["profile"], "chatgpt@1.1.0")
+        self.cli("project", "init", "--style", "builtin:chatgpt@1.2.0")
+        self.assertEqual(self.cli("template", "list")[0]["profile"], "chatgpt@1.2.0")
         self.assertTrue(self.cli("project", "resolve")["warnings"])
         source = self.root / "composer"
         source.mkdir()
@@ -125,9 +126,10 @@ class StyleWorkflow(unittest.TestCase):
         self.assertEqual(chatgpt["id"], "conversation")
         self.assertTrue(Path(chatgpt["entry"]).is_relative_to(self.project.resolve()))
         self.assertTrue(Path(chatgpt["entry"]).is_file())
+        self.assertIn("status", {Path(component).name for component in chatgpt["components"]})
         self.assertEqual({Path(page).name for page in chatgpt["pages"]}, {"workspace", "focus", "settings"})
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [])
-        templates = self.project / ".yi-ui/styles/chatgpt/1.2.0/templates"
+        templates = self.project / ".yi-ui/styles/chatgpt/1.3.0/templates"
         shutil.rmtree(templates)
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [str(templates.resolve())])
         self.assertTrue(Path(chatgpt["entry"]).is_file())
@@ -162,9 +164,10 @@ class StyleWorkflow(unittest.TestCase):
 
     def test_inheritance_versions_archiving_and_project_vendoring(self):
         draft = self.root / "draft"
-        self.cli("style", "clone", "builtin:claude-desktop@1.0.0", "compact", "--into", draft)
+        parent = self.cli("style", "show", "builtin:claude-desktop@1.3.0")
+        self.cli("style", "clone", "builtin:claude-desktop@1.3.0", "compact", "--into", draft)
         self.cli("style", "create", draft)
-        self.assertEqual(self.cli("style", "show", "compact")["colors"]["light"]["accent"], "#225943")
+        self.assertEqual(self.cli("style", "show", "compact")["colors"], parent["colors"])
         self.cli("style", "activate", "personal:compact@1.0.0")
         self.cli("project", "init", "--style", "builtin:claude-desktop", fail="style activate")
         data = yaml.safe_load((draft / "style.yaml").read_text())
@@ -180,6 +183,9 @@ class StyleWorkflow(unittest.TestCase):
         self.cli("style", "activate", "project:compact@1.1.0")
         resolved = self.cli("project", "resolve")
         self.assertEqual(resolved["profile"]["version"], "1.1.0")
+        self.assertEqual(resolved["profile"]["density"]["default"], "compact")
+        self.assertEqual(resolved["profile"]["interaction"]["compactFeedback"], parent["interaction"]["compactFeedback"])
+        self.assertEqual([item["id"] for item in self.cli("template", "list")], ["tool-app", "website"])
         for resource in resolved["resources"]:
             self.assertTrue(Path(resource).is_relative_to(self.project.resolve() / ".yi-ui/styles"))
         self.cli("style", "archive", "compact")

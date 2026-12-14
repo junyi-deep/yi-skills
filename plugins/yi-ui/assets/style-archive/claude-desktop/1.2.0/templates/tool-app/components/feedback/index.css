@@ -1,0 +1,10 @@
+.feedback {
+  position: fixed; z-index: 4; bottom: 20px; left: 50%; width: max-content; max-width: calc(100vw - 30px);
+  padding: 9px 14px; border-radius: var(--yi-radius-control); color: var(--yi-panel); background: var(--yi-ink);
+  pointer-events: none; opacity: 0; transform: translate(-50%, 6px);
+  transition: opacity var(--yi-motion-feedback), transform var(--yi-motion-feedback); font-size: .85rem;
+}
+.feedback.is-visible { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .feedback { transition: none; } }
+[data-motion=reduce] .feedback { transform: translateX(-50%); }
+@media (prefers-reduced-motion: reduce) { .feedback { transform: translateX(-50%); } }

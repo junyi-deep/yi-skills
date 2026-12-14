@@ -1,6 +1,6 @@
 .choice { font-size: .875rem; }
 .choice .icon { width: 15px; transition: transform var(--yi-motion-fast); }
-.choice[aria-expanded=true] .icon { transform: rotate(180deg); }
+.choice[aria-expanded=true] .icon:last-child { transform: rotate(180deg); }
 [role=menu] { margin: 0; inset: auto; width: 202px; max-height: calc(100dvh - 20px); }
 [role=menuitemradio] { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: var(--yi-radius-nav); font-size: .89rem; }
 [role=menuitemradio]:is(:hover,:focus-visible) { background: var(--yi-hover); }

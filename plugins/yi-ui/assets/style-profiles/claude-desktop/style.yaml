@@ -1,10 +1,10 @@
 id: claude-desktop
 name: 受 Claude Desktop 启发的工具界面风格
 description: 暖纸画布与墨色正文，陶色集中在品牌和主动作。
-version: 1.2.0
+version: 1.3.0
 status: active
 createdAt: '2026-12-11'
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-15'
 references:
 - title: Claude Desktop 工作区风格及交互参考
   url: https://claude.com/download
@@ -88,12 +88,14 @@ layout:
 density:
   default: comfortable
   compact: 由用户选择紧凑布局，适合频繁重复的操作。
+  compactLayout: 按宿主的操作密度组织同组控件，能一行则一行，窄屏允许自然换行，保持正文行距和触控目标。
 components:
   controls: 图标与动作同列对齐。配置显示当前值、选中标记和键盘焦点。
   composer: 多行输入区，左下回复方式，右下陶色发送键。普通回复沿阅读轴排版。
 interaction:
   disclosure: 搜索历史显示匹配片段，方向键遍历，取消时恢复触发点。回复方式菜单展示各选项的影响。
   keyboard: 支持 Tab 导航，并提供可发现的快捷键。
+  compactFeedback: 常用动作与普通状态优先用有可访问名称的图标，低频操作和长说明按需展开，风险、失败原因和后续操作就地可见。
 motion:
   fast: 120ms
   base: 180ms
@@ -146,6 +148,8 @@ tokens:
   scrim: '#0003'
   backdrop: '#0005'
 changelog:
+- version: 1.3.0
+  summary: 压缩同组操作和反馈布局，低频详情按需展开，并为状态提供可访问的图标与减弱动效。
 - version: 1.2.0
   summary: 对齐浅深主题、选中和悬停、输入焦点、弹层、动效与窄屏规则。
 - version: 1.1.0

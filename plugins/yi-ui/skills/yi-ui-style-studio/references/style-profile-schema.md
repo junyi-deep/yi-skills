@@ -7,3 +7,5 @@
 个人档案保存在 `$YI_UI_HOME/styles/<id>/<version>/`，内置默认值是 `~/.yi-ui`。团队版本保存于项目 `.yi-ui/styles/<id>/<version>/`。旧版本保持可读取，归档只影响个人档案的默认列表和激活。
 
 风格自带的 templates 目录会随版本档案导出或纳入项目。用户沉淀的页面及组件按风格和版本保存到 captured 目录，参见 [模板工作流](../../../references/template-workflow.md)。
+
+独立档案、派生档案和项目覆盖共用[紧凑布局与渐进式披露](../../../references/compact-disclosure.md)。规则写入项目 `DESIGN.md` 的生成区块，继承和覆盖调整具体风格数值；旧档案按原版本解析，模板仍随其版本导出。

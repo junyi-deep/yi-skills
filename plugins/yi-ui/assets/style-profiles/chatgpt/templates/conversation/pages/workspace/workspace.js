@@ -5,6 +5,8 @@ import { mountModeSwitch } from '../../components/mode-switch/index.js';
 import { applyPreferences, historyKey, readLocal, writeLocal } from '../../preferences.js';
 import { getMode, isMode, simulateReply } from '../../replies.js';
 
+const waiting = '正在准备回复…';
+
 const $ = (id) => document.getElementById(id);
 applyPreferences();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyPreferences);
@@ -42,17 +44,17 @@ mobile.addEventListener('change', () => toggleSidebar(!mobile.matches));
 sidebarButton.addEventListener('click', () => toggleSidebar(sidebarButton.getAttribute('aria-expanded') !== 'true'));
 
 function captureHistory() { return writeLocal(historyKey, sessions); }
-function announce(message) { $('status').textContent = message; }
 
 function createMessage(message) {
   const article = document.createElement('article');
   article.className = 'message ' + message.role;
+  article.hidden = message.role === 'assistant' && message.text === waiting;
   const title = document.createElement('h2');
   title.textContent = message.role === 'user' ? '你的任务' : '示例回复';
   const body = document.createElement('p');
   body.textContent = message.text;
   article.append(title, body);
-  if (message.role === 'assistant' && message.text && message.text !== '正在准备回复…') {
+  if (message.role === 'assistant' && message.text && !article.hidden) {
     const copy = document.createElement('button');
     copy.type = 'button';
     copy.className = 'quiet';
@@ -64,10 +66,10 @@ function createMessage(message) {
         await navigator.clipboard.writeText(message.text);
         const mark = copy.querySelector('use');
         mark.setAttribute('href', '../../icons.svg#check');
-        announce('回复已复制');
+        composer.setStatus('success', '回复已复制');
         setTimeout(() => mark.setAttribute('href', '../../icons.svg#copy'), 1400);
       }
-      catch { announce('复制不可用，可选中文本后手动复制。'); }
+      catch { composer.setStatus('error', '复制不可用，可选中文本后手动复制。'); }
     });
     article.append(copy);
   }
@@ -122,7 +124,7 @@ function setMode(next, fresh = false) {
   modeSwitch.select(mode);
   composer.restore(drafts.get(mode));
   composer.input.placeholder = { chat: '有问题，尽管问', code: '粘贴报错或描述预期行为', work: '写下目标、材料和期限' }[mode];
-  announce('');
+  composer.setStatus();
   draw();
 }
 
@@ -135,13 +137,15 @@ $('plan').addEventListener('change', () => {
   updateProgress();
   if (current) {
     current.plan = checks.map(input => input.checked);
-    if (!stopReply && !captureHistory()) announce('未能保存任务进度');
+    if (!stopReply && !captureHistory()) composer.setStatus('error', '未能保存任务进度，仅本页可见');
   }
 });
 function updateProgress() {
   const count = checks.filter(input => input.checked).length;
-  $('plan').querySelector('progress').value = count;
-  $('plan-progress').textContent = '已完成 ' + count + ' / ' + checks.length + ' 项';
+  const message = `已完成 ${count} / ${checks.length} 项`;
+  $('plan-count').textContent = `${count}/${checks.length}`;
+  $('plan-count').parentElement.title = message;
+  $('plan-progress').textContent = message;
 }
 $('use-snippet').addEventListener('click', () => composer.setPrompt($('snippet').querySelector('code').textContent));
 
@@ -241,34 +245,39 @@ composer.addEventListener('request-send', ({ detail: { prompt, files } }) => {
   sessions = [current, ...sessions.filter(session => session !== current)];
   const input = files.length ? (prompt + '\n附件：' + files.join('、')).trim() : prompt;
   current.messages.push({ role: 'user', text: input });
-  const reply = { role: 'assistant', text: '正在准备回复…' };
+  const reply = { role: 'assistant', text: waiting };
   current.messages.push(reply);
   composer.setBusy(true);
-  announce('正在生成本地示例回复');
-  function finish(message) {
+  composer.setStatus('loading', '正在生成本地示例回复');
+  function finish(state, message) {
     stopReply = undefined;
     composer.setBusy(false);
-    if (!captureHistory()) message += '。历史保存失败，仅本页可见';
+    if (!captureHistory()) {
+      state = 'error';
+      message += '。历史保存失败，仅本页可见';
+    }
     thread.lastElementChild.replaceWith(createMessage(reply));
     draw(false);
-    announce(message);
+    composer.setStatus(state, message);
   }
   const cancel = simulateReply({
     mode, files, review,
     update(text) {
       reply.text = text;
-      thread.lastElementChild.querySelector('p').textContent = text;
+      const article = thread.lastElementChild;
+      article.querySelector('p').textContent = text;
+      article.hidden = false;
     },
-    done() { finish('回复已完成'); },
+    done() { finish('success', '回复已完成'); },
   });
   stopReply = () => {
     cancel();
-    reply.text = reply.text === '正在准备回复…' ? '已停止回复。' : reply.text + '\n已停止回复。';
-    finish('已停止回复');
+    reply.text = reply.text === waiting ? '已停止回复。' : reply.text + '\n已停止回复。';
+    finish('stopped', '已停止回复');
   };
   thread.append(createMessage(current.messages.at(-2)), createMessage(reply));
   draw(false);
-  thread.lastElementChild.scrollIntoView({ block: 'center' });
+  thread.lastElementChild.previousElementSibling.scrollIntoView({ block: 'center' });
 });
 composer.addEventListener('request-stop', () => stopReply?.());
 

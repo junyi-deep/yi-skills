@@ -6,6 +6,7 @@
   <title>设计预览 · yi-ui</title>
   <link rel="stylesheet" href="../../../../tokens.css">
   <link rel="stylesheet" href="playground.css">
+  <link rel="stylesheet" href="../../components/feedback/index.css">
   <script src="playground.js" type="module"></script>
 </head>
 <body>
@@ -23,19 +24,18 @@
     </aside>
     <div class="content">
       <header class="toolbar">
-        <div><button type="button" id="mobile-nav" class="quiet" aria-controls="mobile-dialog">菜单</button><span>设计系统 <span class="slash" aria-hidden="true">/</span> 预览</span></div>
-        <button type="button" id="open-commands" class="quiet command-trigger">查找章节 <kbd aria-hidden="true">⌘ K</kbd></button>
+        <div><button type="button" id="mobile-nav" class="quiet" aria-controls="mobile-dialog" aria-label="菜单" title="菜单"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#panel"/></svg></button><span>设计系统 <span class="slash" aria-hidden="true">/</span> 预览</span></div>
+        <button type="button" id="open-commands" class="quiet command-trigger" aria-label="查找章节" title="查找章节"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#search"/></svg><kbd aria-hidden="true">⌘ K</kbd></button>
       </header>
       <main id="main" tabindex="-1">
         <section id="workspace" aria-labelledby="title">
           <div class="heading">
             <div><h1 id="title">设计预览</h1><p>体验受 Claude Desktop 启发的工具界面配色、组件和交互。</p></div>
-            <button type="button" class="quiet" id="theme-toggle" aria-pressed="false">深色主题</button>
+            <button type="button" class="quiet" id="theme-toggle" aria-pressed="false" aria-label="深色主题" title="深色主题"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#moon"/></svg></button>
           </div>
           <div class="surface">
             <form id="workspace-form">
               <h2>工作区设置</h2>
-              <p class="muted">设置示例工作区的打开方式和内容布局。</p>
               <div class="fields">
                 <label for="workspace-name">工作区名称</label>
                 <input id="workspace-name" required value="研究工作区" maxlength="50" pattern=".*\S.*">
@@ -53,11 +53,11 @@
               <div class="form-actions">
                 <button type="submit" class="primary">保存工作区</button>
                 <button type="button" class="quiet" id="reset-open">重置</button>
-                <span class="muted" id="save-status" role="status"></span>
+                <span class="compact-status" id="save-status" role="status"></span>
               </div>
             </form>
             <aside class="preview" aria-labelledby="preview-heading">
-              <div class="preview-heading"><h3 id="preview-heading">布局预览</h3><button type="button" class="quiet small" popovertarget="layout-help">布局说明</button></div>
+              <div class="preview-heading"><h3 id="preview-heading">布局预览</h3><button type="button" class="quiet small" popovertarget="layout-help" aria-label="布局说明" title="布局说明"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#info"/></svg></button></div>
               <div id="layout-help" popover><p id="help-text">对话和输入框沿同一阅读轴排列。</p><button type="button" class="quiet small" popovertarget="layout-help" popovertargetaction="hide">关闭</button></div>
               <div class="diagram" id="diagram" data-layout="conversation" aria-hidden="true"><div class="mini-rail"><i></i><i></i><i></i></div><div class="mini-main"><div class="mini-title"></div><div class="mini-box"><i></i><i></i><i></i></div><div class="mini-input"></div></div><div class="mini-detail"><i></i><i></i><i></i></div></div>
               <p id="layout-summary" class="muted">对话 · 消息与输入框</p>
@@ -85,7 +85,7 @@
         <section class="gallery" id="feedback" aria-labelledby="feedback-heading">
           <h2 id="feedback-heading">反馈与动效</h2>
           <div class="sample-row">
-            <div><h3>请求状态</h3><div class="examples"><button type="button" id="simulate" class="primary">发起请求</button><button type="button" id="simulate-error" class="quiet">模拟失败</button></div><p id="request-status" role="status" class="request-status">可以发起一次示例请求。</p></div>
+            <div><h3>请求状态</h3><div class="examples"><button type="button" id="simulate" class="primary">发起请求</button><span id="request-status" role="status" class="compact-status"></span></div><details class="request-options"><summary>请求测试选项</summary><button type="button" id="simulate-error" class="quiet">模拟失败</button></details></div>
             <div><h3>动效示例</h3><button type="button" id="motion-demo" aria-expanded="false" aria-controls="motion-panel" class="quiet">显示活动</button><p id="motion-panel" class="motion-panel" hidden>研究工作区已就绪。</p></div>
           </div>
         </section>

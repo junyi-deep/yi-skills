@@ -1,5 +1,5 @@
 import { mountOptionMenu } from '../../components/option-menu/index.js';
-import { createFeedback } from '../../components/feedback/index.js';
+import { mountStatus } from '../../components/feedback/index.js';
 
 const byId = (id) => document.getElementById(id);
 const frame = byId('frame');
@@ -10,7 +10,7 @@ const send = byId('send');
 const messages = byId('messages');
 const search = byId('search-dialog');
 const searchInput = byId('search-input');
-const notify = createFeedback(byId('feedback'));
+const notify = mountStatus(byId('feedback'));
 const recents = [
   ['项目文档初稿', '把会议结论按背景、范围和验收标准写成草稿。'],
   ['本周待跟进事项', '周三前确认打样时间，周五收集试用反馈。'],
@@ -40,10 +40,11 @@ railToggle.addEventListener('click', () => setRail(railToggle.getAttribute('aria
 mountOptionMenu(byId('mode-trigger'), byId('mode-menu'), (value, label) => {
   mode = value;
   byId('mode-label').textContent = label;
-  notify('已切换回复方式：' + label);
+  if (!pending) notify('changed', '已切换回复方式：' + label);
 });
 
 function resetChat(title, focusInput = true) {
+  notify();
   if (pending) active.messages.at(-1).text = '已停止生成。';
   active = undefined;
   clearTimeout(pending);
@@ -145,7 +146,8 @@ for (const button of document.querySelectorAll('[data-topic]')) {
 
 function updateSend() {
   send.disabled = !prompt.value.trim() && !pending;
-  send.setAttribute('aria-label', pending ? '停止回复' : '发送');
+  send.title = pending ? '停止回复' : '发送';
+  send.setAttribute('aria-label', send.title);
   send.querySelector('use').setAttribute('href', '../../icons.svg#' + (pending ? 'stop' : 'arrow'));
 }
 function appendMessage(text, role, fresh = true) {
@@ -175,7 +177,9 @@ byId('composer').addEventListener('submit', (event) => {
   if (pending) {
     clearTimeout(pending);
     pending = undefined;
+    messages.lastElementChild.hidden = false;
     messages.lastElementChild.textContent = active.messages.at(-1).text = '已停止生成。';
+    notify('stopped', '已停止回复');
     updateSend();
     return;
   }
@@ -189,16 +193,19 @@ byId('composer').addEventListener('submit', (event) => {
     byId('crumb').textContent = active.title;
     renderRecents();
   }
-  active.messages.push({ text, role: 'user' }, { text: '正在整理…', role: 'assistant' });
+  active.messages.push({ text, role: 'user' }, { text: '', role: 'assistant' });
   appendMessage(text, 'user');
-  const reply = appendMessage('正在整理…', 'assistant');
-  reply.scrollIntoView({ block: 'center' });
+  const reply = appendMessage('', 'assistant');
+  reply.hidden = true;
+  notify('loading', '正在整理…');
+  reply.previousElementSibling.scrollIntoView({ block: 'center' });
   prompt.value = '';
   pending = setTimeout(() => {
+    reply.hidden = false;
     reply.textContent = active.messages.at(-1).text = responses[mode];
     pending = undefined;
     updateSend();
-    notify('回复已完成');
+    notify('success', '回复已完成');
   }, reduced() ? 80 : 900);
   updateSend();
 });
@@ -218,7 +225,7 @@ byId('theme').addEventListener('click', () => {
   const dark = document.documentElement.dataset.theme !== 'dark';
   const next = { ...preferences, theme: dark ? 'dark' : 'light' };
   try { localStorage.setItem('yi-ui-playground', JSON.stringify(next)); }
-  catch { notify('主题保存失败，已保留原设置'); return; }
+  catch { notify('error', '主题保存失败，已保留原设置'); return; }
   preferences = next;
   applyTheme();
 });

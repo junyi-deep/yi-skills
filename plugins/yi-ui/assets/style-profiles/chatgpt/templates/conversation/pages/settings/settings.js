@@ -1,8 +1,9 @@
+import { mountStatus } from '../../components/status/index.js';
 import { mountChoice } from '../../components/choice-menu/index.js';
 import { applyPreferences, getPreferences, historyKey, savePreferences, writeLocal } from '../../preferences.js';
 
 const settings = getPreferences();
-const status = document.getElementById('status');
+const status = mountStatus(document.getElementById('status'));
 const confirm = document.getElementById('confirm');
 applyPreferences();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyPreferences);
@@ -11,11 +12,11 @@ for (const name of ['theme', 'motion']) {
     settings[name] = value;
     if (!savePreferences(settings)) {
       Object.assign(settings, getPreferences());
-      status.textContent = '当前浏览器无法保存设置';
+      status('error', '当前浏览器无法保存设置，已保留原设置');
       return false;
     }
     applyPreferences();
-    status.textContent = '设置已保存';
+    status('success', '设置已保存');
     return true;
   });
 }
@@ -25,6 +26,7 @@ document.getElementById('clear').addEventListener('click', () => {
 });
 confirm.addEventListener('close', () => {
   if (confirm.returnValue === 'clear') {
-    status.textContent = writeLocal(historyKey, []) ? '本地历史已清除' : '无法清除本地历史';
+    const cleared = writeLocal(historyKey, []);
+    status(cleared ? 'success' : 'error', cleared ? '本地历史已清除' : '无法清除本地历史，请重试');
   }
 });

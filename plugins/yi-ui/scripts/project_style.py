@@ -5,6 +5,7 @@ import re
 
 DESIGN = "DESIGN.md"
 TOKENS = "src/styles/tokens.css"
+COMPACT_DESIGN = Path(__file__).resolve().parents[1] / "references" / "compact-disclosure.md"
 BLOCK = re.compile(r"<!-- yi-ui:([0-9a-f]{64}) -->\n(.*?)<!-- /yi-ui -->", re.S)
 SECTIONS = {
     "visual": "视觉层级", "typography": "排版", "spacing": "间距", "radii": "圆角",
@@ -34,6 +35,7 @@ def design_block(resolved):
     data = resolved["profile"]
     reference = resolved["reference"]
     lines = [f"当前风格 `{reference}` · {data['name']}", "", data["description"], "",
+             COMPACT_DESIGN.read_text(encoding="utf-8").replace("# ", "## ", 1).rstrip(), "",
              "## 浅深色语义变量", "", "深色使用根元素 `data-theme=\"dark\"`。组件引用语义变量，禁止自行重定义主题色。",
              "", "| CSS 变量 | 浅色 | 深色 |", "| --- | --- | --- |"]
     colors = data["colors"]

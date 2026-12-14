@@ -6,6 +6,7 @@
   <title>织语 · 智能体工作台</title>
   <link rel="stylesheet" href="../../../../tokens.css">
   <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../components/status/index.css">
   <link rel="stylesheet" href="../../components/choice-menu/index.css">
   <link rel="stylesheet" href="../../components/composer/index.css">
   <link rel="stylesheet" href="../../components/mode-switch/index.css">
@@ -50,20 +51,22 @@
           <div class="draft">
             <yi-composer id="composer"></yi-composer>
             <div id="tasks" class="tasks" aria-label="示例任务"></div>
-            <p id="status" class="status" role="status"></p>
           </div>
         </div>
         <aside class="mode-context" id="mode-context" aria-label="任务上下文" hidden>
           <section id="plan" hidden>
-            <h2><svg class="icon" aria-hidden="true"><use href="../../icons.svg#list"/></svg>任务清单</h2><progress max="3" value="0" aria-label="任务完成数"></progress>
-            <p id="plan-progress" role="status">已完成 0 / 3 项</p>
+            <div class="context-row">
+              <h2><svg class="icon" aria-hidden="true"><use href="../../icons.svg#list"/></svg>任务清单</h2>
+              <span class="plan-count" aria-hidden="true" title="已完成 0 / 3 项"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg><span id="plan-count">0/3</span></span>
+              <span id="plan-progress" class="sr-only" role="status">已完成 0 / 3 项</span>
+            </div>
             <label><input type="checkbox">核对材料与目标</label>
             <label><input type="checkbox">安排执行顺序</label>
             <label><input type="checkbox">检查交付结果</label>
           </section>
           <section id="snippet" hidden>
-            <h2><svg class="icon" aria-hidden="true"><use href="../../icons.svg#code"/></svg>代码片段</h2>
-            <div class="review-controls">
+            <div class="context-row code-context">
+              <h2><svg class="icon" aria-hidden="true"><use href="../../icons.svg#code"/></svg>代码片段</h2>
               <button class="choice" id="review" aria-label="代码回复方式" popovertarget="review-menu"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#sliders"/></svg><span id="review-value"></span><svg class="icon" aria-hidden="true"><use href="../../icons.svg#down"/></svg></button>
               <div id="review-menu" popover role="menu" aria-label="代码回复方式">
                 <div role="group" aria-label="分析"><h3>分析</h3>
@@ -76,18 +79,21 @@
                 </div>
               </div>
             </div>
-            <p>示例 · 列表的空状态</p>
-            <pre><code>if (items.length === 0) {
+            <div class="snippet-actions">
+              <details class="snippet-preview"><summary>查看空列表示例<svg class="icon" aria-hidden="true"><use href="../../icons.svg#down"/></svg></summary>
+                <pre><code>if (items.length === 0) {
   renderEmptyState();
 }</code></pre>
-            <button type="button" class="quiet bordered" id="use-snippet">加入输入框</button>
+              </details>
+              <button type="button" class="quiet" id="use-snippet" aria-label="加入输入框" title="加入输入框"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#plus"/></svg></button>
+            </div>
           </section>
         </aside>
       </div>
     </main>
   </div>
   <dialog id="finder" aria-labelledby="finder-title">
-    <header><h2 id="finder-title">搜索历史</h2><form method="dialog"><button class="quiet" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#close"/></svg></button></form></header>
+    <header><h2 id="finder-title">搜索历史</h2><form method="dialog"><button class="quiet" aria-label="关闭" title="关闭"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#close"/></svg></button></form></header>
     <label class="sr-only" for="query">搜索任务或消息</label><input id="query" type="search" placeholder="搜索任务或消息…" autofocus>
     <div id="results"></div>
   </dialog>

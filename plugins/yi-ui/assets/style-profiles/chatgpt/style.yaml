@@ -1,10 +1,10 @@
 id: chatgpt
 name: ChatGPT 灵感 · 织语工作台
 description: 中性黑白与灰阶，侧栏低于画布，发送键反相。
-version: 1.2.0
+version: 1.3.0
 status: active
 createdAt: '2026-12-11'
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-15'
 references:
 - title: ChatGPT 桌面应用的模式与工作区参考
   url: https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app
@@ -86,12 +86,14 @@ layout:
 density:
   default: comfortable
   compact: 由用户选择紧凑布局，适合频繁重复的操作。
+  compactLayout: 按宿主的操作密度组织同组控件，能一行则一行，窄屏允许自然换行，保持正文行距和触控目标。
 components:
   controls: 图标与动作同列对齐。配置显示当前值、选中标记和键盘焦点。
   composer: 短输入单行，换行或附件时工具栏下沉。发送键为圆形，消息靠右用灰色气泡。
 interaction:
   disclosure: 搜索历史显示匹配片段，方向键遍历，取消时恢复触发点。双环用量入口展开周期明细。
   keyboard: 支持带焦点恢复的搜索、按键发送和停止回复。
+  compactFeedback: 常用动作与普通状态优先用有可访问名称的图标，低频操作和长说明按需展开，风险、失败原因和后续操作就地可见。
 motion:
   fast: 120ms
   base: 180ms
@@ -146,6 +148,8 @@ tokens:
   backdrop: '#0005'
   shadow-composer: '0 2px 8px #0000000d'
 changelog:
+- version: 1.3.0
+  summary: 压缩同组操作和反馈布局，低频详情按需展开，并为状态提供可访问的图标与减弱动效。
 - version: 1.2.0
   summary: 对齐浅深主题、选中和悬停、输入焦点、弹层、动效与窄屏规则。
 - version: 1.1.0

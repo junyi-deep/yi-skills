@@ -1,11 +1,16 @@
-.disclosure { border-block-end: var(--yi-border-width) solid var(--yi-line); padding: 12px 0; }
-.disclosure summary { cursor: pointer; color: var(--yi-ink); font-weight: 650; }
+.disclosure { border-block-end: var(--yi-border-width) solid var(--yi-line); }
+.disclosure summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 36px; padding: 6px 2px; list-style: none; cursor: pointer; color: var(--yi-ink); font-weight: 650; }
+.disclosure summary::-webkit-details-marker { display: none; }
+.disclosure summary::after { content: ''; flex: none; width: 7px; height: 7px; margin-inline-end: 5px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--yi-motion-fast); }
+.disclosure[open] summary::after { transform: rotate(225deg); }
+.disclosure summary:hover { background: var(--yi-hover); }
+.disclosure p { margin: 0; padding: 4px 12px 12px 2px; }
 .disclosure[open] p { animation: disclose var(--yi-motion-base) var(--yi-motion-ease) both; }
 @keyframes disclose { from { opacity: 0; transform: translateY(-3px); } }
-@media(prefers-reduced-motion: reduce) { .disclosure[open] p { animation: none; } }
-.disclosure summary { display: flex; justify-content: space-between; align-items: center; list-style: none; min-height: 44px; }
-.disclosure summary::-webkit-details-marker { display: none; }
-.disclosure summary::after { content: '+'; font-size: 1.25rem; font-weight: 400; transition: transform var(--yi-motion-base); }
-.disclosure[open] summary::after { transform: rotate(45deg); }
-.disclosure summary:hover { background: var(--yi-hover); }
-@media (prefers-reduced-motion: reduce) { .disclosure summary::after { transition: none; } }
+[data-motion=reduce] .disclosure[open] p { animation: none; }
+[data-motion=reduce] .disclosure summary::after { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .disclosure[open] p { animation: none; }
+  .disclosure summary::after { transition: none; }
+}
+@media (max-width: 740px), (pointer: coarse) { .disclosure summary { min-height: 44px; } }

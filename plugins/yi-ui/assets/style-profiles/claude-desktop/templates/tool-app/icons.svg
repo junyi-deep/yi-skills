@@ -16,4 +16,7 @@
   <symbol id="leaf" viewBox="0 0 24 24"><path d="M3 16Q3 5 21 3Q20 21 7 19M3 22 15 10"/></symbol>
   <symbol id="brief" viewBox="0 0 24 24"><path d="M5 9h14M5 15h8"/></symbol>
   <symbol id="folder" viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v11H3ZM3 10H21"/></symbol>
+  <symbol id="loading" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3v4l8 10v4M16 3v4L8 17v4"/></symbol>
+  <symbol id="warning" viewBox="0 0 24 24"><path d="M10.6 4.7 3 18a1.6 1.6 0 0 0 1.4 2.4h15.2A1.6 1.6 0 0 0 21 18L13.4 4.7a1.6 1.6 0 0 0-2.8 0ZM12 9v4m0 3.5h.01"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
 </svg>

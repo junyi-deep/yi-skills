@@ -48,7 +48,7 @@
           <textarea id="prompt" placeholder="写下你想处理的任务…" rows="2"></textarea>
           <div class="composer-bar">
             <button type="button" class="mode" id="mode-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="mode-menu"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#sliders"/></svg><span id="mode-label">均衡</span><span class="chevron" aria-hidden="true"></span></button>
-            <button type="submit" class="send" id="send" aria-label="发送" disabled><svg class="icon" aria-hidden="true"><use href="../../icons.svg#arrow"/></svg></button>
+            <div class="composer-actions"><span class="compact-status" id="feedback" role="status"></span><button type="submit" class="send" id="send" aria-label="发送" title="发送" disabled><svg class="icon" aria-hidden="true"><use href="../../icons.svg#arrow"/></svg></button></div>
           </div>
         </form>
         <div class="prompts" id="prompts" aria-label="示例任务">
@@ -70,6 +70,5 @@
     <input id="search-input" type="search" placeholder="搜索会话或消息…" autofocus>
     <div id="search-results" class="results"></div>
   </dialog>
-  <div class="feedback" id="feedback" role="status"></div>
 </body>
 </html>

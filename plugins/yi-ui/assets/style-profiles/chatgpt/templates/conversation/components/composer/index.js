@@ -1,3 +1,5 @@
+import { mountStatus } from '../status/index.js';
+
 let nextComposerId = 0;
 
 class YiComposer extends HTMLElement {
@@ -14,12 +16,15 @@ class YiComposer extends HTMLElement {
       <div class="compose-bar">
         <input class="sr-only" tabindex="-1" type="file" multiple aria-label="选择附件">
         <button type="button" class="quiet attach" title="添加附件" aria-label="添加附件"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#plus"/></svg></button>
-        <span class="compose-hint">回车发送</span>
-        <button type="submit" class="compose-send" disabled aria-label="发送"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#arrow"/></svg></button>
+        <div class="compose-actions">
+          <span class="compact-status" role="status"></span>
+          <button type="submit" class="compose-send" disabled aria-label="发送" title="发送"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#arrow"/></svg></button>
+        </div>
       </div>
     </form>`;
     this.input = this.querySelector('textarea');
     this.send = this.querySelector('.compose-send');
+    this.setStatus = mountStatus(this.querySelector('.compact-status'));
     const picker = this.querySelector('input[type="file"]');
     const form = this.querySelector('form');
     this.resize = new ResizeObserver(() => this.#resize());
@@ -63,6 +68,7 @@ class YiComposer extends HTMLElement {
   #refresh() {
     this.#resize();
     this.send.disabled = !this.#busy && !this.input.value.trim() && !this.#files.length;
+    this.send.title = this.#busy ? '停止回复' : '发送（回车）';
     this.send.setAttribute('aria-label', this.#busy ? '停止回复' : '发送');
     this.send.querySelector('use').setAttribute('href', '../../icons.svg#' + (this.#busy ? 'stop' : 'arrow'));
   }

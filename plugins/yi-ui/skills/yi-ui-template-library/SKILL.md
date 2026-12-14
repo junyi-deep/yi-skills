@@ -5,6 +5,8 @@ description: 查找和复用 yi-ui 风格下的工具、官网、对话模板，
 
 # 页面与组件模板库
 
+复用与沉淀时验证[紧凑布局与渐进式披露](../../references/compact-disclosure.md)，交接时记录默认可见的主任务、披露入口、风险提示和静态替代。
+
 涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
 
 按[场景表](../../references/design-principles.md)选取最小可复用单元。移植图标菜单时同步复制图标文件、基础样式与主题变量，检查独立目录下的资源地址。
