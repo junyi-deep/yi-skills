@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../../components/usage/index.css">
   <link rel="stylesheet" href="workspace.css">
   <script type="module" src="workspace.js"></script>
+  <link rel="stylesheet" href="../../components/icon-tooltip/index.css">
+  <script type="module" src="../../components/icon-tooltip/index.js"></script>
 </head>
 <body>
   <a href="#main" class="skip">跳到主要内容</a>
@@ -20,7 +22,7 @@
     <aside class="sidebar" id="sidebar" aria-label="会话侧栏">
       <div class="brand"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#weave"/></svg><strong>织语</strong><small class="muted">本地演示</small></div>
       <button id="new" type="button" class="new"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#write"/></svg>新建任务</button>
-      <button id="open-search" type="button" class="side-link"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#search"/></svg>搜索历史 <kbd aria-hidden="true">Ctrl K</kbd></button>
+      <button id="open-search" type="button" class="side-link" data-tip="搜索历史（Ctrl 或 ⌘ + K）"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#search"/></svg>搜索历史 <kbd aria-hidden="true">Ctrl K</kbd></button>
       <section class="recent" aria-labelledby="recent-title">
         <h2 id="recent-title">最近任务</h2>
         <div id="history"></div>
@@ -33,7 +35,7 @@
     <div class="scrim" hidden></div>
     <main id="main" tabindex="-1">
       <header class="page-top">
-        <button type="button" id="toggle-sidebar" class="quiet" aria-controls="sidebar" aria-expanded="true" aria-label="侧栏" title="侧栏"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#panel"/></svg></button>
+        <button type="button" id="toggle-sidebar" class="quiet" aria-controls="sidebar" aria-expanded="true" aria-label="侧栏" data-tip="切换侧栏"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#panel"/></svg></button>
         <div id="modes" class="mode-switch" role="group" aria-label="工作模式">
           <button type="button" data-mode="chat" aria-pressed="true">对话</button>
           <button type="button" data-mode="work" aria-pressed="false">工作</button>
@@ -67,7 +69,7 @@
           <section id="snippet" hidden>
             <div class="context-row code-context">
               <h2><svg class="icon" aria-hidden="true"><use href="../../icons.svg#code"/></svg>代码片段</h2>
-              <button class="choice" id="review" aria-label="代码回复方式" popovertarget="review-menu"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#sliders"/></svg><span id="review-value"></span><svg class="icon" aria-hidden="true"><use href="../../icons.svg#down"/></svg></button>
+              <button class="choice" id="review" aria-label="代码回复方式" popovertarget="review-menu" data-tip="选择代码回复方式"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#sliders"/></svg><span id="review-value"></span><svg class="icon" aria-hidden="true"><use href="../../icons.svg#down"/></svg></button>
               <div id="review-menu" popover role="menu" aria-label="代码回复方式">
                 <div role="group" aria-label="分析"><h3>分析</h3>
                   <button role="menuitemradio" aria-checked="false" data-value="diagnose"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#search"/></svg>定位问题<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
@@ -85,7 +87,7 @@
   renderEmptyState();
 }</code></pre>
               </details>
-              <button type="button" class="quiet" id="use-snippet" aria-label="加入输入框" title="加入输入框"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#plus"/></svg></button>
+              <button type="button" class="quiet" id="use-snippet" aria-label="加入输入框" data-tip="加入输入框"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#plus"/></svg></button>
             </div>
           </section>
         </aside>
@@ -93,8 +95,8 @@
     </main>
   </div>
   <dialog id="finder" aria-labelledby="finder-title">
-    <header><h2 id="finder-title">搜索历史</h2><form method="dialog"><button class="quiet" aria-label="关闭" title="关闭"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#close"/></svg></button></form></header>
-    <label class="sr-only" for="query">搜索任务或消息</label><input id="query" type="search" placeholder="搜索任务或消息…" autofocus>
+    <header><h2 id="finder-title">搜索历史</h2><form method="dialog"><button class="quiet" aria-label="关闭" data-tip="关闭"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#close"/></svg></button></form></header>
+    <label class="sr-only" for="query">搜索任务或消息</label><div class="search-field"><input id="query" type="search" placeholder="搜索任务或消息…" autofocus><button type="button" class="clear-search" aria-label="清空搜索"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#close"/></svg></button></div>
     <div id="results"></div>
   </dialog>
 </body>

@@ -30,6 +30,7 @@ function setRail(open) {
   frame.classList.toggle('rail-closed', !open);
   frame.classList.toggle('rail-open', open);
   railToggle.setAttribute('aria-expanded', String(open));
+  railToggle.dataset.tip = open ? '收起侧栏' : '展开侧栏';
   byId('rail').inert = !open;
   document.querySelector('.scrim').hidden = !(mobile.matches && open);
   document.querySelector('.workbench').inert = mobile.matches && open;
@@ -70,6 +71,7 @@ function createRecent(item, closeSearch = false) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'item';
+  button.dataset.tip = '打开历史会话：' + title;
   const name = document.createElement('span');
   name.textContent = title;
   button.append(name);
@@ -115,6 +117,12 @@ function openSearch() {
   search.showModal();
 }
 byId('search').addEventListener('click', openSearch);
+document.querySelector('.clear-search').addEventListener('click', () => {
+  const input = searchInput;
+  input.value = '';
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  input.focus();
+});
 searchInput.addEventListener('input', renderSearch);
 searchInput.addEventListener('keydown', (event) => {
   if (!event.isComposing && ['Enter', 'ArrowDown'].includes(event.key)) {
@@ -146,8 +154,8 @@ for (const button of document.querySelectorAll('[data-topic]')) {
 
 function updateSend() {
   send.disabled = !prompt.value.trim() && !pending;
-  send.title = pending ? '停止回复' : '发送';
-  send.setAttribute('aria-label', send.title);
+  send.dataset.tip = pending ? '停止回复' : send.disabled ? '输入消息后发送' : '发送（回车）';
+  send.setAttribute('aria-label', pending ? '停止回复' : '发送');
   send.querySelector('use').setAttribute('href', '../../icons.svg#' + (pending ? 'stop' : 'arrow'));
 }
 function appendMessage(text, role, fresh = true) {

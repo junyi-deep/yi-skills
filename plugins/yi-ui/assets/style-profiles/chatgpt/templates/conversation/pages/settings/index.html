@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../../components/choice-menu/index.css">
   <link rel="stylesheet" href="settings.css">
   <script type="module" src="settings.js"></script>
+  <link rel="stylesheet" href="../../components/icon-tooltip/index.css">
+  <script type="module" src="../../components/icon-tooltip/index.js"></script>
 </head>
 <body>
   <header class="page-top"><a href="../workspace/"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#back"/></svg>返回工作台</a><span class="muted">织语</span></header>
@@ -18,14 +20,14 @@
     <fieldset>
       <legend>显示</legend>
       <div class="row"><span id="theme-label"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#moon"/></svg>颜色主题</span>
-        <button id="theme" class="choice" aria-labelledby="theme-label theme-value" popovertarget="theme-menu"><span id="theme-value"></span><svg class="icon" aria-hidden="true"><use href="../../icons.svg#down"/></svg></button>
+        <button id="theme" class="choice" aria-labelledby="theme-label theme-value" popovertarget="theme-menu" data-tip="更改颜色主题"><span id="theme-value"></span><svg class="icon" aria-hidden="true"><use href="../../icons.svg#down"/></svg></button>
         <div id="theme-menu" role="menu" aria-labelledby="theme-label" popover>
           <button type="button" role="menuitemradio" data-value="system" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#system"/></svg>跟随系统<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
           <button type="button" role="menuitemradio" data-value="light" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#sun"/></svg>浅色<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
           <button type="button" role="menuitemradio" data-value="dark" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#moon"/></svg>深色<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
         </div></div>
       <div class="row"><span id="motion-label"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#motion"/></svg>动效</span>
-        <button id="motion" class="choice" aria-labelledby="motion-label motion-value" popovertarget="motion-menu"><span id="motion-value"></span><svg class="icon" aria-hidden="true"><use href="../../icons.svg#down"/></svg></button>
+        <button id="motion" class="choice" aria-labelledby="motion-label motion-value" popovertarget="motion-menu" data-tip="更改动效偏好"><span id="motion-value"></span><svg class="icon" aria-hidden="true"><use href="../../icons.svg#down"/></svg></button>
         <div id="motion-menu" role="menu" aria-labelledby="motion-label" popover>
           <button type="button" role="menuitemradio" data-value="system" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#motion"/></svg>跟随系统<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>
           <button type="button" role="menuitemradio" data-value="reduce" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#layers"/></svg>减少动效<svg class="icon" aria-hidden="true"><use href="../../icons.svg#check"/></svg></button>

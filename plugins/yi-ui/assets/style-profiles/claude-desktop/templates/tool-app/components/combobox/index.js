@@ -34,6 +34,7 @@ export function mountCombobox(input, listbox, options, onSelect) {
       option.setAttribute('role', 'option');
       option.setAttribute('aria-selected', String(id === selected));
       option.textContent = options.get(id)[0];
+      option.dataset.tip = '选择布局：' + option.textContent;
       option.addEventListener('mousedown', (event) => event.preventDefault());
       option.addEventListener('click', () => select(id));
       return option;

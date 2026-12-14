@@ -57,7 +57,7 @@ python3 -m venv .venv
 python -m pip install -r scripts/requirements.txt
 python scripts/yi_ui.py --project /path/to/project doctor
 python scripts/yi_ui.py style list
-python scripts/yi_ui.py style clone builtin:claude-desktop@1.3.0 claude-compact --into ./claude-compact
+python scripts/yi_ui.py style clone builtin:claude-desktop@1.3.1 claude-compact --into ./claude-compact
 python scripts/yi_ui.py style create ./claude-compact
 python scripts/yi_ui.py --project /path/to/project project init --style personal:claude-compact
 python scripts/yi_ui.py --project /path/to/project style vendor personal:claude-compact

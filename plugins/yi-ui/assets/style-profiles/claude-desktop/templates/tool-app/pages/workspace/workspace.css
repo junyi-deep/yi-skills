@@ -130,3 +130,10 @@ dialog::backdrop { background: var(--yi-backdrop); }
 .composer-bar { flex-wrap: wrap; }
 .composer-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; min-width: 0; }
 .composer-actions .send { flex: none; }
+
+.search-field { position: relative; }
+.search-field input { width: 100%; padding-inline-end: 40px; }
+.search-field input::-webkit-search-cancel-button { appearance: none; }
+.clear-search { position: absolute; inset-inline-end: 4px; inset-block-start: 50%; translate: 0 -50%; display: grid; place-items: center; width: 32px; height: 32px; min-height: 0; padding: 0; border: 0; color: var(--yi-muted); background: transparent; border-radius: var(--yi-radius-control); }
+.clear-search:hover { color: var(--yi-ink); background: var(--yi-hover); }
+.search-field input:placeholder-shown + .clear-search { display: none; }

@@ -52,7 +52,7 @@ class StyleWorkflow(unittest.TestCase):
     def test_empty_project_receives_the_versioned_tokens_and_component_directory(self):
         result = self.cli("project", "init")
         self.assertIn("src/styles/tokens.css", result["created"])
-        self.assertEqual(result["profile"]["version"], "1.3.0")
+        self.assertEqual(result["profile"]["version"], "1.3.1")
         design = (self.project / "DESIGN.md").read_text()
         self.assertIn("## 紧凑布局与渐进式披露", design)
         self.assertIn("## 动效", design)
@@ -93,7 +93,7 @@ class StyleWorkflow(unittest.TestCase):
         shutil.copyfile(legacy / "tokens.css", css)
         self.cli("project", "validate", fail="project sync")
         self.assertEqual(len(self.cli("project", "sync")["updated"]), 2)
-        self.assertIn("builtin:chatgpt@1.3.0", doc.read_text())
+        self.assertIn("builtin:chatgpt@1.3.1", doc.read_text())
         self.assertIn("--yi-accent: #171717;", css.read_text())
         custom = css.read_text().replace("--yi-accent: #f5f5f5;", "--yi-accent: #83dcca;")
         css.write_text(custom)
@@ -129,7 +129,7 @@ class StyleWorkflow(unittest.TestCase):
         self.assertIn("status", {Path(component).name for component in chatgpt["components"]})
         self.assertEqual({Path(page).name for page in chatgpt["pages"]}, {"workspace", "focus", "settings"})
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [])
-        templates = self.project / ".yi-ui/styles/chatgpt/1.3.0/templates"
+        templates = self.project / ".yi-ui/styles/chatgpt/1.3.1/templates"
         shutil.rmtree(templates)
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [str(templates.resolve())])
         self.assertTrue(Path(chatgpt["entry"]).is_file())
@@ -164,8 +164,8 @@ class StyleWorkflow(unittest.TestCase):
 
     def test_inheritance_versions_archiving_and_project_vendoring(self):
         draft = self.root / "draft"
-        parent = self.cli("style", "show", "builtin:claude-desktop@1.3.0")
-        self.cli("style", "clone", "builtin:claude-desktop@1.3.0", "compact", "--into", draft)
+        parent = self.cli("style", "show", "builtin:claude-desktop@1.3.1")
+        self.cli("style", "clone", "builtin:claude-desktop@1.3.1", "compact", "--into", draft)
         self.cli("style", "create", draft)
         self.assertEqual(self.cli("style", "show", "compact")["colors"], parent["colors"])
         self.cli("style", "activate", "personal:compact@1.0.0")

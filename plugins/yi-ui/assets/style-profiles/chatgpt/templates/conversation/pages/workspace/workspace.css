@@ -119,3 +119,10 @@ dialog[open] { animation-duration: var(--yi-motion-search); }
 .snippet-preview summary .icon { width: 14px; height: 14px; transition: transform var(--yi-motion-fast); }
 .snippet-preview[open] summary .icon { transform: rotate(180deg); }
 @media (max-width: 740px), (pointer: coarse) { .snippet-preview summary { min-height: 44px; } }
+
+.search-field { position: relative; }
+.search-field input { width: 100%; padding-inline-end: 40px; }
+.search-field input::-webkit-search-cancel-button { appearance: none; }
+.clear-search { position: absolute; inset-inline-end: 4px; inset-block-start: 50%; translate: 0 -50%; display: grid; place-items: center; width: 32px; height: 32px; min-height: 0; padding: 0; border: 0; color: var(--yi-muted); background: transparent; border-radius: var(--yi-radius-control); }
+.clear-search:hover { color: var(--yi-ink); background: var(--yi-hover); }
+.search-field input:placeholder-shown + .clear-search { display: none; }

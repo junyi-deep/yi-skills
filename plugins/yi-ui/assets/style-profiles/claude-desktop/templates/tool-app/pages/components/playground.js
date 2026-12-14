@@ -54,6 +54,7 @@ function drawPalette() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'swatch';
+    button.dataset.tip = `复制${name}色值 ${value}`;
     button.style.setProperty('--swatch', value);
     button.setAttribute('aria-label', `复制${name}色值 ${value}`);
     const tile = document.createElement('span');
@@ -200,6 +201,12 @@ function showCommands() {
   byId('command-dialog').showModal();
 }
 byId('open-commands').addEventListener('click', showCommands);
+document.querySelector('.clear-search').addEventListener('click', () => {
+  const input = byId('command-search');
+  input.value = '';
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  input.focus();
+});
 byId('command-search').addEventListener('input', (event) => drawSectionLinks(byId('command-results'), event.target.value));
 byId('command-search').addEventListener('keydown', (event) => {
   if (event.isComposing) return;

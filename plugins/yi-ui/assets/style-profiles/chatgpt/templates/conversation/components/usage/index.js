@@ -5,7 +5,7 @@ class YiUsage extends HTMLElement {
     if (this.firstElementChild) return;
     const id = 'usage-' + ++number;
     this.innerHTML = `
-      <button class="usage-button" popovertarget="${id}" title="查看用量（演示）">
+      <button class="usage-button" popovertarget="${id}" data-tip="查看用量与重置时间">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="8"/>
           <circle cx="16" cy="16" r="13" pathLength="100"/>
@@ -43,8 +43,7 @@ class YiUsage extends HTMLElement {
       return row;
     }));
     const trigger = this.querySelector('button');
-    trigger.title = '演示用量，' + summaries.join('，');
-    trigger.setAttribute('aria-label', trigger.title);
+    trigger.setAttribute('aria-label', '演示用量，' + summaries.join('，'));
     trigger.querySelector('.usage-alert').toggleAttribute('hidden', !exhausted);
   }
 }

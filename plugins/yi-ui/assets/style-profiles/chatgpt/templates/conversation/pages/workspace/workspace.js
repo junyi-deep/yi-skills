@@ -35,6 +35,7 @@ function toggleSidebar(visible) {
   $('shell').classList.toggle('closed', !visible);
   $('shell').classList.toggle('open', visible);
   sidebarButton.setAttribute('aria-expanded', String(visible));
+  sidebarButton.dataset.tip = visible ? '收起侧栏' : '展开侧栏';
   $('sidebar').inert = !visible;
   document.querySelector('.scrim').hidden = !(mobile.matches && visible);
   $('work-area').inert = $('modes').inert = document.querySelector('yi-usage').inert = mobile.matches && visible;
@@ -59,7 +60,6 @@ function createMessage(message) {
     copy.type = 'button';
     copy.className = 'quiet';
     copy.setAttribute('aria-label', '复制回复');
-    copy.title = '复制回复';
     copy.innerHTML = '<svg class="icon" aria-hidden="true"><use href="../../icons.svg#copy"/></svg>';
     copy.addEventListener('click', async () => {
       try {
@@ -153,6 +153,7 @@ function historyButton(session, fromFinder) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'history-link';
+  button.dataset.tip = '打开历史任务：' + session.title;
   const title = document.createElement('span');
   title.textContent = session.title;
   const type = document.createElement('small');
@@ -212,6 +213,12 @@ function openFinder() {
 }
 $('open-search').addEventListener('click', openFinder);
 finder.addEventListener('close', () => searchOrigin?.focus());
+document.querySelector('.clear-search').addEventListener('click', () => {
+  const input = query;
+  input.value = '';
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  input.focus();
+});
 query.addEventListener('input', search);
 query.addEventListener('keydown', (event) => {
   if (!event.isComposing && event.key === 'ArrowDown') {

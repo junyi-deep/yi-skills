@@ -15,10 +15,10 @@ class YiComposer extends HTMLElement {
       <div class="attachments" aria-label="已添加的附件"></div>
       <div class="compose-bar">
         <input class="sr-only" tabindex="-1" type="file" multiple aria-label="选择附件">
-        <button type="button" class="quiet attach" title="添加附件" aria-label="添加附件"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#plus"/></svg></button>
+        <button type="button" class="quiet attach" aria-label="添加附件"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#plus"/></svg></button>
         <div class="compose-actions">
           <span class="compact-status" role="status"></span>
-          <button type="submit" class="compose-send" disabled aria-label="发送" title="发送"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#arrow"/></svg></button>
+          <button type="submit" class="compose-send" disabled aria-label="发送" data-tip="输入任务或添加附件后发送"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#arrow"/></svg></button>
         </div>
       </div>
     </form>`;
@@ -68,7 +68,8 @@ class YiComposer extends HTMLElement {
   #refresh() {
     this.#resize();
     this.send.disabled = !this.#busy && !this.input.value.trim() && !this.#files.length;
-    this.send.title = this.#busy ? '停止回复' : '发送（回车）';
+    this.send.dataset.tip = this.#busy ? '停止回复' :
+      this.send.disabled ? '输入任务或添加附件后发送' : '发送（回车）';
     this.send.setAttribute('aria-label', this.#busy ? '停止回复' : '发送');
     this.send.querySelector('use').setAttribute('href', '../../icons.svg#' + (this.#busy ? 'stop' : 'arrow'));
   }
@@ -81,6 +82,7 @@ class YiComposer extends HTMLElement {
       button.className = 'attachment';
       button.textContent = name + ' ×';
       button.setAttribute('aria-label', '移除附件 ' + name);
+      button.dataset.tip = '移除附件';
       button.addEventListener('click', () => {
         this.#files = this.#files.filter((item) => item !== name);
         this.#drawFiles();

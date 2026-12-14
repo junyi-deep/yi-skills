@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="playground.css">
   <link rel="stylesheet" href="../../components/feedback/index.css">
   <script src="playground.js" type="module"></script>
+  <link rel="stylesheet" href="../../components/icon-tooltip/index.css">
+  <script type="module" src="../../components/icon-tooltip/index.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳转到主要内容</a>
@@ -24,14 +26,14 @@
     </aside>
     <div class="content">
       <header class="toolbar">
-        <div><button type="button" id="mobile-nav" class="quiet" aria-controls="mobile-dialog" aria-label="菜单" title="菜单"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#panel"/></svg></button><span>设计系统 <span class="slash" aria-hidden="true">/</span> 预览</span></div>
-        <button type="button" id="open-commands" class="quiet command-trigger" aria-label="查找章节" title="查找章节"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#search"/></svg><kbd aria-hidden="true">⌘ K</kbd></button>
+        <div><button type="button" id="mobile-nav" class="quiet" aria-controls="mobile-dialog" aria-label="菜单" data-tip="打开导航菜单"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#panel"/></svg></button><span>设计系统 <span class="slash" aria-hidden="true">/</span> 预览</span></div>
+        <button type="button" id="open-commands" class="quiet command-trigger" aria-label="查找章节" data-tip="查找章节（Ctrl 或 ⌘ + K）"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#search"/></svg><kbd aria-hidden="true">⌘ K</kbd></button>
       </header>
       <main id="main" tabindex="-1">
         <section id="workspace" aria-labelledby="title">
           <div class="heading">
             <div><h1 id="title">设计预览</h1><p>体验受 Claude Desktop 启发的工具界面配色、组件和交互。</p></div>
-            <button type="button" class="quiet" id="theme-toggle" aria-pressed="false" aria-label="深色主题" title="深色主题"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#moon"/></svg></button>
+            <button type="button" class="quiet" id="theme-toggle" aria-pressed="false" aria-label="深色主题" data-tip="切换浅色和深色主题"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#moon"/></svg></button>
           </div>
           <div class="surface">
             <form id="workspace-form">
@@ -41,7 +43,7 @@
                 <input id="workspace-name" required value="研究工作区" maxlength="50" pattern=".*\S.*">
                 <label for="layout">默认布局</label>
                 <div class="combobox">
-                  <input id="layout" role="combobox" aria-autocomplete="list" aria-controls="layout-options" aria-expanded="false" autocomplete="off" value="对话">
+                  <input id="layout" role="combobox" aria-autocomplete="list" aria-controls="layout-options" aria-expanded="false" autocomplete="off" value="对话" data-tip="选择默认布局">
                   <ul id="layout-options" role="listbox" aria-label="可选布局" hidden></ul>
                 </div>
                 <p id="layout-error" class="error" hidden>请从列表中选择一种布局。</p>
@@ -57,7 +59,7 @@
               </div>
             </form>
             <aside class="preview" aria-labelledby="preview-heading">
-              <div class="preview-heading"><h3 id="preview-heading">布局预览</h3><button type="button" class="quiet small" popovertarget="layout-help" aria-label="布局说明" title="布局说明"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#info"/></svg></button></div>
+              <div class="preview-heading"><h3 id="preview-heading">布局预览</h3><button type="button" class="quiet small" popovertarget="layout-help" aria-label="布局说明" data-tip="布局说明"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#info"/></svg></button></div>
               <div id="layout-help" popover><p id="help-text">对话和输入框沿同一阅读轴排列。</p><button type="button" class="quiet small" popovertarget="layout-help" popovertargetaction="hide">关闭</button></div>
               <div class="diagram" id="diagram" data-layout="conversation" aria-hidden="true"><div class="mini-rail"><i></i><i></i><i></i></div><div class="mini-main"><div class="mini-title"></div><div class="mini-box"><i></i><i></i><i></i></div><div class="mini-input"></div></div><div class="mini-detail"><i></i><i></i><i></i></div></div>
               <p id="layout-summary" class="muted">对话 · 消息与输入框</p>
@@ -100,7 +102,7 @@
   </div>
   <dialog id="mobile-dialog" aria-labelledby="mobile-heading"><h2 id="mobile-heading">章节</h2><nav id="mobile-links" aria-label="移动端导航"></nav><form method="dialog"><button class="quiet">关闭</button></form></dialog>
   <dialog id="reset-dialog" aria-labelledby="reset-heading"><h2 id="reset-heading">重置工作区设置？</h2><p>示例工作区将恢复默认名称和布局。</p><form method="dialog" class="examples"><button class="quiet" value="cancel" autofocus>取消</button><button class="primary" value="reset">确认重置</button></form></dialog>
-  <dialog id="command-dialog" aria-labelledby="command-heading"><h2 id="command-heading">查找章节</h2><label for="command-search" class="sr-only">搜索章节</label><input id="command-search" type="search" placeholder="搜索章节" autofocus><nav id="command-results" aria-label="搜索结果"></nav><form method="dialog"><button class="quiet">关闭</button></form></dialog>
+  <dialog id="command-dialog" aria-labelledby="command-heading"><h2 id="command-heading">查找章节</h2><label for="command-search" class="sr-only">搜索章节</label><div class="search-field"><input id="command-search" type="search" placeholder="搜索章节" autofocus><button type="button" class="clear-search" aria-label="清空搜索"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#close"/></svg></button></div><nav id="command-results" aria-label="搜索结果"></nav><form method="dialog"><button class="quiet">关闭</button></form></dialog>
   <div id="toast-region" role="status" aria-live="polite"><p id="toast" hidden></p></div>
 </body>
 </html>

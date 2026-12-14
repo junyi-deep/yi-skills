@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="../../components/feedback/index.css">
   <link rel="stylesheet" href="workspace.css">
   <script type="module" src="workspace.js"></script>
+  <link rel="stylesheet" href="../../components/icon-tooltip/index.css">
+  <script type="module" src="../../components/icon-tooltip/index.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
@@ -16,7 +18,7 @@
     <aside class="rail" id="rail" aria-label="工作区导航">
       <a class="brand" href="./"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#leaf"/></svg><strong>拾页</strong></a>
       <button type="button" class="new" id="new-chat"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#write"/></svg> 新建会话</button>
-      <button type="button" class="search" id="search"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#search"/></svg>搜索会话<kbd aria-hidden="true">Ctrl K</kbd></button>
+      <button type="button" class="search" id="search" data-tip="搜索会话（Ctrl 或 ⌘ + K）"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#search"/></svg>搜索会话<kbd aria-hidden="true">Ctrl K</kbd></button>
       <section class="rail-section" aria-labelledby="projects-title">
         <h2 id="projects-title">项目</h2>
         <button type="button" class="item current" data-topic="编辑工作台" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#folder"/></svg>编辑工作台</button>
@@ -28,13 +30,13 @@
       </section>
       <div class="rail-footer">
         <a class="item" href="../components/"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#grid"/></svg>组件预览</a>
-        <button type="button" class="item" id="theme" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#moon"/></svg>深色主题</button>
+        <button type="button" class="item" id="theme" aria-pressed="false" data-tip="更改颜色主题"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#moon"/></svg>深色主题</button>
       </div>
     </aside>
     <div class="scrim" hidden></div>
     <main id="main" tabindex="-1">
       <header class="topbar">
-        <button type="button" class="rail-toggle" id="rail-toggle" aria-controls="rail" aria-expanded="true" aria-label="侧栏" title="侧栏"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#panel"/></svg></button>
+        <button type="button" class="rail-toggle" id="rail-toggle" aria-controls="rail" aria-expanded="true" aria-label="侧栏" data-tip="切换侧栏"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#panel"/></svg></button>
         <span class="crumb" id="crumb">编辑工作台</span>
         <span class="context">本地演示</span>
       </header>
@@ -47,8 +49,8 @@
           <label for="prompt" class="sr-only">输入消息</label>
           <textarea id="prompt" placeholder="写下你想处理的任务…" rows="2"></textarea>
           <div class="composer-bar">
-            <button type="button" class="mode" id="mode-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="mode-menu"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#sliders"/></svg><span id="mode-label">均衡</span><span class="chevron" aria-hidden="true"></span></button>
-            <div class="composer-actions"><span class="compact-status" id="feedback" role="status"></span><button type="submit" class="send" id="send" aria-label="发送" title="发送" disabled><svg class="icon" aria-hidden="true"><use href="../../icons.svg#arrow"/></svg></button></div>
+            <button type="button" class="mode" id="mode-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="mode-menu" data-tip="切换回复方式"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#sliders"/></svg><span id="mode-label">均衡</span><span class="chevron" aria-hidden="true"></span></button>
+            <div class="composer-actions"><span class="compact-status" id="feedback" role="status"></span><button type="submit" class="send" id="send" aria-label="发送" data-tip="发送" disabled><svg class="icon" aria-hidden="true"><use href="../../icons.svg#arrow"/></svg></button></div>
           </div>
         </form>
         <div class="prompts" id="prompts" aria-label="示例任务">
@@ -60,14 +62,14 @@
     </main>
   </div>
   <div class="option-menu" id="mode-menu" popover="auto" role="menu" aria-label="回复方式">
-    <button type="button" role="menuitemradio" aria-checked="true" data-value="balanced"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#layers"/></svg><strong>均衡</strong><small>先给结论，再补背景</small></button>
-    <button type="button" role="menuitemradio" aria-checked="false" data-value="brief"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#brief"/></svg><strong>简洁</strong><small>只列出最需要的信息</small></button>
-    <button type="button" role="menuitemradio" aria-checked="false" data-value="detailed"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#book"/></svg><strong>深入</strong><small>展开假设、边界和后续步骤</small></button>
+    <button type="button" role="menuitemradio" aria-checked="true" data-value="balanced" data-tip="使用均衡回复方式"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#layers"/></svg><strong>均衡</strong><small>先给结论，再补背景</small></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-value="brief" data-tip="使用简洁回复方式"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#brief"/></svg><strong>简洁</strong><small>只列出最需要的信息</small></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-value="detailed" data-tip="使用深入回复方式"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#book"/></svg><strong>深入</strong><small>展开假设、边界和后续步骤</small></button>
   </div>
   <dialog id="search-dialog" aria-labelledby="search-heading">
     <div class="dialog-head"><h2 id="search-heading">搜索会话</h2><form method="dialog"><button class="mode" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#close"/></svg></button></form></div>
     <label class="sr-only" for="search-input">会话关键字</label>
-    <input id="search-input" type="search" placeholder="搜索会话或消息…" autofocus>
+    <div class="search-field"><input id="search-input" type="search" placeholder="搜索会话或消息…" autofocus><button type="button" class="clear-search" aria-label="清空搜索"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#close"/></svg></button></div>
     <div id="search-results" class="results"></div>
   </dialog>
 </body>
