@@ -5,6 +5,8 @@ description: 审查 yi-ui 界面的设计一致性、信息层级、可访问性
 
 # 设计审查
 
+涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
+
 依次检验[场景与设计判断](../../references/design-principles.md)中的内容特异性、灰阶层级、容器必要性和选项行为。给出复现步骤、前后可观察差异和验证证据，避免只评价「高级感」。
 
 按 [质量标准](../../references/quality-standards.md) 检查设计档案和在浏览器中操作真实界面。读取当前 DESIGN.md 和 Profile 后再判断偏差。审核范围保留用户明确确认的设计选择。

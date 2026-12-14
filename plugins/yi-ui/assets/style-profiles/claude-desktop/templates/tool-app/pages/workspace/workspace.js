@@ -53,6 +53,7 @@ function resetChat(title, focusInput = true) {
   renderRecents();
   byId('welcome').hidden = false;
   byId('prompts').hidden = false;
+  messages.getAnimations().forEach(animation => animation.cancel());
   messages.replaceChildren();
   prompt.value = '';
   updateSend();
@@ -88,7 +89,11 @@ function createRecent(item, closeSearch = false) {
     resetChat(title);
     active = item;
     byId('prompts').hidden = true;
-    for (const part of item.messages) appendMessage(part.text, part.role);
+    for (const part of item.messages) appendMessage(part.text, part.role, false);
+    if (!reduced()) messages.animate(
+      [{ opacity: .3, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+      parseFloat(getComputedStyle(messages).getPropertyValue('--yi-motion-message')),
+    );
     renderRecents();
   });
   return button;
@@ -143,9 +148,10 @@ function updateSend() {
   send.setAttribute('aria-label', pending ? '停止回复' : '发送');
   send.querySelector('use').setAttribute('href', '../../icons.svg#' + (pending ? 'stop' : 'arrow'));
 }
-function appendMessage(text, role) {
+function appendMessage(text, role, fresh = true) {
   const message = document.createElement('p');
   message.className = 'message ' + role;
+  message.classList.toggle('fresh', fresh);
   message.textContent = text;
   messages.append(message);
   return message;
@@ -210,8 +216,10 @@ applyTheme();
 darkMode.addEventListener('change', applyTheme);
 byId('theme').addEventListener('click', () => {
   const dark = document.documentElement.dataset.theme !== 'dark';
-  preferences.theme = dark ? 'dark' : 'light';
-  try { localStorage.setItem('yi-ui-playground', JSON.stringify(preferences)); } catch { notify('仅本页生效'); }
+  const next = { ...preferences, theme: dark ? 'dark' : 'light' };
+  try { localStorage.setItem('yi-ui-playground', JSON.stringify(next)); }
+  catch { notify('主题保存失败，已保留原设置'); return; }
+  preferences = next;
   applyTheme();
 });
 

@@ -6,7 +6,7 @@
   --yi-ink: #171717;
   --yi-muted: #636363;
   --yi-line: #e6e6e6;
-  --yi-control-border: #888888;
+  --yi-control-border: #868686;
   --yi-accent: #171717;
   --yi-accent-soft: #ebebeb;
   --yi-on-accent: #ffffff;
@@ -28,6 +28,19 @@
   --yi-motion-fast: 120ms;
   --yi-motion-base: 180ms;
   --yi-motion-ease: cubic-bezier(.2,.75,.25,1);
+  --yi-radius-nav: 10px;
+  --yi-radius-dialog: 20px;
+  --yi-radius-composer: 26px;
+  --yi-radius-compact: 30px;
+  --yi-radius-bubble: 22px;
+  --yi-radius-mode: 12px;
+  --yi-motion-search: 140ms;
+  --yi-motion-message: 160ms;
+  --yi-motion-drawer: 160ms;
+  --yi-motion-menu: 180ms;
+  --yi-scrim: #0003;
+  --yi-backdrop: #0005;
+  --yi-shadow-composer: 0 2px 8px #0000000d;
   color-scheme: light;
 }
 

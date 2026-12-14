@@ -5,12 +5,18 @@ export function mountOptionMenu(trigger, menu, onSelect) {
     options[(index + options.length) % options.length]?.focus();
   }
 
-  function open(index) {
-    menu.showPopover();
+  function position() {
+    if (!menu.matches(':popover-open')) return;
     const anchor = trigger.getBoundingClientRect();
     menu.style.left = Math.max(12, Math.min(anchor.left, innerWidth - menu.offsetWidth - 12)) + 'px';
     const below = innerHeight - anchor.bottom;
     menu.style.top = (below >= menu.offsetHeight + 12 ? anchor.bottom + 7 : Math.max(8, anchor.top - menu.offsetHeight - 7)) + 'px';
+  }
+  window.addEventListener('resize', position);
+  window.addEventListener('scroll', position);
+  function open(index) {
+    menu.showPopover();
+    position();
     focusAt(index);
   }
 

@@ -9,7 +9,7 @@ python scripts/yi_ui.py template list --profile builtin:claude-desktop
 python scripts/yi_ui.py template list --profile builtin:chatgpt
 ```
 
-列表返回入口、页面路径、组件路径和来源。已有项目优先复用现有组件，再从模板选需要的结构。复制页面时一并复制所需组件和样式，将主题变量接入项目已有的设计系统。
+核对内置基准时增加 `--original` 排除项目与个人后来沉淀的同名组件。按[一致性检查](style-consistency.md)核对变量来源。列表返回入口、页面路径、组件路径和来源。已有项目优先复用现有组件，再从模板选需要的结构。复制页面时一并复制所需组件和样式，将主题变量接入项目已有的设计系统。
 
 ## 保存页面和组件
 

@@ -1,0 +1,5 @@
+.mode-switch { display: flex; align-items: center; gap: 3px; }
+.mode-switch button { padding: 7px 14px; border-radius: 12px; font-size: .9rem; white-space: nowrap; color: var(--yi-muted); }
+.mode-switch button:hover { color: var(--yi-ink); background: var(--yi-rail); }
+.mode-switch button[aria-pressed=true] { background: var(--yi-hover); color: var(--yi-ink); font-weight: 600; }
+@media (max-width: 420px) { .mode-switch button { padding-inline: 9px; } }

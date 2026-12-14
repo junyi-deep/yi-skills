@@ -52,7 +52,7 @@ class StyleWorkflow(unittest.TestCase):
     def test_empty_project_receives_the_versioned_tokens_and_component_directory(self):
         result = self.cli("project", "init")
         self.assertIn("src/styles/tokens.css", result["created"])
-        self.assertEqual(result["profile"]["version"], "1.1.0")
+        self.assertEqual(result["profile"]["version"], "1.2.0")
         design = (self.project / "DESIGN.md").read_text()
         self.assertIn("## 动效", design)
         self.assertIn("## 响应式", design)
@@ -60,6 +60,62 @@ class StyleWorkflow(unittest.TestCase):
         self.assertEqual((self.project / "src/styles/tokens.css").read_bytes(), source.read_bytes())
         self.assertTrue((self.project / "src/components").is_dir())
         self.assertEqual(self.cli("project", "init")["created"], [])
+
+    def test_switch_replaces_only_generated_tokens_and_preserves_project_notes(self):
+        initial = self.cli("project", "init", "--style", "builtin:chatgpt@1.0.0")
+        self.assertTrue(initial["warnings"])
+        css = self.project / "src/styles/tokens.css"
+        doc = self.project / "DESIGN.md"
+        self.assertIn("#006352", css.read_text())
+        doc.write_text(doc.read_text() + "\n## 项目说明\n保留此段。\n")
+        for target in ("chatgpt", "claude-desktop", "chatgpt"):
+            changed = self.cli("style", "activate", "builtin:" + target)
+            self.assertEqual(changed["issues"], [])
+            self.assertEqual(changed["updated"], ["DESIGN.md", "src/styles/tokens.css"])
+            active = self.cli("project", "validate")
+            self.assertEqual(css.read_bytes(), (Path(active["resources"][0]) / "tokens.css").read_bytes())
+            self.assertIn(active["reference"], doc.read_text())
+            self.assertIn("保留此段。", doc.read_text())
+            for mode in ("light", "dark"):
+                self.assertIn(active["profile"]["colors"][mode]["accent"], doc.read_text())
+            self.assertEqual(self.cli("project", "sync")["updated"], [])
+        self.assertNotIn("#006352", css.read_text())
+        self.assertIn("src/styles/tokens.css", self.cli("doctor")["tokenFiles"])
+
+    def test_repair_previous_release_stale_project_without_touching_custom_styles(self):
+        self.cli("project", "init", "--style", "builtin:chatgpt")
+        css = self.project / "src/styles/tokens.css"
+        doc = self.project / "DESIGN.md"
+        legacy = PLUGIN / "assets/style-archive/chatgpt/1.0.0"
+        old = yaml.safe_load((legacy / "style.yaml").read_text())
+        doc.write_text(f"# 设计说明\n\n初始风格为 {old['name']} 1.0.0。\n\n{old['description']}\n")
+        shutil.copyfile(legacy / "tokens.css", css)
+        self.cli("project", "validate", fail="project sync")
+        self.assertEqual(len(self.cli("project", "sync")["updated"]), 2)
+        self.assertIn("builtin:chatgpt@1.2.0", doc.read_text())
+        self.assertIn("--yi-accent: #171717;", css.read_text())
+        custom = css.read_text().replace("--yi-accent: #f5f5f5;", "--yi-accent: #83dcca;")
+        css.write_text(custom)
+        modified = doc.read_text().replace("中性黑白", "自定义")
+        doc.write_text(modified)
+        self.cli("project", "validate", fail="dark --yi-accent")
+        self.assertEqual(len(self.cli("project", "sync")["issues"]), 2)
+        self.assertTrue(self.cli("style", "activate", "builtin:claude-desktop")["issues"])
+        self.assertEqual(css.read_text(), custom)
+        self.assertEqual(doc.read_text(), modified)
+
+    def test_original_templates_ignore_captured_pieces_and_old_versions_remain_pinned(self):
+        self.cli("project", "init", "--style", "builtin:chatgpt@1.1.0")
+        self.assertEqual(self.cli("template", "list")[0]["profile"], "chatgpt@1.1.0")
+        self.assertTrue(self.cli("project", "resolve")["warnings"])
+        source = self.root / "composer"
+        source.mkdir()
+        (source / "custom.css").write_text("/* 自定义 */")
+        self.cli("template", "capture", "component", "composer", source,
+                 "--profile", "builtin:chatgpt", "--template", "conversation")
+        self.cli("style", "activate", "builtin:chatgpt")
+        self.assertIn("captured", str(self.cli("template", "list")[0]["components"]))
+        self.assertNotIn("captured", str(self.cli("template", "list", "--original")[0]["components"]))
 
     def test_style_templates_are_discoverable_and_vendored_with_the_profile(self):
         claude = self.cli("template", "list", "--profile", "builtin:claude-desktop")
@@ -71,7 +127,7 @@ class StyleWorkflow(unittest.TestCase):
         self.assertTrue(Path(chatgpt["entry"]).is_file())
         self.assertEqual({Path(page).name for page in chatgpt["pages"]}, {"workspace", "focus", "settings"})
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [])
-        templates = self.project / ".yi-ui/styles/chatgpt/1.1.0/templates"
+        templates = self.project / ".yi-ui/styles/chatgpt/1.2.0/templates"
         shutil.rmtree(templates)
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [str(templates.resolve())])
         self.assertTrue(Path(chatgpt["entry"]).is_file())

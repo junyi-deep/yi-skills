@@ -5,6 +5,8 @@ description: 记录用户对 yi-ui 的视觉、布局、排版、组件、交互
 
 # 风格演进
 
+涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
+
 用[场景表](../../references/design-principles.md)判断规则作用域。记录触发、视觉层级、打断、焦点、窄屏替代和可验证例子。修改主题时同步 style.yaml、tokens.css、组件预览和版本号。
 
 1. 把明确反馈和适用范围写入 [yi_ui.py](../../scripts/yi_ui.py) 的 `--project <目录> feedback add <类别> <原话>`，初始为 candidate。评估能否纳入风格档案时，运行 [设计追问](../grill-me-design/SKILL.md) 的「沉淀变更」阶段，核对适用场景、影响范围和验证依据。

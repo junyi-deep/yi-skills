@@ -1,6 +1,7 @@
 yi-composer { display: block; }
-.compose { padding: 12px; background: var(--yi-panel); border: 1px solid var(--yi-line); border-radius: 26px; box-shadow: 0 2px 8px #0000000d; transition: border-color var(--yi-motion-fast); }
+.compose { padding: 12px; background: var(--yi-panel); border: var(--yi-border-width) solid var(--yi-line); border-radius: var(--yi-radius-composer); box-shadow: var(--yi-shadow-composer); transition: border-color var(--yi-motion-fast); }
 .compose:focus-within { border-color: var(--yi-control-border); }
+.compose:has(textarea:focus-visible) { outline: 2px solid var(--yi-focus); outline-offset: 2px; }
 .compose textarea { background: transparent; border: 0; width: 100%; min-height: 36px; line-height: 26px; max-height: 25dvh; field-sizing: content; resize: none; outline: 0; display: block; padding: 5px 9px; font-size: 1rem; }
 .compose textarea::placeholder { color: var(--yi-muted); }
 .compose-bar { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
@@ -13,10 +14,10 @@ yi-composer { display: block; }
 .attach .icon { width: 22px; height: 22px; }
 .attachments { display: flex; flex-wrap: wrap; gap: 6px; max-height: 18dvh; overflow: auto; }
 .attachments:empty { display: none; }
-.attachment { background: var(--yi-hover); border-radius: 10px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; font-size: .8rem; }
+.attachment { background: var(--yi-hover); border-radius: var(--yi-radius-nav); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; font-size: .8rem; }
 @media (max-width: 740px), (pointer: coarse) { .compose-send, .attach { width: 44px; height: 44px; } .compose-hint { visibility: hidden; } }
 /* 空白对话只留一行，附加文件或换行时工具栏移到下方。 */
-.stage .compose:not(.expanded) { display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 9px; border-radius: 30px; }
+.stage .compose:not(.expanded) { display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 9px; border-radius: var(--yi-radius-compact); }
 .stage .compose:not(.expanded) .compose-bar { display: contents; }
 .stage .compose:not(.expanded) .compose-hint { display: none; }
 .stage .compose:not(.expanded) textarea { min-height: 0; min-width: 0; grid-area: 1 / 2; line-height: 26px; }

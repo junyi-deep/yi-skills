@@ -8,5 +8,5 @@
 .usage-panel b { font-variant-numeric: tabular-nums; font-weight: 550; }
 .usage-panel small { color: var(--yi-muted); }
 .periods small { grid-column: 1/-1; }
-.usage-panel nav { display: grid; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--yi-line); }
+.usage-panel nav { display: grid; margin-top: 6px; padding-top: 6px; border-top: var(--yi-border-width) solid var(--yi-line); }
 .usage-panel nav a { padding: 9px 12px; font-size: inherit; gap: 12px; }

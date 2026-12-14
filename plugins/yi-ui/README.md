@@ -55,7 +55,7 @@ python3 -m venv .venv
 python -m pip install -r scripts/requirements.txt
 python scripts/yi_ui.py --project /path/to/project doctor
 python scripts/yi_ui.py style list
-python scripts/yi_ui.py style clone builtin:claude-desktop@1.1.0 claude-compact --into ./claude-compact
+python scripts/yi_ui.py style clone builtin:claude-desktop@1.2.0 claude-compact --into ./claude-compact
 python scripts/yi_ui.py style create ./claude-compact
 python scripts/yi_ui.py --project /path/to/project project init --style personal:claude-compact
 python scripts/yi_ui.py --project /path/to/project style vendor personal:claude-compact
@@ -65,8 +65,17 @@ python scripts/yi_ui.py --project /path/to/project project validate
 
 个人库使用 `~/.yi-ui` 或 `YI_UI_HOME`。项目配置和允许的覆盖存放在目标项目 `.yi-ui`。风格档案以独立版本目录保存，各版本带有从元数据生成的 CHANGELOG.md，沿用固定的父档案版本。初始化保留已存在的 PRODUCT.md、DESIGN.md 和配置，并为真正的空项目创建 `src/styles/tokens.css` 与组件目录。已有项目的 Token 与组件由开发技能检查后按技术栈接入。 [风格档案结构](skills/yi-ui-style-studio/references/style-profile-schema.md)
 
-## 1.1 风格档案
+## 1.2 风格档案与旧项目升级
 
-[场景与设计判断](references/design-principles.md)说明如何选布局、菜单和反馈。织语使用黑白灰阶，拾页使用暖纸色与陶色。两套档案均提供键盘搜索和动效规格。用量、任务和回复均为本地演示。织语的历史存储在当前浏览器；拾页的会话在刷新后重置。
+用户明确选择内置风格时使用 `builtin:chatgpt` 或 `builtin:claude-desktop`。织语采用中性黑白灰，发送键在浅色为 `#171717`、深色为 `#f5f5f5`。拾页采用暖纸与陶色。两者的[设计原则](references/design-principles.md)与[模板对照步骤](references/style-consistency.md)可独立查阅。
 
-新项目默认选择 1.1.0。已固定到 1.0.0 的内置档案继续提供原变量和设计文档，最新模板请使用 1.1.0。用 `style activate builtin:chatgpt@1.1.0` 或 `style activate builtin:claude-desktop@1.1.0` 切换，再核对项目内已复制的变量和文档；脚本不会覆盖已有文件。
+升级插件会保留已有项目锁定的版本。1.0.0 的织语仍是历史蓝绿色，1.1.0 保留当时的模板。新建织语项目使用 `project init --style builtin:chatgpt`。已有项目若要切到新版织语，从插件根目录运行以下命令。
+
+```sh
+python3 scripts/yi_ui.py --project /path/to/project style activate builtin:chatgpt
+python3 scripts/yi_ui.py --project /path/to/project project validate
+```
+
+激活会刷新可识别的旧生成文件。若配置已正确但项目变量过期，运行 `project sync`。它只刷新未经修改的生成区块和可识别的 `src/styles/tokens.css`，保留手写补充内容。遇到冲突会返回 issues，手工合并后再校验。已有框架的其他主题入口、局部覆盖和自定义组件仍需在应用内检查。用 `template list --original` 排除后来捕获的同名组件。
+
+用量、任务和回复均为本地演示。织语历史保存在当前浏览器，拾页的会话在刷新后重置。

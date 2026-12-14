@@ -62,7 +62,7 @@ def describe_template(directory):
             "description": data.get("description"), "entry": str(directory / entry) if entry else None, **items}
 
 
-def template_catalog(library, reference):
+def template_catalog(library, reference, *, original=False):
     selected = library.resolve(reference)
     _, ancestors = library.inherited(selected)
     records = {}
@@ -76,6 +76,9 @@ def template_catalog(library, reference):
         for item in sorted(catalog.iterdir()):
             if item.is_dir() and not item.is_symlink() and IDENTIFIER.fullmatch(item.name):
                 records[item.name] = describe_template(item) | {"source": source, "profile": profile_key}
+
+    if original:
+        return [records[key] for key in sorted(records)]
 
     selected_source, _, profile = selected
     profile_key = f"{profile['id']}@{profile['version']}"

@@ -1,5 +1,8 @@
 # yi-ui 设计预览
 
-设计预览的导航、浅色与深色 Token 和组件约定见 [内置风格档案](assets/style-profiles/claude-desktop/DESIGN.md)。模板以原生 HTML 控件、CSS 和 ES modules 实现。工作区布局将交互演示放在首屏，视觉基础和反馈位于后续区域。
+[风格目录](assets/style-profiles/index.html)只用于导航。实际页面使用所选档案的语义变量、组件样式与交互规则。先按[风格一致性检查](references/style-consistency.md)确定版本。
 
-设计预览入口在 [风格与模板](assets/style-profiles/index.html)。拾页采用暖灰侧栏和陶色操作强调，织语采用中性灰阶和区分明确的任务模式。各风格档案记录布局和交互规范。
+- [织语 · ChatGPT](assets/style-profiles/chatgpt/DESIGN.md) 使用中性灰阶和反相发送键。
+- [拾页 · Claude Desktop](assets/style-profiles/claude-desktop/DESIGN.md) 使用暖纸画布与陶色主操作。
+
+模板以原生 HTML 控件、CSS 和 ES modules 实现。历史版本只用于已锁定的项目与迁移核对。

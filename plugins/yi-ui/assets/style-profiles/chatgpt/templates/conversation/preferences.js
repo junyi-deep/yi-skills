@@ -12,7 +12,11 @@ export function writeLocal(key, value) {
 }
 
 export function getPreferences() {
-  return { theme: 'system', motion: 'system', ...readLocal(settingsKey, {}) };
+  const { theme, motion } = readLocal(settingsKey, {});
+  return {
+    theme: ['light', 'dark'].includes(theme) ? theme : 'system',
+    motion: motion === 'reduce' ? 'reduce' : 'system',
+  };
 }
 
 export function savePreferences(next) {

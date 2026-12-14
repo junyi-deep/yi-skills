@@ -12,7 +12,7 @@ parser.add_argument("directory", type=Path)
 try:
     root = parser.parse_args().directory
     library = Library(root, Path(os.environ.get("YI_UI_HOME") or Path.home() / ".yi-ui").expanduser())
-    result = library.project_resolution(required=True)
+    result = library.check_project("validate")
     for name in ("PRODUCT.md", "DESIGN.md"):
         path = root / name
         if not path.read_text(encoding="utf-8").strip():

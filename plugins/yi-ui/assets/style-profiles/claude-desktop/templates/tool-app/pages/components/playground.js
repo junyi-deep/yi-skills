@@ -24,11 +24,13 @@ try {
 }
 
 function savePreference(patch) {
-  Object.assign(preferences, patch);
+  const next = { ...preferences, ...patch };
   try {
-    localStorage.setItem(configKey, JSON.stringify(preferences));
+    localStorage.setItem(configKey, JSON.stringify(next));
+    preferences = next;
     return true;
   } catch {
+    toast('保存失败，已保留原设置');
     return false;
   }
 }
@@ -94,8 +96,8 @@ applyTheme();
 root.dataset.motion = preferences.motion === 'reduce' ? 'reduce' : 'system';
 byId('motion').querySelector(`[value="${root.dataset.motion}"]`).checked = true;
 byId('motion').addEventListener('change', (event) => {
-  savePreference({ motion: event.target.value });
-  root.dataset.motion = event.target.value;
+  if (savePreference({ motion: event.target.value })) root.dataset.motion = event.target.value;
+  else byId('motion').querySelector(`[value="${root.dataset.motion}"]`).checked = true;
 });
 
 for (const token of ['space-1', 'space-2', 'space-3', 'space-4', 'space-6', 'space-8']) {
@@ -140,7 +142,8 @@ byId('workspace-form').addEventListener('submit', (event) => {
   selectLayout(mode);
   const workspace = { name: byId('workspace-name').value.trim(), layout: mode, restore: byId('restore-view').checked };
   const saved = savePreference({ workspace });
-  byId('save-status').textContent = saved ? '已保存到此浏览器' : '已保存到本次会话';
+  if (!saved) loadWorkspace({ ...defaults, ...preferences.workspace });
+  byId('save-status').textContent = saved ? '已保存到此浏览器' : '保存失败，已恢复原设置';
 });
 
 byId('reset-open').addEventListener('click', () => {
@@ -149,8 +152,8 @@ byId('reset-open').addEventListener('click', () => {
 });
 byId('reset-dialog').addEventListener('close', (event) => {
   if (event.currentTarget.returnValue === 'reset') {
+    if (!savePreference({ workspace: defaults })) return;
     loadWorkspace(defaults);
-    savePreference({ workspace: defaults });
     byId('save-status').textContent = '';
     toast('工作区设置已重置');
   }

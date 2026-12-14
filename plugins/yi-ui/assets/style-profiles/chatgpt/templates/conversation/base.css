@@ -5,7 +5,7 @@
 body { margin: 0; font: 15px/1.6 var(--yi-font-body); color: var(--yi-ink); background: var(--yi-canvas); }
 a { color: inherit; text-underline-offset: .22em; }
 button, textarea, input { color: inherit; font: inherit; }
-button { border: 0; background: transparent; cursor: pointer; border-radius: 6px; transition: background 130ms, transform 130ms; }
+button { border: 0; background: transparent; cursor: pointer; border-radius: var(--yi-radius-control); transition: background var(--yi-motion-fast), transform var(--yi-motion-fast); }
 button:disabled { cursor: default; opacity: .43; }
 button:not(:disabled):active { transform: translateY(1px); }
 :focus-visible { outline: 2px solid var(--yi-focus); outline-offset: 3px; }
@@ -13,7 +13,7 @@ button:not(:disabled):active { transform: translateY(1px); }
 .skip:focus { position: fixed; z-index: 5; top: 10px; left: 10px; padding: 6px 12px; background: var(--yi-panel); }
 .quiet { min-height: 32px; padding: 5px 8px; color: var(--yi-muted); }
 .quiet:hover:not(:disabled) { background: var(--yi-hover); color: var(--yi-ink); }
-.bordered { border: 1px solid var(--yi-line); }
+.bordered { border: var(--yi-border-width) solid var(--yi-line); }
 .page-top { min-height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 8px clamp(13px, 3vw, 31px); gap: 8px; }
 .page-top a { font-size: .81rem; }
 .muted { color: var(--yi-muted); }
@@ -27,11 +27,15 @@ button:not(:disabled):active { transform: translateY(1px); }
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
 }
 .icon { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
-.page-top a, .choice { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 6px 10px; border-radius: 10px; }
+.page-top a, .choice { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 6px 10px; border-radius: var(--yi-radius-nav); }
 .page-top a:hover, .choice:hover, .choice[aria-expanded=true] { background: var(--yi-hover); }
-[popover], dialog { padding: 6px; border: 1px solid var(--yi-line); border-radius: 16px; box-shadow: var(--yi-shadow-float); color: var(--yi-ink); background: var(--yi-panel); }
-[popover]:popover-open, dialog[open] { animation: enter var(--yi-motion-base) var(--yi-motion-ease); }
-dialog::backdrop { background: #0005; }
+[popover], dialog { padding: 6px; border: var(--yi-border-width) solid var(--yi-line); border-radius: var(--yi-radius-panel); box-shadow: var(--yi-shadow-float); color: var(--yi-ink); background: var(--yi-panel); }
+[popover]:popover-open, dialog[open] { animation: enter var(--yi-motion-menu) var(--yi-motion-ease); }
+dialog::backdrop { background: var(--yi-backdrop); }
+:root[data-motion=reduce] button:active { transform: none; }
+@media (prefers-reduced-motion: reduce) { button:not(:disabled):active { transform: none; } }
+:root { accent-color: var(--yi-ink); }
+::selection { color: var(--yi-on-accent); background: var(--yi-accent); }
 @media (pointer: coarse), (max-width: 740px) {
-  button:not(:disabled), .page-top a { min-height: 44px; }
+  button, button:not(:disabled), .page-top a { min-width: 44px; min-height: 44px; }
 }

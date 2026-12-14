@@ -15,6 +15,7 @@ import uuid
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from yaml.constructor import ConstructorError
+from project_style import DESIGN, TOKENS, design_block, inspect_project, token_text
 from template_library import capture_template_piece, template_catalog, template_files
 
 PLUGIN = Path(__file__).resolve().parents[1]
@@ -177,7 +178,7 @@ class Library:
 
     def selection(self):
         return self.config("project") or self.config("personal") or {
-            "activeStyle": "claude-desktop", "styleVersion": "1.1.0", "styleSource": "builtin", **PROJECT_OPTIONS,
+            "activeStyle": "claude-desktop", "styleVersion": read_yaml(BUILTIN / "claude-desktop/style.yaml")["version"], "styleSource": "builtin", **PROJECT_OPTIONS,
         }
 
     def resolve(self, identifier, *, parent_sources=SOURCES):
@@ -228,8 +229,21 @@ class Library:
         values = {key: value for key, value in values.items() if key != "extends"}
         return merge(values, data), [*sources, entry]
 
-    def project_resolution(self, required=False):
-        config = self.config("project", required=required) or self.selection()
+    @staticmethod
+    def builtin_tokens():
+        yield from BUILTIN.glob("*/tokens.css")
+        yield from (BUILTIN.parent / "style-archive").glob("*/*/tokens.css")
+
+    def builtin_profiles(self):
+        for token in self.builtin_tokens():
+            yield read_yaml(token.with_name("style.yaml"))
+
+    def replace_generated(self, path, content):
+        self.ensure_external_project()
+        write_atomic(path, content)
+
+    def project_resolution(self, required=False, *, config=None):
+        config = config or self.config("project", required=required) or self.selection()
         reference = f"{config['styleSource']}:{config['activeStyle']}@{config['styleVersion']}"
         merged, trace = self.inherited(self.resolve(reference))
         overrides = self.state / "overrides" / "style.yaml"
@@ -239,7 +253,21 @@ class Library:
             if not isinstance(values, dict) or not values.keys() <= allowed or not all(isinstance(v, dict) for v in values.values()):
                 raise ValueError(f"{overrides}: 仅可覆盖 {', '.join(sorted(allowed))}")
             merged = merge(merged, values)
-        return {"config": config, "profile": merged, "resources": [str(path) for _, path, _ in trace]}
+        warnings = []
+        for source, path, data in trace:
+            if source == "builtin" and path.parent != BUILTIN:
+                warnings.append(f"已锁定历史风格 {data['id']}@{data['version']}。需要当前模板时请核对父档案或使用 style activate builtin:{data['id']}")
+            if source != "builtin" and (BUILTIN / data["id"]).is_dir():
+                warnings.append(f"当前使用 {source} 同名档案，如需内置模板请指定 builtin:{data['id']}")
+        return {"config": config, "reference": reference, "profile": merged, "warnings": warnings,
+                "resources": [str(path) for _, path, _ in trace]}
+
+    def check_project(self, action):
+        resolved = self.project_resolution(required=action != "resolve")
+        status = inspect_project(self, resolved, refresh=action == "sync")
+        if action == "validate" and status["issues"]:
+            raise ValueError("\n".join(status["issues"]))
+        return resolved | status
 
     def archive_file(self):
         return self.home / "archived.json"
@@ -257,10 +285,22 @@ class Library:
         if scope == "personal" and source == "project":
             raise ValueError("个人配置只能激活个人或内置风格")
         self.inherited((source, path, profile))
+        previous = None
+        if scope == "project" and self.config(scope):
+            try:
+                previous = self.project_resolution()
+            except (ValueError, OSError):
+                # 即使原档案已移走，仍允许切换到有效版本。
+                pass
         config = self.config(scope) or PROJECT_OPTIONS
         config = config | {"activeStyle": profile["id"], "styleVersion": profile["version"], "styleSource": source}
+        if scope == "personal":
+            write_atomic(self.config_path(scope), json_text(config))
+            return config
+        resolved = self.project_resolution(config=config)
         write_atomic(self.config_path(scope), json_text(config))
-        return config
+        return config | {"warnings": resolved["warnings"]} | inspect_project(
+            self, resolved, refresh=True, previous=previous)
 
     def persist(self, source, update):
         data = validate_profile(source)
@@ -336,11 +376,19 @@ def doctor(library):
     roots += [Path.home() / ".agents/skills", codex_home / "skills", claude_home / "skills",
               Path(os.environ.get("DSH_HOME", Path.home() / ".dsh")) / "skills"]
     caches = [home / "plugins" / "cache" for home in (codex_home, claude_home)]
-    token_paths = [str(path.relative_to(project)) for folder in (project, project / "src", project / "app", project / "styles")
+    token_paths = [str(path.relative_to(project)) for folder in (project, project / "src", project / "app", project / "styles", project / "src/styles")
                    if folder.is_dir() for path in folder.glob("*token*.css") if path.is_file()]
+    style_status = None
+    if library.config_path("project").is_file():
+        try:
+            resolved = library.project_resolution()
+            style_status = {key: resolved[key] for key in ("reference", "warnings")} | inspect_project(library, resolved)
+        except (OSError, ValueError, yaml.YAMLError) as error:
+            style_status = {"issues": [str(error)]}
     return {
         "project": str(project), "frameworks": stacks, "packageManager": manifest.get("packageManager"),
         "lockfiles": locks, "componentLibraries": components, "tokenFiles": token_paths,
+        "styleStatus": style_status,
         "projectFiles": [name for name in ("PRODUCT.md", "DESIGN.md", ".yi-ui/config.json", ".impeccable/config.json")
                          if (project / name).is_file()],
         "impeccableSkillFiles": discover_skill("impeccable", roots, caches), "impeccableExecutable": shutil.which("impeccable"),
@@ -397,21 +445,14 @@ def init_project(library, style):
     generated = []
     if write_new(library.project / "PRODUCT.md", f"# {library.project.name}\n\n在此记录产品用户及其核心任务。\n"):
         generated.append("PRODUCT.md")
-    design = resolved["profile"]
-    design_doc = f"# 设计说明\n\n初始风格为 {design['name']} {design['version']}。\n\n" + design["description"] + "\n"
-    for field, title in (("visual", "视觉层级"), ("interaction", "交互"), ("motion", "动效"), ("responsive", "响应式")):
-        rules = [value for key, value in design.get(field, {}).items()
-                 if isinstance(value, str) and key not in {"fast", "base"}]
-        if rules:
-            design_doc += f"\n## {title}\n\n" + "".join(f"- {rule}\n" for rule in rules)
-    if write_new(library.project / "DESIGN.md", design_doc):
-        generated.append("DESIGN.md")
+    design_doc = "# 设计说明\n\n" + design_block(resolved) + "\n"
+    if write_new(library.project / DESIGN, design_doc):
+        generated.append(DESIGN)
     if greenfield:
-        token_text = "\n".join((Path(resource) / "tokens.css").read_text(encoding="utf-8") for resource in resolved["resources"])
-        if write_new(library.project / "src" / "styles" / "tokens.css", token_text):
-            generated.append("src/styles/tokens.css")
+        if write_new(library.project / TOKENS, token_text(resolved)):
+            generated.append(TOKENS)
         (library.project / "src" / "components").mkdir(parents=True, exist_ok=True)
-    return {"created": generated, **resolved}
+    return {"created": generated, **resolved, **inspect_project(library, resolved)}
 
 def style_action(args, library):
     action = args.action
@@ -493,12 +534,12 @@ def run(args):
         if args.action == "list":
             active = library.selection()
             reference = args.profile or f"{active['styleSource']}:{active['activeStyle']}@{active['styleVersion']}"
-            return template_catalog(library, reference)
+            return template_catalog(library, reference, original=args.original)
         return capture_template_piece(library, args.profile, args.template, args.kind,
                                       args.name, Path(args.directory), args.scope)
     if args.action == "init":
         return init_project(library, args.style)
-    return library.project_resolution(required=args.action == "validate")
+    return library.check_project(args.action)
 
 def parser():
     cli = argparse.ArgumentParser(description=__doc__)
@@ -508,7 +549,9 @@ def parser():
 
     template = commands.add_parser("template", help="查看模板并保存可复用的页面或组件")
     template_actions = template.add_subparsers(dest="action", required=True)
-    template_actions.add_parser("list", help="列出指定风格或当前风格的模板").add_argument("--profile")
+    listing = template_actions.add_parser("list", help="列出指定风格或当前风格的模板")
+    listing.add_argument("--profile")
+    listing.add_argument("--original", action="store_true", help="排除项目和个人后续保存的页面及组件")
     capture = template_actions.add_parser("capture", help="保存已验证的页面或组件目录")
     capture.add_argument("kind", choices=("page", "component"))
     capture.add_argument("name")
@@ -521,6 +564,7 @@ def parser():
     project.add_parser("init").add_argument("--style")
     project.add_parser("resolve")
     project.add_parser("validate")
+    project.add_parser("sync", help="按活动风格刷新未手改的设计说明与项目变量")
     style = commands.add_parser("style").add_subparsers(dest="action", required=True)
     style.add_parser("list").add_argument("--all", action="store_true")
     comparison = style.add_parser("compare")

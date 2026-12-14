@@ -28,6 +28,16 @@
   --yi-motion-fast: 120ms;
   --yi-motion-base: 180ms;
   --yi-motion-ease: cubic-bezier(.2,.75,.25,1);
+  --yi-radius-nav: 10px;
+  --yi-radius-dialog: 20px;
+  --yi-radius-composer: 20px;
+  --yi-motion-search: 140ms;
+  --yi-motion-message: 160ms;
+  --yi-motion-drawer: 160ms;
+  --yi-motion-menu: 145ms;
+  --yi-motion-feedback: 150ms;
+  --yi-scrim: #0003;
+  --yi-backdrop: #0005;
   color-scheme: light;
 }
 

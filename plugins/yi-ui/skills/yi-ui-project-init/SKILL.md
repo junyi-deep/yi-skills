@@ -5,7 +5,9 @@ description: 为新项目建立 yi-ui 产品上下文及设计系统，或在兼
 
 # 初始化项目
 
+涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
+
 1. 运行 [yi_ui.py](../../scripts/yi_ui.py) 的 `--project <目录> doctor`，核对框架、包管理器、组件和 Token，再检查 [Impeccable](../yi-ui-impeccable-bridge/SKILL.md)。
 2. 读取已有 `PRODUCT.md`、`DESIGN.md`、样式入口和组件。对于已有设计系统，确定沿用的语义 Token 和需要映射的 Profile 字段。定位可以查证的事实后，运行 [设计追问](../grill-me-design/SKILL.md) 的「初始化」阶段，厘清首要用户任务、首版范围和验收场景。把结果用于项目上下文与模板选择。
-3. 运行 `--project <目录> project init [--style IDENTIFIER]` 固定活动风格、补齐缺失文档并输出档案路径。已有配置时用 `style activate` 切换活动风格。有可用的 Impeccable 时可先用它完成产品上下文和种子设计，初始化脚本只补齐缺项。
+3. 运行 `--project <目录> project init [--style IDENTIFIER]` 固定活动风格、补齐缺失文档并输出档案路径。已有配置时用 `style activate` 切换活动风格。已有 DESIGN.md 需与解析结果比对，项目说明写在生成区块之外。Impeccable 可辅助梳理产品上下文，不能覆盖已选样式。
 4. 按 [初始化流程](references/project-init-workflow.md) 把 Token 接入实际入口，运行 `project validate`，再核对项目原有启动和构建命令。

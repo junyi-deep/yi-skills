@@ -9,6 +9,46 @@ import yaml
 from template_library import describe_template, template_files
 from yi_ui import BUILTIN, ID, PLUGIN, read_yaml, validate_profile
 
+def validate_contract(directory, profile):
+    """检查内置档案的设计约束、语义变量和模板入口。"""
+    tokens = profile["tokens"]
+    expected = {
+        "font-body": profile["typography"]["body"], "font-heading": profile["typography"]["heading"],
+        "border-width": f"{profile['borders']['width']}px",
+        **{f"radius-{role}": f"{value}px" for role, value in profile["radii"].items()},
+        **{f"space-{value // profile['spacing']['base']}": f"{value}px" for value in profile["spacing"]["scale"]},
+        **{f"motion-{role}": value for role, value in profile["motion"].items() if value.endswith("ms")},
+    }
+    for role, value in expected.items():
+        if tokens.get(role) != value:
+            raise ValueError(f"{directory}: --yi-{role} 应与设计约束 {value} 一致")
+    if profile["id"] == "chatgpt":
+        for mode, colors in profile["colors"].items():
+            for role, value in colors.items():
+                if role in {"danger", "danger-soft"}:
+                    continue
+                if not re.fullmatch(r"#([a-fA-F0-9]{2})\1\1", value):
+                    raise ValueError(f"{directory}: {mode} {role} 必须使用中性灰阶")
+            if colors["accent"] != colors["ink"] or colors["accent-soft"] == colors["hover"]:
+                raise ValueError(f"{directory}: 主操作应与正文同色，选中与悬停需可区分")
+    known = tokens.keys() | (profile["colors"]["light"].keys() & profile["colors"]["dark"].keys())
+    for file in (directory / "templates").rglob("*"):
+        if file.suffix not in {".html", ".css", ".js"}:
+            continue
+        content = file.read_text(encoding="utf-8")
+        if file.name == "index.html" and "pages" in file.parts:
+            links = re.findall(r'href="([^"]*tokens\.css)"', content)
+            if len(links) != 1 or (file.parent / links[0]).resolve() != (directory / "tokens.css").resolve():
+                raise ValueError(f"{file}: 页面必须引用所属风格的 tokens.css")
+        for role in re.findall(r"var\(--yi-([a-z0-9-]+)", content):
+            if role not in known:
+                raise ValueError(f"{file}: 未定义的变量 --yi-{role}")
+        css = content if file.suffix == ".css" else "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", content, re.S))
+        css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+        if re.search(r"--yi-[a-z0-9-]+\s*:|:[^;{}]*#[0-9a-fA-F]{3,8}\b|(?:rgb|hsl|oklch)a?\(", css):
+            raise ValueError(f"{file}: 模板色值应由风格档案提供，不得在组件私建主题")
+
+
 def validate():
     metadata = read_yaml(PLUGIN / "agent-plugin.yaml")
     entries = (PLUGIN / ".claude-plugin/plugin.json", PLUGIN / "plugin.json", PLUGIN / "package.json")
@@ -34,7 +74,7 @@ def validate():
                 raise ValueError(f"{source}: 引用无效 {link}")
     for directory in BUILTIN.iterdir():
         if directory.is_dir():
-            validate_profile(directory)
+            validate_contract(directory, validate_profile(directory))
             templates = directory / "templates"
             if templates.is_dir():
                 for template in templates.iterdir():

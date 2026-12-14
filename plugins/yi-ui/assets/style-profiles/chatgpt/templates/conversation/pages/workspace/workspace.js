@@ -94,7 +94,13 @@ function setMode(next, fresh = false) {
   mode = next;
   current = undefined;
   $('work-area').classList.toggle('with-context', mode !== 'chat');
-  $('mode-context').hidden = mode === 'chat';
+  const context = $('mode-context');
+  context.hidden = mode === 'chat';
+  if (!context.hidden && !reduced()) {
+    context.getAnimations().forEach(animation => animation.cancel());
+    context.animate([{ opacity: .28, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+      parseFloat(getComputedStyle(context).getPropertyValue('--yi-motion-base')));
+  }
   $('plan').hidden = mode !== 'work';
   if (fresh && mode === 'work') {
     for (const check of checks) check.checked = false;
@@ -161,7 +167,8 @@ function historyButton(session, fromFinder) {
       checks.forEach((check, index) => { check.checked = Boolean(session.plan?.[index]); });
       updateProgress();
     }
-    if (!reduced()) thread.animate([{ opacity: .35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 160);
+    thread.getAnimations().forEach(animation => animation.cancel());
+    if (!reduced()) thread.animate([{ opacity: .35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], parseFloat(getComputedStyle(thread).getPropertyValue('--yi-motion-message')));
     if (mobile.matches) toggleSidebar(false);
     draw();
     composer.input.focus();
@@ -187,7 +194,7 @@ function renderHistory(target, matches, fromFinder = false) {
   if (!matches.length) {
     const empty = document.createElement('p');
     empty.className = 'muted';
-    empty.textContent = fromFinder ? '没有匹配的任务。' : '首个任务将在这里显示。';
+    empty.textContent = fromFinder && sessions.length ? '没有匹配的任务。' : '首个任务将在这里显示。';
     target.append(empty);
   }
 }
