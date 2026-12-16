@@ -17,6 +17,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from yaml.constructor import ConstructorError
 from project_style import DESIGN, TOKENS, design_block, inspect_project, token_text
 from template_library import capture_template_piece, template_catalog, template_files
+from components import check_page, run_components
 
 PLUGIN = Path(__file__).resolve().parents[1]
 BUILTIN = PLUGIN / "assets" / "style-profiles"
@@ -368,7 +369,16 @@ def doctor(library):
     manifest = read_json(project / "package.json") if (project / "package.json").is_file() else {}
     deps = manifest.get("dependencies", {}) | manifest.get("devDependencies", {})
     stacks = [name for name in ("next", "react", "vue", "svelte", "astro", "@angular/core", "vite") if name in deps]
-    components = [name for name in deps if name.startswith(("@radix-ui/", "@mui/", "@headlessui/", "@ariakit/"))]
+    packages = {"antd", "ant-design-vue", "element-plus", "naive-ui", "react-aria-components", "radix-ui",
+                "reka-ui", "lucide-react", "lucide-vue-next", "motion", "vuetify", "shadcn", "react-aria"}
+    prefixes = ("@radix-ui/", "@mui/", "@headlessui/", "@ariakit/", "@base-ui/", "@tanstack/",
+                "@floating-ui/", "@chakra-ui/", "@mantine/", "@react-aria/", "@ant-design/")
+    components = [name for name in deps if name in packages or name.startswith(prefixes)]
+    if (project / "components.json").is_file() and "shadcn" not in components:
+        components.append("shadcn")
+    local = [str(file.relative_to(project)) for folder in (project / "components", project / "src/components")
+             if folder.is_dir() for file in sorted(folder.rglob("*"))
+             if file.suffix in {".vue", ".tsx", ".jsx", ".svelte", ".js", ".ts"} and file.is_file()]
     locks = [name for name in ("pnpm-lock.yaml", "package-lock.json", "yarn.lock", "bun.lock", "bun.lockb") if (project / name).is_file()]
     roots = [project / folder for folder in (".agents/skills", ".claude/skills", ".dsh/skills")]
     codex_home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
@@ -387,11 +397,13 @@ def doctor(library):
             style_status = {"issues": [str(error)]}
     return {
         "project": str(project), "frameworks": stacks, "packageManager": manifest.get("packageManager"),
-        "lockfiles": locks, "componentLibraries": components, "tokenFiles": token_paths,
+        "lockfiles": locks, "componentLibraries": components, "localComponents": local, "tokenFiles": token_paths,
         "styleStatus": style_status,
         "projectFiles": [name for name in ("PRODUCT.md", "DESIGN.md", ".yi-ui/config.json", ".impeccable/config.json")
                          if (project / name).is_file()],
         "impeccableSkillFiles": discover_skill("impeccable", roots, caches), "impeccableExecutable": shutil.which("impeccable"),
+        "impeccableLaunchers": [str(root / "impeccable/scripts/impeccable") for root in roots
+                                if (root / "impeccable/scripts/impeccable").is_file()],
         "modernWebGuidanceSkillFiles": discover_skill("modern-web-guidance", roots, caches),
         "modernWebGuidanceExecutable": shutil.which("modern-web-guidance"),
         "modernWebGuidanceProjectConfig": (project / ".mwgrc").is_file(),
@@ -526,6 +538,10 @@ def run(args):
     library = Library(Path(args.project), Path(os.environ.get("YI_UI_HOME") or Path.home() / ".yi-ui").expanduser())
     if args.command == "doctor":
         return doctor(library)
+    if args.command == "check":
+        return check_page(args, library)
+    if args.command in ("component", "recipe"):
+        return run_components(args, library, doctor(library) if args.action == "recommend" else {})
     if args.command == "style":
         return style_action(args, library)
     if args.command == "feedback":
@@ -546,6 +562,23 @@ def parser():
     cli.add_argument("--project", default=".", help="目标项目目录")
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor")
+    for command, actions in (("component", ("search", "recommend", "inspect", "preview")),
+                             ("recipe", ("list", "inspect", "preview"))):
+        group = commands.add_parser(command).add_subparsers(dest="action", required=True)
+        for action in actions:
+            sub = group.add_parser(action)
+            if action in ("search", "list"):
+                sub.add_argument("query", nargs="?", default="")
+            else:
+                sub.add_argument("query")
+            sub.add_argument("--profile")
+            if action == "preview":
+                sub.add_argument("--out", help="新建的预览 HTML 路径")
+    check = commands.add_parser("check", help="用 Chromium 验证真实页面")
+    check.add_argument("target", help="本地页面路径或开发地址")
+    check.add_argument("--shots", help="截图目录")
+    check.add_argument("--expect", action="append", default=[], help="页面必须存在的 CSS 选择器")
+    check.add_argument("--probe", action="append", default=[], help="依次点击的非破坏性操作选择器")
 
     template = commands.add_parser("template", help="查看模板并保存可复用的页面或组件")
     template_actions = template.add_subparsers(dest="action", required=True)
@@ -595,8 +628,11 @@ def parser():
 
 def main():
     try:
-        result = run(parser().parse_args())
+        args = parser().parse_args()
+        result = run(args)
         print(result if isinstance(result, str) else json_text(result).rstrip())
+        if args.command == "check" and result["issues"]:
+            sys.exit(1)
     except (OSError, ValueError, yaml.YAMLError) as error:
         sys.exit(str(error))
 

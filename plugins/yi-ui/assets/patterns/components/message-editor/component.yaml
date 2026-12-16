@@ -1,0 +1,6 @@
+name: 消息输入器
+scenarios: [消息, 聊天, 多行输入, mention]
+features: [高度自适应, 修改上一条, 组词]
+states: [空, 编辑, 发送]
+rules: [04, 19]
+alternatives: []

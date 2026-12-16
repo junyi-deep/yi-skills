@@ -1,0 +1,6 @@
+name: 虚拟列表
+scenarios: [长列表, 日志, 大数据, 虚拟滚动]
+features: [窗口渲染, 键盘滚动]
+states: [顶部, 中部, 底部]
+rules: [10]
+alternatives: []

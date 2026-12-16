@@ -1,0 +1,6 @@
+name: 折叠说明
+scenarios: [低频说明, 问答, 折叠面板]
+features: [展开, 收起]
+states: [折叠, 展开]
+rules: [05]
+alternatives: []

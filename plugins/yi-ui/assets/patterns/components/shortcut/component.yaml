@@ -1,0 +1,6 @@
+name: 快捷键录入
+scenarios: [热键, 快捷键, 录入]
+features: [组合键, 取消]
+states: [录制, 恢复]
+rules: [18]
+alternatives: []

@@ -2,8 +2,8 @@
 
 Junyi 的个人智能体技能集合。仓库根目录提供 Claude Code 和 Codex 的插件市场。DeepSeek Harness（DSH）支持从 Git 安装插件包，并可直接订阅主分支索引。插件按领域和安装边界拆分。当前市场提供两个独立插件。
 
-- [yi-ui](plugins/yi-ui/README.md) 用于前端设计与交互。
-- [yi-slides](plugins/yi-slides/README.md) 将材料制作成单文件离线 HTML 演示稿，支持 Keynote 发布会和 Insight 多卡片分析。
+- [yi-ui](plugins/yi-ui/README.md) 用于前端设计与交互。可检索组件、预览页面组合、对照截图并在浏览器中验收。
+- [yi-slides](plugins/yi-slides/README.md) 将材料制作成单文件离线 HTML 演示稿，支持 Keynote 发布会、Insight 多卡片分析、数据图表、分步动画和本地视频。
 
 下面按需选择对应插件的安装命令。
 

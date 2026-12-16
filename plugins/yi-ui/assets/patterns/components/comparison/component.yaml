@@ -1,0 +1,6 @@
+name: 指标对比
+scenarios: [对比, 变化, 效率]
+features: [同尺度, 基线]
+states: [静态]
+rules: [07]
+alternatives: []

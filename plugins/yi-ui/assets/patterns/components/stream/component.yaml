@@ -1,0 +1,6 @@
+name: 自动跟随
+scenarios: [流式消息, 自动跟随, 返回底部]
+features: [阅读锚点, 追加消息]
+states: [跟随, 暂停, 恢复]
+rules: [24]
+alternatives: []

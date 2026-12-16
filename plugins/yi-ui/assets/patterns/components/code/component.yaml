@@ -1,0 +1,6 @@
+name: 代码复制
+scenarios: [代码块, 复制, 链接]
+features: [写入成功反馈, 手动复制]
+states: [成功, 拒绝]
+rules: [03]
+alternatives: []

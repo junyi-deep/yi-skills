@@ -1,0 +1,6 @@
+name: 推理摘要
+scenarios: [思考过程, 推理进度, 推理摘要]
+features: [公开步骤, 逐层披露]
+states: [收起, 展开]
+rules: [12]
+alternatives: []

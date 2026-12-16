@@ -1,0 +1,6 @@
+name: 模型选择
+scenarios: [模型选择, 厂商, 搜索分组, 自动补全, searchable-select, combobox]
+features: [最近使用, 中文组词, 方向键, 取消恢复]
+states: [展开, 筛选, 选中, 无结果]
+rules: [05, 18]
+alternatives: [segmented, option-menu]

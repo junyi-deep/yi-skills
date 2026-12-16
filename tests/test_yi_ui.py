@@ -33,6 +33,35 @@ class StyleWorkflow(unittest.TestCase):
         except json.JSONDecodeError:
             return result.stdout.strip()
 
+    def test_component_recommendations_and_previews(self):
+        self.project.mkdir()
+        (self.project / "components.json").write_text("{}")
+        (self.project / "components").mkdir()
+        (self.project / "components/Field.tsx").touch()
+        choice = self.cli("component", "recommend", "Agent 参数配置")
+        self.assertIn("shadcn", choice["libraries"])
+        self.assertIn("components/Field.tsx", choice["projectComponents"])
+        self.assertEqual(choice["recipe"]["id"], "preferences")
+        self.assertIn("number-field", [item["id"] for item in choice["components"]])
+        items = self.cli("component", "search")
+        shared = {item["id"]: item for item in items if item["template"] == "shared"}
+        self.assertGreaterEqual(len(shared), 44)
+        for item in shared.values():
+            self.assertTrue((Path(item["path"]) / "index.html").is_file())
+            self.assertTrue(item["states"] and item["scenarios"])
+            self.assertTrue(all(1 <= int(rule) <= 30 for rule in item["rules"]))
+        recipes = self.cli("recipe", "list")
+        self.assertEqual({item["mode"] for item in recipes}, {"Operate", "Read", "Persuade", "Experience"})
+        for recipe in recipes:
+            self.assertGreaterEqual(len(recipe["references"]), 3)
+            self.assertTrue(set(recipe["components"]).issubset(shared))
+            self.assertEqual(len(recipe["dials"]), 5)
+        target = self.root / "picker.html"
+        self.cli("component", "preview", "shared/model-picker", "--out", target)
+        self.assertIn('role="combobox"', target.read_text())
+        self.cli("component", "preview", "shared/model-picker", "--out", target, fail="已存在")
+        self.cli("recipe", "preview", "unknown", fail="未知页面组合")
+
     def test_initialization_preserves_existing_context_and_validates_overrides(self):
         self.project.mkdir()
         original = self.project / "PRODUCT.md"

@@ -1,0 +1,57 @@
+# 顺序为布局变化、动效、信息密度、组件丰富度、装饰，均为 1–10。
+- id: agent-workspace
+  name: Agent 工作台
+  scenarios: [AI 工作台, 多 Agent, 智能体管理, 模型选择, 工具调用]
+  mode: Operate
+  dials: [4, 5, 8, 10, 3]
+  components: [model-picker, usage-meter, task-tree, tool-timeline, attachment, message-editor]
+  layout: 宽屏左栏任务树与用量，右栏顶部选择模型，中间执行记录，底部附件与输入。窄屏任务树按需展开。
+- id: preferences
+  name: 参数配置
+  scenarios: [Agent 参数配置, 偏好设置, 模型参数, 高级配置]
+  mode: Operate
+  dials: [3, 4, 8, 9, 2]
+  components: [segmented, number-field, range, tags, shortcut, async-action, confirm-delete]
+  layout: 按作用域分组，常用参数一行一项，高级设置折叠，危险操作收尾。
+- id: analytics
+  name: 数据分析工作台
+  scenarios: [数据分析, 高级表格, 监控, 看板]
+  mode: Operate
+  dials: [3, 3, 9, 10, 2]
+  components: [multi-select, date-range, trend, comparison, data-table, event-log]
+  layout: 统一筛选范围，主区优先比较和趋势，表格承担精确查值，详情就近展开。
+- id: conversation
+  name: 对话与附件
+  scenarios: [聊天, 消息, 对话, 附件上传]
+  mode: Operate
+  dials: [3, 5, 6, 8, 2]
+  components: [model-picker, usage-meter, reasoning, stream, attachment, message-editor]
+  layout: 消息单列，历史与推理按需展开，编辑器固定在阅读区底部并留出键盘空间。
+- id: developer
+  name: 开发工具
+  scenarios: [代码审查, 日志, 调试, 文件树, 命令面板]
+  mode: Operate
+  dials: [3, 4, 8, 9, 2]
+  components: [command-palette, breadcrumb, split-view, diff, json-tree, code, terminal, context-menu]
+  layout: 文件、代码和终端按主次分栏，保留键盘导航，移动端按任务切换视图。
+- id: product
+  name: 产品官网
+  scenarios: [官网, 着陆页, 发布, 营销]
+  mode: Persuade
+  dials: [7, 6, 4, 6, 5]
+  components: [preview-card, comparison, disclosure, dialog]
+  layout: 首屏展示真实产品操作与试用入口，随后的内容用前后对照和问答补充证据。
+- id: guide
+  name: 使用指南
+  scenarios: [帮助中心, 阅读, 指南, 文档]
+  mode: Read
+  dials: [3, 2, 5, 5, 1]
+  components: [breadcrumb, tabs, code, disclosure, preview-card]
+  layout: 正文按步骤单轴排列，示例支持复制，术语解释可就近预览。
+- id: launch
+  name: 产品发布
+  scenarios: [发布会, 创意展示, 作品集]
+  mode: Experience
+  dials: [8, 8, 3, 7, 7]
+  components: [preview-card, tabs, comparison, drawer]
+  layout: 产品占首屏主要空间，聚焦一处可控动效，使用详情抽屉保留当前浏览位置。

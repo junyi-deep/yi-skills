@@ -1,0 +1,6 @@
+name: 终端日志
+scenarios: [开发, 日志, 过滤, 错误]
+features: [过滤, 日志级别]
+states: [所有, 错误]
+rules: [06]
+alternatives: []

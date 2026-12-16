@@ -4,6 +4,9 @@ import base64
 from html import escape
 import json
 import math
+import re
+import subprocess
+from xml.etree import ElementTree
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
@@ -78,7 +81,93 @@ def chart(card, kind, colors):
     return metric + (f'<p>{text(card["body"])}</p>' if "body" in card else "")
 
 
-def grid(rows, colors):
+SCENES = {"particle-flow", "network-growth", "architecture-build", "data-compression",
+          "request-routing", "agent-orchestration", "timeline-reveal", "code-execution",
+          "token-stream", "comparison-morph"}
+INTENTS = {"趋势": "line", "累计趋势": "area", "分组比较": "grouped", "构成": "stacked",
+           "增减贡献": "waterfall", "流向": "sankey", "关系": "network", "热度": "heatmap",
+           "相关性": "scatter", "占比": "pie", "前后对比": "dumbbell", "排期": "gantt",
+           "流程": "process", "时间线": "timeline", "层级": "hierarchy", "循环": "cycle",
+           "方案对比": "comparison", "路线": "roadmap", "矩阵": "matrix",
+           "转化": "funnel", "面积占比": "treemap", "三维指标": "bubble", "金字塔": "pyramid"}
+
+
+def visual(spec, colors, queue, page):
+    fields(spec, "data alt", "kind intent unit series axes root")
+    kind = spec.get("kind")
+    if not kind:
+        intent = spec.get("intent")
+        require(isinstance(intent, str) and intent in INTENTS, "请提供图形 kind 或支持的 intent")
+        kind = INTENTS[intent]
+    require(isinstance(kind, str) and kind, "请提供图形 kind 或支持的 intent")
+    data = sequence(spec["data"], 1, 500, "图形数据")
+    require(all(isinstance(row, list) and row for row in data), "图形数据需要非空行")
+    for key in ("unit", "root"):
+        if key in spec:
+            text(spec[key])
+    for key in ("series", "axes"):
+        if key in spec:
+            for name in sequence(spec[key], 1, 6, key):
+                text(name)
+    categories = spec.get("series", [row[0] for row in data])
+    if kind in {"network", "sankey"}:
+        labels = [value for row in data for value in row[:2]]
+        for label in labels:
+            text(label)
+        categories = list(dict.fromkeys(labels))
+    palette = []
+    for name in categories:
+        if isinstance(name, str):
+            chart_color(colors, name)
+            palette.append(colors[name])
+    palette.extend(color for color in PALETTE if color not in palette)
+    position = len(queue)
+    queue.append({**spec, "kind": kind, "page": page, "unit": spec.get("unit", ""), "palette": palette})
+    return f'<img class="plot" data-kind="{text(kind)}" src="plot:{position}" alt="{text(spec["alt"])}">'
+
+
+def render_visuals(html, queue, css):
+    if not queue:
+        return html
+    colors = dict(re.findall(r"--(\w+): (#[\da-fA-F]{6});", css))
+    for spec in queue:
+        spec["palette"] = [colors[name] for name in spec["palette"]]
+    try:
+        result = subprocess.run(["node", str(ASSETS.parent / "scripts/visuals.cjs")],
+                                input=json.dumps(queue, ensure_ascii=False, allow_nan=False),
+                                capture_output=True, encoding="utf-8", timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise ValueError("高级图形需要 Node.js 22+，请检查图形引擎。"+str(error)) from error
+    require(result.returncode == 0, "请检查图形数据和引擎安装。"+result.stderr.strip())
+    plots = json.loads(result.stdout)
+    require(len(plots) == len(queue), "图形数量不符")
+    for spec, plot in zip(queue, plots):
+        try:
+            ElementTree.fromstring(base64.b64decode(plot))
+        except ElementTree.ParseError as error:
+            raise ValueError(f'第 {spec["page"]} 页 SVG 生成失败：{error}') from error
+    return re.sub(r'src="plot:(\d+)"', lambda m: 'src="data:image/svg+xml;base64,' + plots[int(m[1])] + '"', html)
+
+
+def scene(page):
+    require(isinstance(page["scene"], str) and page["scene"] in SCENES, "未知动画场景")
+    nodes = sequence(page["nodes"], 2, 8, "节点")
+    steps = sequence(page.get("steps", [page["title"]]), 1, 12, "讲解步骤")
+    motion = page.get("motion", {})
+    fields(motion, "", "duration trigger preset")
+    duration = motion.get("duration", 1800)
+    require(type(duration) is int and 200 <= duration <= 15000, "动画时长应为 200–15000 毫秒")
+    trigger = motion.get("trigger", "step")
+    preset = motion.get("preset", "flow")
+    require(trigger in ("step", "page") and preset in ("flow", "pulse", "draw"), "请检查触发时机或动效预设")
+    labels = "".join(f'<li>{text(name)}</li>' for name in nodes)
+    cues = "".join(f'<li>{text(name)}</li>' for name in steps)
+    return (f'<div class="scene-board" data-scene="{page["scene"]}" data-duration="{duration}" '
+            f'data-preset="{preset}" data-trigger="{trigger}"><canvas aria-hidden="true"></canvas>'
+            f'<ol class="nodes">{labels}</ol></div><ol class="cues" aria-live="polite">{cues}</ol>')
+
+
+def grid(rows, colors, queue, page):
     steps, keys, output = set(), set(), []
     heights = []
     for row in sequence(rows, 1, 4, "行"):
@@ -91,7 +180,7 @@ def grid(rows, colors):
             require(isinstance(card, dict), "卡片需要对象")
             kind = card.get("type", "text")
             options = {"metric": "value", "text": "body", "list": "items",
-                       "bars": "bars", "ring": "percent body", "code": "code"}
+                       "bars": "bars", "ring": "percent body", "code": "code", "visual": "visual"}
             require(isinstance(kind, str) and kind in options, "不支持的卡片类型")
             fields(card, "title " + options[kind], "type width key step " +
                    {"metric": "body", "bars": "unit", "ring": "category"}.get(kind, ""))
@@ -108,8 +197,9 @@ def grid(rows, colors):
             if "unit" in card:
                 text(card["unit"])
             title = text(card["title"])
+            body = visual(card["visual"], colors, queue, page) if kind == "visual" else chart(card, kind, colors)
             content.append(f'<article class="tile {kind}" data-step="{step}"{key}>'
-                           f'<h2>{title}</h2>{chart(card, kind, colors)}'
+                           f'<h2>{title}</h2>{body}'
                            f'<button class="expand" aria-label="放大：{title}"></button></article>')
         output.append(f'<div class="row" style="grid-template-columns:{" ".join(columns)}">{"".join(content)}</div>')
     require(steps == set(range(max(steps) + 1)),
@@ -123,6 +213,7 @@ def track(size):
 
 
 def photo(page, root):
+    text(page["image"])
     path = (root / page["image"]).resolve()
     require(root in path.parents, "图片必须在输入文件所在目录内")
     mime = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp"}.get(path.suffix.lower())
@@ -131,17 +222,31 @@ def photo(page, root):
     return f'<img src="data:image/{mime};base64,{data}" alt="{text(page["alt"])}">'
 
 
-def slide(page, style, root, index, total, colors):
+def slide(page, style, root, index, total, colors, queue):
     require(isinstance(page, dict), "页面需要对象")
     layout = page.get("layout", "board" if style == "insight" else "statement")
     layouts = {"board": "rows"} if style == "insight" else {
         "cover": "", "statement": "", "number": "value", "image": "image alt",
         "sequence": "items", "recap": "rows"}
+    layouts.update(visual="visual", scene="scene nodes", video="video image alt")
     require(isinstance(layout, str) and layout in layouts, f"{style} 不支持该版式")
-    fields(page, "title lead " + layouts[layout], "layout notes source")
+    fields(page, "title lead " + layouts[layout], "layout notes source" + (" motion steps" if layout == "scene" else ""))
     title, lead = text(page["title"]), text(page["lead"])
     body = ""
-    if layout == "cover":
+    if layout == "scene":
+        body = scene(page)
+    elif layout == "visual":
+        body = visual(page["visual"], colors, queue, index)
+    elif layout == "video":
+        text(page["video"])
+        path = (root / page["video"]).resolve()
+        require(root in path.parents and path.is_file() and path.suffix.lower() in (".mp4", ".webm"),
+                "视频仅支持输入目录内的 MP4 或 WebM")
+        encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+        body = (f'<div class="clip">{photo(page, root)}<video controls playsinline preload="metadata" '
+                f'aria-label="{text(page["alt"])}" src="data:video/{path.suffix[1:].lower()};base64,{encoded}"></video>'
+                '<p role="alert" hidden>此浏览器无法解码视频，已显示静态画面。</p></div>')
+    elif layout == "cover":
         body = '<canvas aria-hidden="true"></canvas>'
     elif layout == "number":
         body = f'<strong class="hero-value">{text(page["value"])}</strong>'
@@ -149,10 +254,10 @@ def slide(page, style, root, index, total, colors):
         require(isinstance(page["image"], str), "图片路径应为字符串")
         body = photo(page, root)
     elif layout in ("board", "recap"):
-        body = grid(page["rows"], colors)
+        body = grid(page["rows"], colors, queue, index)
     elif layout == "sequence":
         items = sequence(page["items"], 2, 4, "流程")
-        body = grid([{"cards": items}], colors)
+        body = grid([{"cards": items}], colors, queue, index)
     notes = text(page["notes"]) if "notes" in page else ""
     source = text(page["source"]) if "source" in page else ""
     return f'''<section class="{layout}" aria-label="第 {index} 页，共 {total} 页" hidden>
@@ -172,39 +277,48 @@ def build(data, root):
     style = data["style"]
     require(style in ("keynote", "insight"), "style 仅支持 keynote 或 insight")
     slides = sequence(data["slides"], 1, 200, "演示稿")
-    pages = []
+    pages, queue = [], []
     for i, page in enumerate(slides, 1):
         try:
-            pages.append(slide(page, style, root, i, len(slides), colors))
+            pages.append(slide(page, style, root, i, len(slides), colors, queue))
         except (OSError, ValueError) as error:
             raise ValueError(f"第 {i} 页：{error}") from error
     css = (ASSETS / "deck.css").read_text(encoding="utf-8")
     script = (ASSETS / "player.js").read_text(encoding="utf-8")
+    if any(page.get("layout") == "scene" for page in slides):
+        script += "\n" + (ASSETS / "scenes.js").read_text(encoding="utf-8")
+    content = render_visuals("".join(pages), queue, css)
     return f'''<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data:">
 <title>{text(data["title"])}</title><style>{css}</style></head>
 <body class="{style}">
-<main>{"".join(pages)}</main>
+<main>{content}</main>
 <nav aria-label="演示控制">
-<button id="previous" aria-label="后退" title="后退（←）">←</button>
+<button id="previous" aria-label="后退" data-tip="后退（←）">←</button>
 <span id="position" aria-live="polite"></span>
-<button id="next" aria-label="前进" title="前进（→ 或空格）">→</button>
+<button id="next" aria-label="前进" data-tip="前进（→ 或空格）">→</button>
 <button id="replay" title="重新演示本页（R）">重播</button>
 <button id="motion" title="切换动效（M）">动效</button>
 <button id="notes" title="查看讲稿（N）">讲稿</button>
 <button id="full" title="切换全屏（F）">全屏</button>
 </nav>
-<dialog aria-label="演示详情"><button id="close" aria-label="关闭">×</button><div id="detail"></div></dialog>
+<dialog aria-label="演示详情"><button id="close" aria-label="关闭" data-tip="关闭（Esc）">×</button><div id="detail"></div></dialog>
 <script>{script}</script></body></html>'''
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="演示内容 JSON")
-    parser.add_argument("output", type=Path, help="新建的 HTML 文件")
+    parser.add_argument("--recommend", metavar="表达目标", help="按表达目标推荐图形")
+    parser.add_argument("source", type=Path, nargs="?", help="演示内容 JSON")
+    parser.add_argument("output", type=Path, nargs="?", help="新建的 HTML 文件")
     args = parser.parse_args()
+    if args.recommend:
+        print(json.dumps({key: value for key, value in INTENTS.items() if key in args.recommend} or INTENTS, ensure_ascii=False))
+        return
+    if not args.source or not args.output:
+        parser.error("请指定演示内容 JSON 和输出文件")
     try:
         require(args.output.suffix.lower() == ".html", "输出扩展名必须为 .html")
         data = json.loads(args.source.read_text(encoding="utf-8"))

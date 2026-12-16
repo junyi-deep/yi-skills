@@ -1,0 +1,6 @@
+name: 级联菜单
+scenarios: [层级选择, 多级菜单, 子菜单]
+features: [展开分组, 叶子选择]
+states: [收起, 展开, 已选]
+rules: [23]
+alternatives: []

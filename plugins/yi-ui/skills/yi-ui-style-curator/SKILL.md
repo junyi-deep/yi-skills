@@ -5,6 +5,8 @@ description: 记录用户对 yi-ui 的视觉、布局、排版、组件、交互
 
 # 风格演进
 
+对照[页面组合和截图](../../references/component-workflow.md)确认变化属于单页还是风格。用相同视口复测新旧行为，记录受影响的组件和交互状态。
+
 涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
 
 用[场景表](../../references/design-principles.md)判断规则作用域。记录触发、视觉层级、打断、焦点、窄屏替代和可验证例子。修改主题时同步 style.yaml、tokens.css、组件预览和版本号。

@@ -1,0 +1,6 @@
+name: 任务进度
+scenarios: [进度条, 骨架屏, 批处理]
+features: [中止保留, 继续, 逐项进度]
+states: [准备, 加载, 暂停, 完成]
+rules: [12]
+alternatives: []

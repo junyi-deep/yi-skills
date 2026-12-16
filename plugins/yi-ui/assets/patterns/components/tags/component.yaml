@@ -1,0 +1,6 @@
+name: 标签输入
+scenarios: [多值, 标签, 标签输入]
+features: [去重, 键盘移除]
+states: [空, 重复, 已添加]
+rules: [02]
+alternatives: []

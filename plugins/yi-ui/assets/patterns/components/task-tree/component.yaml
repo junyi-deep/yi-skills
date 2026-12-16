@@ -1,0 +1,6 @@
+name: 任务树
+scenarios: [文件树, 树形列表, 任务列表]
+features: [逐层展开, 勾选]
+states: [折叠, 展开, 选中]
+rules: [14, 27]
+alternatives: []

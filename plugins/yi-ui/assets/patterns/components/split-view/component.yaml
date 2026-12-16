@@ -1,0 +1,6 @@
+name: 可调分栏
+scenarios: [调整尺寸, 分栏, 文件树, 面板]
+features: [拖动调宽, 双击适配, 恢复]
+states: [手动, 自动]
+rules: [29]
+alternatives: []

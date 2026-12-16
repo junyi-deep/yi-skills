@@ -1,0 +1,6 @@
+name: 悬停预览
+scenarios: [预览, hover-card, 详情]
+features: [触控打开, Esc关闭]
+states: [显示, 关闭]
+rules: [17]
+alternatives: []

@@ -1,0 +1,6 @@
+name: 分页
+scenarios: [分组浏览, 分页]
+features: [边界禁用, 直接跳页]
+states: [首页, 末页]
+rules: [10]
+alternatives: []

@@ -1,0 +1,6 @@
+name: 树形选择
+scenarios: [树形选择器, 层级选项]
+features: [展开, 选择]
+states: [展开, 已选]
+rules: [14]
+alternatives: []

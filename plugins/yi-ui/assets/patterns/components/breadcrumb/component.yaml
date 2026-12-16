@@ -1,0 +1,6 @@
+name: 面包屑
+scenarios: [导航, 路径, 层级]
+features: [当前位置, 返回]
+states: [当前, 上层]
+rules: [10]
+alternatives: []

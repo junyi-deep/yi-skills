@@ -1,0 +1,6 @@
+name: 代码差异
+scenarios: [Diff, 代码审查, 修改]
+features: [前后差异, 行级标注]
+states: [静态]
+rules: [09]
+alternatives: []

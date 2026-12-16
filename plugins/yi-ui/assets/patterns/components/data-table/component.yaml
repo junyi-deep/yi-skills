@@ -1,0 +1,6 @@
+name: 任务数据表
+scenarios: [表格, 分页, 排序, 多选]
+features: [复选, 保留选择, 升降序]
+states: [选择, 排序, 翻页]
+rules: [14]
+alternatives: []

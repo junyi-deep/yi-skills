@@ -10,7 +10,8 @@ let step = 0;
 let frame;
 const reduced = () => manualOff || preference.matches || !Element.prototype.animate;
 const scale = () => Math.min(innerWidth / 1600, (innerHeight - 48) / 900);
-const lastStep = page => Math.max(0, ...Array.from(page.querySelectorAll('.tile'), el => +el.dataset.step));
+const lastStep = page => Math.max(0, page.querySelectorAll('.cues li').length - 1,
+  ...Array.from(page.querySelectorAll('.tile'), el => +el.dataset.step));
 const ease = 'cubic-bezier(.22,.8,.22,1)';
 
 function animate(el, frames, duration, delay = 0) {
@@ -37,6 +38,8 @@ function moveFrom(el, rect, factor) {
 }
 
 function drawChart(tile, delay) {
+  const plot = tile.querySelector('.plot');
+  if (plot) revealPlot(plot, delay);
   tile.querySelectorAll('em').forEach((bar, i) => {
     animate(bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 570, delay + i * 60);
   });
@@ -44,6 +47,11 @@ function drawChart(tile, delay) {
   if (arc) animate(arc, [{ strokeDashoffset: '100' }, { strokeDashoffset: arc.getAttribute('stroke-dashoffset') }], 800, delay);
   const value = tile.querySelector('strong');
   if (value) animate(value, [{ opacity: 0, transform: 'translateY(15px)' }, { opacity: 1, transform: 'none' }], 420, delay);
+}
+
+function revealPlot(plot, delay) {
+  const rise = ['grouped', 'stacked', 'waterfall', 'pyramid'].includes(plot.dataset.kind);
+  animate(plot, [{clipPath: rise ? 'inset(100% 0 0)' : 'inset(0 100% 0 0)'}, {clipPath:'inset(0)'}], 950, delay);
 }
 
 // 一次性点阵曲面。固定采样数，结束后不保留帧循环。
@@ -78,6 +86,7 @@ function wave(canvas, play) {
 
 function cancel() {
   cancelAnimationFrame(frame);
+  stage.querySelector('section:not([hidden]) video')?.pause();
   dialog.getAnimations?.().forEach(animation => animation.cancel());
   stage.getAnimations?.({subtree: true}).forEach(animation => animation.cancel());
 }
@@ -94,8 +103,14 @@ function render(target, beat, mode = 'page') {
   page.hidden = false;
   document.body.classList.toggle('animated', !reduced());
   const enter = mode === 'page' && !reduced();
-  const canvas = page.querySelector('canvas');
+  const canvas = page.querySelector(':scope > canvas');
   if (canvas) wave(canvas, enter);
+  const board = page.querySelector('.scene-board');
+  if (board) playScene(board, beat, enter || (!reduced() && mode === 'step' && beat > previousStep && board.dataset.trigger === 'step'));
+  const plot = page.querySelector(':scope > .plot');
+  if (enter && plot) revealPlot(plot, 150);
+  const video = page.querySelector('video');
+  if (video && mode === 'page') video.currentTime = 0;
   if (enter) {
     animate(page.querySelector('h1'), [
       {clipPath: 'inset(0 0 100% 0)', transform: 'translateY(25px)'},
@@ -184,7 +199,7 @@ document.addEventListener('fullscreenchange', () => {
 
 document.addEventListener('keydown', event => {
   if (dialog.open || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
-  if (event.target.matches('button') && [' ', 'Enter'].includes(event.key)) return;
+  if (event.target.matches('video') || (event.target.matches('button') && [' ', 'Enter'].includes(event.key))) return;
   const key = event.key.toLowerCase();
   if (['arrowright', 'arrowdown', 'pagedown', ' '].includes(key)) advance(1);
   else if (['arrowleft', 'arrowup', 'pageup'].includes(key)) advance(-1);
@@ -196,7 +211,7 @@ document.addEventListener('keydown', event => {
 });
 
 let touch;
-stage.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+stage.addEventListener('touchstart', e => { touch = !e.target.closest('video') && e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
 stage.addEventListener('touchend', e => {
   if (!touch) return;
   const dx = e.changedTouches[0].clientX - touch.clientX;
@@ -216,6 +231,8 @@ function audit() {
   const issues = [];
   for (const [i, page] of pages.entries()) {
     page.hidden = false;
+    const board = page.querySelector('.scene-board');
+    if (board) playScene(board, lastStep(page), false);
     const end = page.querySelector('footer').getBoundingClientRect().top;
     const report = (el, reason) => issues.push({page: i + 1, reason, text: el.innerText.slice(0, 45)});
     for (const el of page.querySelectorAll('.tile,.grid,header,h1,header p,.hero-value,footer,.bar-chart,.ratio')) {
@@ -225,8 +242,13 @@ function audit() {
         report(el, '超出正文区');
       }
     }
-    const img = page.querySelector('img');
-    if (img && !img.naturalWidth) report(img, '图片不可用');
+    for (const img of page.querySelectorAll('img')) {
+      if (!img.naturalWidth) report(img, '图片不可用');
+    }
+    for (const item of page.querySelectorAll('.scene-board li, .cues, section > .plot, .clip')) {
+      const bounds = item.getBoundingClientRect();
+      if (bounds.bottom > end || item.scrollWidth > item.clientWidth + 2 || item.scrollHeight > item.clientHeight + 2) report(item, '场景超出容器');
+    }
     page.hidden = i !== index;
   }
   render(index, step, 'still');
@@ -237,7 +259,54 @@ window.addEventListener('resize', resize);
 preference.addEventListener('change', () => render(index, step, 'still'));
 window.addEventListener('beforeprint', () => {
   cancel();
-  for (const canvas of stage.querySelectorAll('canvas')) wave(canvas, false);
+  for (const canvas of stage.querySelectorAll('section > canvas')) wave(canvas, false);
+  for (const board of stage.querySelectorAll('.scene-board')) playScene(board, lastStep(board.closest('section')), false);
 });
+window.addEventListener('afterprint', () => render(index, step, 'still'));
+for (const video of stage.querySelectorAll('video')) {
+  video.poster = video.previousElementSibling.src;
+  const fallback = () => {
+    video.hidden = true;
+    video.nextElementSibling.hidden = false;
+  };
+  video.addEventListener('error', fallback);
+  if (video.error) fallback();
+}
+
+const tip = document.createElement('div');
+tip.className = 'tip';
+tip.setAttribute('role', 'tooltip');
+let tipOwner;
+let tipTimer;
+function hideTip() {
+  clearTimeout(tipTimer);
+  tip.remove();
+  tipOwner = null;
+}
+function showTip(button) {
+  hideTip();
+  tipOwner = button;
+  tip.textContent = button.dataset.tip || button.getAttribute('aria-label');
+  (button.closest('dialog') || document.body).append(tip);
+  const box = button.getBoundingClientRect();
+  const center = box.left + box.width / 2 - tip.offsetWidth / 2;
+  tip.style.left = Math.max(6, Math.min(innerWidth - tip.offsetWidth - 6, center)) + 'px';
+  tip.style.top = Math.max(6, box.top - tip.offsetHeight - 4) + 'px';
+}
+for (const button of document.querySelectorAll('[data-tip], .expand')) {
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') showTip(button);
+  });
+  button.addEventListener('focus', () => { if (button.matches(':focus-visible')) showTip(button); });
+  button.addEventListener('pointerleave', () => {
+    if (button === tipOwner && !button.matches(':focus-visible')) tipTimer = setTimeout(hideTip, 160);
+  });
+  button.addEventListener('blur', () => { if (button === tipOwner) hideTip(); });
+}
+tip.onpointerenter = () => clearTimeout(tipTimer);
+tip.onpointerleave = hideTip;
+document.addEventListener('click', hideTip, true);
+document.addEventListener('keydown', hideTip, true);
+window.addEventListener('resize', hideTip);
 resize();
 render(0, 0);

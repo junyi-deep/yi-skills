@@ -1,0 +1,6 @@
+name: 分段选择
+scenarios: [互斥选择, 切换, 模式]
+features: [原生单选, 方向键]
+states: [默认, 选中]
+rules: [05]
+alternatives: []

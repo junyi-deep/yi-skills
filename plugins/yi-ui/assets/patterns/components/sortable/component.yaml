@@ -1,0 +1,6 @@
+name: 拖动排序
+scenarios: [拖拽, 拖动布局, 排序]
+features: [鼠标拖放, 点击移动, 播报]
+states: [移动, 取消]
+rules: [15, 27]
+alternatives: []

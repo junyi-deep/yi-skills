@@ -1,0 +1,6 @@
+name: 活动热力图
+scenarios: [热力图, 活动密度]
+features: [悬停说明, 点击查值]
+states: [静态, 选中]
+rules: [05]
+alternatives: []

@@ -1,0 +1,6 @@
+name: 日期区间
+scenarios: [筛选, 时间, 日期]
+features: [起止校验]
+states: [初始, 无效, 有效]
+rules: [06]
+alternatives: []

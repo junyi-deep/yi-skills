@@ -1,0 +1,6 @@
+name: 事件时间线
+scenarios: [状态时间线, 记录, 日志]
+features: [时刻, 详情]
+states: [展开, 折叠]
+rules: [07]
+alternatives: []

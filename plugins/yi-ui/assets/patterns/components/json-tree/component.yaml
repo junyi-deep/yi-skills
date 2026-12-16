@@ -1,0 +1,6 @@
+name: JSON 查看器
+scenarios: [JSON, 结构, 数据查看]
+features: [嵌套展开]
+states: [展开, 收起]
+rules: [17]
+alternatives: []

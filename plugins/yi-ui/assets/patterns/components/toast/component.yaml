@@ -1,0 +1,6 @@
+name: 可撤销通知
+scenarios: [Toast, 撤销, 归档]
+features: [原位恢复, 播报]
+states: [可用, 已归档, 已恢复]
+rules: [01, 07]
+alternatives: []

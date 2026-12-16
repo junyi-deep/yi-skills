@@ -1,0 +1,6 @@
+name: 多选筛选
+scenarios: [多选框, 筛选, 条件]
+features: [多选, 清除]
+states: [无筛选, 选中]
+rules: [14]
+alternatives: []

@@ -5,6 +5,8 @@ description: 审查 yi-ui 界面的设计一致性、信息层级、可访问性
 
 # 设计审查
 
+按[浏览器检查步骤](../../references/component-workflow.md)运行 check 并对照截图。接入 [Impeccable](../yi-ui-impeccable-bridge/references/impeccable-integration.md) 的 critique 和 audit，分别检查设计判断和技术缺陷。
+
 逐一验证[紧凑布局与渐进式披露](../../references/compact-disclosure.md)。操作折叠、切换、加载、停止、成功与异常，记录窄屏、键盘焦点、可访问提示和开启减少动效时的结果。
 
 涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。

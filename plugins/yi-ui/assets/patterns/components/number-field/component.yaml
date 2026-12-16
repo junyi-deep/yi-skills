@@ -1,0 +1,6 @@
+name: 数值微调
+scenarios: [数值输入, 模型参数, 拖动标签]
+features: [加速, 上下限, Esc恢复]
+states: [输入, 拖动, 恢复]
+rules: [28]
+alternatives: []

@@ -1,0 +1,6 @@
+name: 上下文菜单
+scenarios: [更多操作, 右键菜单]
+features: [菜单分组, 可见入口]
+states: [展开, 关闭]
+rules: [18]
+alternatives: []

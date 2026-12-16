@@ -1,0 +1,6 @@
+name: 标签页
+scenarios: [标签切换, 分组, tab]
+features: [方向键, 移动焦点]
+states: [当前, 未选]
+rules: [10]
+alternatives: []

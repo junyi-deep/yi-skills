@@ -1,0 +1,6 @@
+name: 原位二次确认
+scenarios: [删除, 回收站, 确认]
+features: [防双击, 影响气泡, 撤销]
+states: [就绪, 待确认, 已删除]
+rules: [01, 02, 05, 22]
+alternatives: []

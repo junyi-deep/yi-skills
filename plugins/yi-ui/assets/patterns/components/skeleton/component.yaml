@@ -1,0 +1,6 @@
+name: 加载占位
+scenarios: [骨架屏, 加载]
+features: [保留空间, 静态占位]
+states: [加载, 完成]
+rules: [04]
+alternatives: []

@@ -1,0 +1,6 @@
+name: 详情抽屉
+scenarios: [侧栏, 抽屉, 详情]
+features: [焦点恢复, Esc关闭]
+states: [展开, 关闭]
+rules: [10]
+alternatives: []

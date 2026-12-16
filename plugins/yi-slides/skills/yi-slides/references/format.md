@@ -13,6 +13,9 @@
 | keynote | sequence | items 为 2–4 张流程卡片 |
 | keynote | recap | rows 为功能总览，建议两行、每行 2–3 张 |
 | insight | board（默认） | rows 为分析网格 |
+| 两种 | visual | visual 为[图形规格](visuals.md)，包括 kind 或 intent、data、alt |
+| 两种 | scene | scene、nodes，可选 steps、motion，见[分步场景](visuals.md) |
+| 两种 | video | video 为本地 MP4 或 WebM，image 为静态图，alt 概括画面 |
 
 ## 网格
 
@@ -28,6 +31,7 @@ rows 包含 1–4 行。每行要求 cards（1–5 张卡片）。行的 height�
 | ring | percent 为 0–100 的数值，body 解释分子和分母，可选 category 指定着色类别 |
 | list | items 为 2–6 条短文本 |
 | code | code 为保留换行的文本，展示关键行 |
+| visual | visual 与整页图形使用相同规格，可放大查看 |
 
 ## 图表颜色
 

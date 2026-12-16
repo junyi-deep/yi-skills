@@ -128,11 +128,30 @@ dialog::backdrop { background: rgb(27 27 30 / .42); }
 #detail strong { font-size: clamp(40px, 7vw, 85px); }
 @media (max-width: 620px) { #detail .ratio { display: grid; } #detail .ratio > div { width: 140px; } }
 @page { size: 1600px 900px; margin: 0; }
+body section:is(.scene,.visual,.video) { justify-content:flex-start; text-align:left; padding:58px 90px 80px; }
+body section:is(.scene,.visual,.video) h1 { font-size:62px; }
+body section:is(.scene,.visual,.video) header p { font-size:28px; margin-top:12px; }
+.plot { width:100%; object-fit:contain; min-height:0; flex:1; }
+section > .plot { margin-top:32px; }
+.clip { position:relative; flex:1; min-height:0; margin-top:24px; }
+.clip :is(video,img) { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.clip p { position:absolute; bottom:0; background:white; padding:8px; }
+.scene-board { position:relative; width:1400px; height:460px; margin:22px auto; flex:none; }
+.scene-board canvas { height:100%; }
+.nodes,.cues { padding:0; margin:0; list-style:none; }
+.nodes li { position:absolute; transform:translate(-50%,-50%); width:158px; text-align:center; padding:13px 6px;
+  background:white; border:2px solid #d6dee9; border-radius:15px; font-size:23px; font-weight:550; }
+.nodes li.current { background:#182a45; color:white; border-color:#182a45; }
+.cues { display:flex; gap:12px 26px; justify-content:center; flex-wrap:wrap; font-size:22px; color:#646b75; }
+.cues li { border-top:3px solid #dbe1eb; padding:10px 6px; }
+.cues .current { border-color:var(--blue); color:#151b26; font-weight:650; }
+.tip { position:fixed; z-index:10; max-width:min(320px, 90vw); padding:6px 10px; background:#222328;
+  color:white; border-radius:8px; font-size:14px; overflow-wrap:anywhere; }
 @media print {
   body, main { display: block; position: static; transform: none; height: auto; overflow: visible; print-color-adjust: exact; }
   section, section[hidden] { display: flex !important; width: 1600px; height: 900px; position: relative; break-after: page; }
   section.image[hidden] { display: grid !important; }
   .tile { visibility: visible !important; }
-  nav, dialog, .expand { display: none; }
+  nav, dialog, .expand, video, .tip { display: none; }
   .hero-value { color: #171719; }
 }

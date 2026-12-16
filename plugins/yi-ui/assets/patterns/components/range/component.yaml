@@ -1,0 +1,6 @@
+name: 连续参数
+scenarios: [滑杆, 模型参数, Slider]
+features: [键盘, 步长]
+states: [默认, 调整]
+rules: [28]
+alternatives: []

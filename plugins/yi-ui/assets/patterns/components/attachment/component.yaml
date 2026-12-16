@@ -1,0 +1,6 @@
+name: 附件预览
+scenarios: [文件上传, 拖放, 附件]
+features: [图片预览, 移除, 本地文件]
+states: [空, 已选, 失败]
+rules: [02, 05]
+alternatives: []

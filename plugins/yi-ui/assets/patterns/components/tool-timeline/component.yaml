@@ -1,0 +1,6 @@
+name: 工具调用时间线
+scenarios: [多 Agent, 工具执行, 步骤]
+features: [进度, 失败重试, 详情]
+states: [完成, 失败, 重试]
+rules: [07, 12]
+alternatives: []

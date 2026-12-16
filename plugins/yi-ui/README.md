@@ -27,11 +27,25 @@ Codex 用 `$yi-ui-orchestrator` 或对应技能名称。DSH 可从当前会话�
 
 可单独调用 `grill-me-design` 讨论界面方案。它先从已有材料找事实，再逐次追问会改变设计的决定。项目初始化聚焦用户任务与首版范围，界面重构聚焦现有阻碍和回归，沉淀变更聚焦适用范围及复用边界。 [设计追问技能](skills/grill-me-design/SKILL.md)
 
+## 从用户任务找到实现
+
+例如「用 yi-ui 做 Agent 工作台。模型可搜索，任务按层级展开，执行失败能就地重试。按当前风格实现后检查窄屏和键盘」。智能体先查项目已有组件，再查看档案模板与共享示例，选择适合当前任务的交互并对照截图。
+
+内置 44 个共享组件、8 套页面组合和 26 张浏览器参考截图。可直接查看[工作台](assets/patterns/references/agent-workspace/claude-desktop-light.png)、[模型选择](assets/patterns/references/agent-workspace/chatgpt-open.png)和[原位确认](assets/patterns/references/preferences/chatgpt-confirm.png)。在插件根目录试用以下命令。
+
+```sh
+python3 scripts/yi_ui.py component recommend 'Agent 工作台'
+python3 scripts/yi_ui.py recipe preview agent-workspace --out workbench.html
+python3 scripts/yi_ui.py check workbench.html --probe '[role=combobox]' --shots review
+```
+
+检索和预览使用插件已有 Python 环境。自动检查另需 Node.js、Playwright 和 Chromium。详见[组件选择、调节与验收](references/component-workflow.md)。
+
 ## 可选外部技能
 
 安装 yi-ui 不触发检查或安装外部技能。`doctor` 只读检查当前环境中的 Impeccable 和 Modern Web Guidance。开发工作流按需参考已启用的技能。安装软件包或启用钩子由用户决定。
 
-- [Impeccable](skills/yi-ui-impeccable-bridge/references/impeccable-integration.md) 用于设计评估与细化。
+- [Impeccable](skills/yi-ui-impeccable-bridge/references/impeccable-integration.md) 可用时由智能体按阶段调用，规划布局、审查设计和实现、定向修复、收尾复测。不可用时执行 yi-ui 自带流程。
 - [Modern Web Guidance](skills/yi-ui-impeccable-bridge/references/modern-web-guidance.md) 用于网页技术选型、可访问性和浏览器兼容性。
 
 ## 本地设计预览

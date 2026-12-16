@@ -5,6 +5,8 @@ description: 处理明确要求使用 yi-ui、Junyi 个人 UI 风格或 Claude D
 
 # yi-ui
 
+进入初始化、开发或审查时，先读[组件与页面工作流](../../references/component-workflow.md)。运行 doctor，按宿主实际能力启动 [Impeccable 分阶段协作](../yi-ui-impeccable-bridge/references/impeccable-integration.md)。
+
 涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
 
 创建、重构或审查界面时先按[场景与设计判断](../../references/design-principles.md)确定任务、首屏与反馈范围，再进入对应流程。

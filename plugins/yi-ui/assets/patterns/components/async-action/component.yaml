@@ -1,0 +1,6 @@
+name: 异步操作
+scenarios: [提交, 保存按钮, 加载]
+features: [失败重试, 防重提交]
+states: [加载, 失败, 成功]
+rules: [04, 07]
+alternatives: []

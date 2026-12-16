@@ -1,0 +1,6 @@
+name: 迷你趋势图
+scenarios: [看板, sparkline, 数据趋势]
+features: [高亮末值, 文字摘要]
+states: [静态]
+rules: [07]
+alternatives: []

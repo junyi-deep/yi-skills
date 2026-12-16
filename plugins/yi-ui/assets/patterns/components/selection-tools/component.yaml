@@ -1,0 +1,6 @@
+name: 浮动工具栏
+scenarios: [批量操作, 浮动工具栏]
+features: [选择计数, 清选]
+states: [空, 多选]
+rules: [14]
+alternatives: []
