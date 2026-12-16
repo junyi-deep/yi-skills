@@ -16,8 +16,8 @@
         "zh": "HTML 演示稿"
       },
       "description": {
-        "en": "从目标访谈、材料分析和逐章审稿到制作离线 HTML 演示稿，支持跨会话续作、发布会讲述与多卡片分析。",
-        "zh": "从目标访谈、材料分析和逐章审稿到制作离线 HTML 演示稿，支持跨会话续作、发布会讲述与多卡片分析。"
+        "en": "从目标访谈、逐章审稿到离线 HTML 演示稿，支持跨会话续作、多卡片分析、数据图表、Canvas 分步动画和视频。",
+        "zh": "从目标访谈、逐章审稿到离线 HTML 演示稿，支持跨会话续作、多卡片分析、数据图表、Canvas 分步动画和视频。"
       },
       "author": "junyi",
       "homepage": "https://github.com/junyi-deep/yi-skills/tree/main/plugins/yi-slides",
@@ -27,12 +27,12 @@
       },
       "versions": [
         {
-          "version": "0.2.0",
-          "publishTimestamp": 1797086006,
+          "version": "0.5.0",
+          "publishTimestamp": 1797439463,
           "source": {
             "type": "git",
             "url": "https://github.com/junyi-deep/yi-skills.git",
-            "commit": "c7331443e12fa37c80792e0a38e3662e2dada11b",
+            "commit": "ad5863096b639a11c322183c3982daf656101f26",
             "path": "plugins/yi-slides"
           },
           "engines": {
@@ -48,8 +48,8 @@
         "zh": "yi-ui"
       },
       "description": {
-        "en": "用于设计、开发和持续演进工具型界面的个人设计与交互系统。",
-        "zh": "用于设计、开发和持续演进工具型界面的个人设计与交互系统。"
+        "en": "从风格与交互规则、组件检索和页面组合到浏览器验收，持续改进前端界面。",
+        "zh": "从风格与交互规则、组件检索和页面组合到浏览器验收，持续改进前端界面。"
       },
       "author": "junyi",
       "homepage": "https://github.com/junyi-deep/yi-skills/tree/main/plugins/yi-ui",
@@ -59,12 +59,12 @@
       },
       "versions": [
         {
-          "version": "0.6.0",
-          "publishTimestamp": 1797295205,
+          "version": "0.8.0",
+          "publishTimestamp": 1797439463,
           "source": {
             "type": "git",
             "url": "https://github.com/junyi-deep/yi-skills.git",
-            "commit": "07876822784f4707aebd0d06106c3a719156068b",
+            "commit": "ad5863096b639a11c322183c3982daf656101f26",
             "path": "plugins/yi-ui"
           },
           "engines": {
