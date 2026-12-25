@@ -1,7 +1,7 @@
 {
   "name": "yi-slides",
-  "description": "从目标访谈、逐章审稿到离线 HTML 演示稿，支持跨会话续作、多卡片分析、数据图表、Canvas 分步动画和视频。",
-  "version": "0.5.0",
+  "description": "从证据策划到离线演示与双屏排练，支持紧凑汇报、技术讲解、PPTX 导入、按页修订、PDF 和可编辑 PowerPoint 导出。",
+  "version": "1.0.0",
   "author": {
     "name": "junyi"
   },
@@ -13,6 +13,8 @@
     "presentation",
     "html",
     "keynote",
-    "insight"
+    "insight",
+    "pptx",
+    "pdf"
   ]
 }

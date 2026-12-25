@@ -8,7 +8,7 @@ const invocation = { modelInvocable: true, userInvocable: true }
 const candidates = [
   {
     "name": "yi-slides",
-    "description": "用于策划、续写、审查或制作单文件离线 HTML 演示稿，包括述职、年度汇报、复盘、技术讲解、方案评审、产品发布、Keynote 演讲与 Insight 多卡片分析。支持目标访谈、逐章审稿、数据图表、信息图、Canvas 分步动画和本地视频。"
+    "description": "制作、续写和审查演示稿，适用于述职复盘、技术分享、方案评审、培训与产品发布。支持导入 PPTX、模板预览、局部改页、离线 HTML 演示、双屏排练，以及 PDF、PNG、高清或可编辑 PowerPoint、讲义、Markdown 和视频导出。"
   }
 ].map(skill => {
   const base = new URL(`../skills/${skill.name}/`, import.meta.url)

@@ -37,7 +37,7 @@ h1, h2, p, li, strong, footer { overflow-wrap: anywhere; white-space: pre-line; 
 .keynote .cover { justify-content: flex-start; padding-top: 155px; }
 .cover h1 { font-size: 114px; }
 canvas { position: absolute; inset: auto 0 0; width: 100%; height: 52%; }
-.keynote .number h1 { font-size: 58px; }
+.number h1 { font-size: 58px; }
 .number header { display: contents; }
 .hero-value {
   font-size: 330px; font-weight: 680; letter-spacing: -.075em; line-height: 1.08;
@@ -45,17 +45,13 @@ canvas { position: absolute; inset: auto 0 0; width: 100%; height: 52%; }
   background-clip: text; color: transparent; padding: 5px 32px .19em 0; margin-bottom: -.15em; flex: none;
 }
 .number header p { order: 2; }
-.keynote .image { display: grid; grid-template-columns: 4fr 6fr; align-items: center; text-align: left; gap: 40px; }
+.image { display: grid; grid-template-columns: 4fr 6fr; align-items: center; text-align: left; gap: 40px; }
 .image img { width: 100%; height: 740px; object-fit: contain; filter: grayscale(1); }
-.keynote .image h1 { font-size: 78px; }
-.keynote .image header p { font-size: 32px; }
+.image h1 { font-size: 78px; }
+.image header p { font-size: 32px; }
 .keynote :is(.sequence,.recap) { justify-content: flex-start; padding: 82px 84px 72px; }
 .keynote :is(.sequence,.recap) h1 { font-size: 74px; }
 .keynote :is(.sequence,.recap) header p { font-size: 32px; margin-top: 18px; }
-.insight section { background: #f1f2f3; padding: 42px 46px 59px; }
-.insight footer { inset: auto 46px 16px; }
-.insight h1 { font-size: 54px; }
-.insight header p { font-size: 26px; margin-top: 10px; }
 .grid { display: grid; flex: 1; min-height: 0; margin-top: 28px; gap: 16px; text-align: left; }
 .row { display: grid; min-height: 0; gap: inherit; counter-reset: item; }
 .tile {
@@ -122,11 +118,11 @@ dialog {
 dialog::backdrop { background: rgb(27 27 30 / .42); }
 #close { position: sticky; top: 4px; z-index: 1; float: right; border-radius: 50%; font-size: 26px; width: 44px; height: 44px; background: white; }
 #detail { padding: clamp(20px, 4vw, 54px); font-size: 22px; white-space: pre-line; overflow-wrap: anywhere; }
-#detail .tile { display: grid; background: white; gap: 24px; border: 0; padding: 0; grid-template-columns: minmax(0,1fr); }
-#detail h2 { font-size: clamp(24px, 4vw, 42px); margin-right: 19px; }
-#detail :is(.tile p, .tile li, pre, .bar-chart div) { font-size: clamp(16px, 2.3vw, 27px); }
-#detail strong { font-size: clamp(40px, 7vw, 85px); }
-@media (max-width: 620px) { #detail .ratio { display: grid; } #detail .ratio > div { width: 140px; } }
+#detail > .tile { display: grid; background: white; gap: 24px; border: 0; padding: 0; grid-template-columns: minmax(0,1fr); }
+#detail > h2, #detail > .tile h2 { font-size: clamp(24px, 4vw, 42px); margin-right: 19px; }
+#detail > .tile :is(p, li, pre, .bar-chart div) { font-size: clamp(16px, 2.3vw, 27px); }
+#detail > .tile strong { font-size: clamp(40px, 7vw, 85px); }
+@media (max-width: 620px) { #detail > .tile .ratio { display: grid; } #detail > .tile .ratio > div { width: 140px; } }
 @page { size: 1600px 900px; margin: 0; }
 body section:is(.scene,.visual,.video) { justify-content:flex-start; text-align:left; padding:58px 90px 80px; }
 body section:is(.scene,.visual,.video) h1 { font-size:62px; }
@@ -150,8 +146,184 @@ section > .plot { margin-top:32px; }
 @media print {
   body, main { display: block; position: static; transform: none; height: auto; overflow: visible; print-color-adjust: exact; }
   section, section[hidden] { display: flex !important; width: 1600px; height: 900px; position: relative; break-after: page; }
-  section.image[hidden] { display: grid !important; }
+  section.image, section.image[hidden] { display: grid !important; }
   .tile { visibility: visible !important; }
   nav, dialog, .expand, video, .tip { display: none; }
   .hero-value { color: #171719; }
 }
+
+/* 配色作用域限于演示页。工具栏、讲稿与图表分类色不随主题覆盖。 */
+main, #detail {
+  --accent: var(--deck-accent, #c72129);
+  --paper: var(--deck-surface, white);
+  --rule: var(--deck-line, #dedee0);
+  --copy: var(--deck-ink, #171719);
+  --muted-copy: var(--deck-muted, #56565b);
+  --soft: color-mix(in srgb, var(--copy) 5%, var(--paper));
+}
+main {
+  font-family: var(--deck-font, -apple-system), BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--copy);
+  background: var(--deck-background, white);
+}
+main header p, main footer, main .metric h2,
+main .tile :is(li,p), main .cues { color: var(--muted-copy); }
+main .cues .current { color: var(--copy); }
+main .nodes li:not(.current) { color: #171719; }
+main .tile { background: var(--paper); border-color: var(--rule); }
+main .tile li + li { border-color: var(--rule); }
+main .tile button:focus-visible { outline-color: var(--accent); }
+main mark, .focus-value { color: var(--accent); background: transparent; }
+main .tile h2:has(small) { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; }
+.tile h2 small { font-size: 18px; font-weight: 450; color: var(--muted-copy); white-space: normal; }
+body[style*="--deck-ink"] .hero-value { color: var(--copy); }
+body[style*="--deck-surface"] .plot { background: white; }
+body.keynote[style*="--deck-surface"] .tile { background: var(--paper); }
+main .sequence .tile { background: transparent; }
+#detail > .tile, .chart-dialog #detail { --paper: white; --copy: #171719; --rule: #dedee0; --muted-copy: #56565b; }
+.static-summary { margin-top: 10px; font-size: 20px; color: var(--muted-copy); line-height: 1.35; order: 99; }
+.image .static-summary { grid-column: 1/-1; }
+body:not(.keynote) :is(.cover,.statement,.number) { justify-content: center; text-align: center; }
+body:not(.keynote) .cover { justify-content: flex-start; padding-top: 158px; }
+
+/* Insight 采用趋势聚焦版。页眉短引与标题、指标条、证据区和页脚共用边线。 */
+.insight section { background: var(--deck-background, #f1f2f3); }
+.insight .board, .insight .recap { padding: 18px 30px 44px; }
+.insight footer { inset: auto 30px 9px; font-size: 17px; }
+.insight :is(.board,.recap) header { display: flex; flex-direction: column-reverse; gap: 7px; }
+.insight :is(.board,.recap) h1 { font-size: 47px; padding: 0 0 5px; margin: 0; font-weight: 690; letter-spacing: -.028em; }
+.insight :is(.board,.recap) header p { margin-top: 0; font-size: 19px; line-height: 1.4; font-weight: 500; }
+.insight :is(.board,.recap) header p::before {
+  content: ""; display: inline-block; height: 18px; width: 22px; margin-right: 10px;
+  background: var(--copy);
+  clip-path: polygon(0 100%,0 55%,24% 55%,24% 100%,38% 100%,38% 28%,62% 28%,62% 100%,76% 100%,76% 0,100% 0,100% 100%);
+}
+[data-density="dense"] .grid { margin-top: 13px; gap: 12px; }
+[data-density="dense"] .tile { padding: 15px 21px; border-radius: 13px; gap: 9px; }
+[data-density="dense"] .tile h2 { font-size: 25px; font-weight: 660; }
+[data-density="dense"] .tile :is(li,p) { font-size: 21px; line-height: 1.45; }
+[data-density="dense"] .tile li { padding: 6px 0; }
+[data-density="spacious"] .grid { margin-top: 40px; gap: 24px; }
+[data-density="spacious"] .tile { padding: 26px 34px; gap: 20px; }
+[data-density="spacious"] .tile h2 { font-size: 34px; }
+[data-density="spacious"] .tile p { font-size: 26px; }
+.technical main section { background: var(--deck-background,#f4f6f8); padding: 40px 50px 58px; }
+.technical h1 { font-size: 51px; }
+.technical .tile { border-radius: 6px; }
+.technical header p { margin-top: 10px; font-size: 25px; }
+.technical footer { inset-inline: 50px; font-family: ui-monospace, monospace; }
+.executive main { font-family: var(--deck-font, Georgia), "Songti SC", serif; }
+.executive h1 { font-size: 54px; }
+.executive :is(.board,.recap) header { border-bottom: 3px solid var(--copy); padding-bottom: 18px; }
+.executive .tile { border: none; border-radius: 0; border-left: 2px solid var(--rule); }
+.executive .grid { font-family: var(--deck-font, -apple-system), sans-serif; }
+main .kpi-row { gap: 0; border: 1px solid var(--rule); border-radius: 13px; background: var(--paper); }
+main .kpi-row .tile { border: 0; border-radius: 0; background: transparent; padding: 9px 22px; }
+.kpi-row .tile+.tile::before {
+  content: ""; position: absolute; left: 0; top: 14%; height: 72%; border-left: 1px solid var(--rule);
+}
+main .tile.kpi { gap: 4px; }
+main .tile.kpi h2 { font-weight: 500; color: var(--muted-copy); font-size: 20px; }
+main .tile.kpi strong { font-size: 55px; letter-spacing: -.03em; }
+.kpi-detail { position: absolute; right: 22px; bottom: 16%; color: var(--muted-copy); font-size: 18px; text-align: right; }
+.kpi-detail svg { display: block; width: 116px; height: 40px; margin: 0 0 6px auto; color: var(--blue); }
+#detail > .tile .kpi-detail { position: static; text-align: left; }
+#detail > .tile .kpi-detail svg { width: min(50%,320px); height: auto; margin: 0; }
+
+/* 原生数据图和表格 */
+.tile .trend-plot { min-height: 0; width: 100%; flex: 1; font: 18px -apple-system, sans-serif; fill: var(--muted-copy); text-anchor: middle; }
+.tile .trend-value { font-size: 19px; font-weight: 650; fill: var(--copy); }
+.tile:is(.table,.actions,.tabs,.timeline,.trend,.diagram,.gallery,.picture,.device,.comparison,.hotspots) { justify-content: flex-start; }
+.tile table, .source-data { width: 100%; border-collapse: collapse; font-size: 20px; line-height: 1.28; text-align: right; }
+.tile.table { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr; }
+.tile :is(td,th), .source-data :is(td,th) { padding: 3px 8px; overflow-wrap: anywhere; font-weight: 500; }
+.tile :is(td,th):first-child, .source-data :is(td,th):first-child { text-align: left; }
+.tile th { color: var(--muted-copy); font-size: 18px; }
+.tile td, .source-data td { border-top: 1px solid var(--rule); }
+.tile td:nth-child(3) { font-weight: 600; }
+.cell-bar { display: flex; align-items: center; gap: 8px; }
+.cell-bar i { display: block; height: 13px; flex: 1; min-width: 112px; background: var(--soft); border-radius: 3px; }
+.cell-bar i::before { content: ""; display: block; background: var(--blue); border-radius: inherit; width: var(--amount); height: 100%; }
+.focus-row { background: color-mix(in srgb, var(--accent) 7%, var(--paper)); color: var(--accent); }
+main .tile .tile-note { background: var(--soft); font-size: 19px; padding: 8px 12px; border-radius: 5px; color: var(--copy); }
+.flow-items { display: grid; grid-auto-rows: 1fr; flex: 1; font-size: 20px; line-height: 1.44; }
+.flow-items>div { display: grid; align-content: center; gap: 14px; grid-template-columns: minmax(4em,16%) 1fr; padding: 6px 0; }
+.flow-items>div+div { border-top: 1px solid var(--rule); }
+.flow-items .focus-row { background: transparent; color: inherit; }
+.flow-items .focus-row b { color: var(--accent); }
+.timeline .flow-items b { border-right: 3px solid var(--blue); }
+.diagram .flow-items { display: flex; align-items: center; gap: 32px; }
+.diagram .flow-items>div { position: relative; display: flex; flex: 1; flex-direction: column; padding: 18px; background: var(--soft); border: none; border-radius: 12px; }
+.diagram .flow-items>div+div::before { content: "→"; position: absolute; left: -25px; top: 50%; transform: translateY(-50%); }
+#detail > .table { overflow-x: auto; }
+#detail > .tile table { min-width: 480px; font-size: clamp(16px,2vw,24px); }
+#detail > .tile .trend-plot { height: auto; }
+
+/* 引用、推导和代码 */
+.tile blockquote { padding: 10px 22px; margin: 0; border-left: 4px solid var(--rule); font: 28px/1.55 Georgia, "Songti SC", serif; }
+.tile cite { display: block; font: 18px/1.5 sans-serif; margin-top: 10px; color: var(--muted-copy); }
+.tile.callout { border-left: 6px solid var(--accent); }
+.equation { font: 36px/1.5 Georgia, serif; white-space: pre-wrap; }
+.tile.terminal pre { background: #181a20; color: #f6f7f8; border-radius: 10px; padding: 16px; }
+.tile pre code { display: block; font-family: inherit; }
+.snippet code i { display: inline-block; min-width: 2.8em; color: var(--muted-copy); font-size: .85em; font-style: normal; }
+.snippet .keyword { color: var(--blue); font-weight: 650; }
+.snippet .literal, .diff .addition { color: var(--teal); }
+.diff .deletion { color: var(--accent); }
+
+/* 媒体和局部操作 */
+.tile :is(.images,.compare,.hotspot-frame), .tile:is(.picture,.device)>img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+.device>img { border: 12px solid #222328; border-radius: 24px; }
+.images { display: flex; gap: 10px; }
+.images figure { display: flex; flex: 1; flex-direction: column; margin: 0; min-width: 0; }
+.images img { min-height: 0; flex: 1; width: 100%; object-fit: contain; }
+.images figcaption, main .tile .labels { text-align: center; font-size: 18px; }
+.compare, .hotspot-frame { position: relative; }
+.compare img, .hotspot-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.compare img+img { clip-path: inset(0 0 0 var(--split,50%)); }
+.compare::after { content: ""; position: absolute; left: var(--split,50%); top: 0; bottom: 0; width: 2px; background: var(--accent); }
+.scrub, .switches { display: flex; gap: 12px; align-items: center; z-index: 2; font-size: 18px; }
+.scrub input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.tile .hotspot-frame button { position: absolute; width: 40px; height: 40px; transform: translate(-50%,-50%); border-radius: 50%; background: var(--accent); color: white; z-index: 2; }
+.switches button, .plot-data, .series-list button { padding: 6px 14px; font-size: 18px; background: var(--soft); border-radius: 6px; color: var(--copy); }
+.switches button[aria-pressed="true"], .series-list button[aria-pressed="true"] { color: white; background: #242429; }
+.tabs .flow-items>div { display: block; border: none; }
+.tabs .flow-items>div:not(.active), .tabs .flow-items b { display: none; }
+.plot-data { position: absolute; right: 74px; bottom: 16px; z-index: 2; border: 1px solid var(--rule); }
+@media screen { body:not(.exporting) section.visual footer { right: 168px; } }
+.tile .plot-data { right: 14px; top: 12px; bottom: auto; }
+.tile.visual h2 { padding-right: 78px; }
+body.exporting .tile.visual h2 { padding-right: 0; }
+.series-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+#detail > .tile .compare, #detail > .tile .hotspot-frame { height: min(50vh,400px); }
+#detail > .tile .plot-data { position: static; }
+#detail > .tile .images { flex-wrap: wrap; }
+#detail > .tile .images figure { flex-basis: 40%; }
+#detail > .tile .images img { height: auto; flex: none; }
+#detail > .tile .switches { flex-wrap: wrap; }
+.source-data { font-size: 16px; }
+.source-data tbody tr:is(:hover,:focus-within) { background: #f0f3fa; }
+body.exporting .plot-data, body.exporting .scrub, body.exporting .switches { display: none; }
+body.exporting .tabs .flow-items>div { display: grid; }
+body.exporting .tabs .flow-items b { display: block; }
+@media print {
+  .plot-data, .scrub, .switches { display: none; }
+  .tile.visual h2 { padding-right: 0; }
+  .tabs .flow-items>div { display: grid !important; }
+  .tabs .flow-items b { display: block; }
+}
+.series-list button::before { content: ""; display: inline-block; background: var(--swatch); width: .64em; height: .64em; border-radius: 50%; margin-right: .4em; }
+#detail .series-preview svg { display: block; width: 100%; font-size: 12px; fill: #545458; }
+.chart-dialog #detail { white-space: normal; overflow-wrap: anywhere; }
+.chart-dialog #detail > h2 { font-size: clamp(20px,2.5vw,28px); }
+.plot-status { font-size: 16px; color: #545458; margin: 10px 0; }
+.preview .plot-data { display: none; }
+.simulation output { font-size: 36px; font-weight: 650; }
+.diagram-tools, .branches { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; z-index: 2; }
+.diagram-tools button, .branches button { min-width: 44px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 8px; }
+.diagram-tools output { font-size: 18px; }
+.diagram-viewport { overflow: hidden; cursor: grab; touch-action: none; user-select: none; min-height: 0; }
+.diagram-viewport:active { cursor: grabbing; }
+#detail .diagram-viewport .flow-items { flex-direction: row; gap: 20px; flex-wrap: wrap; }
+#detail .diagram-viewport .flow-items>div { min-width: 120px; overflow-wrap: anywhere; }
+#detail .diagram-viewport .flow-items>div+div::before { content: "→"; left: -20px; top: 50%; }

@@ -7,7 +7,7 @@
 | 听众要看懂什么 | 优先表达 | 使用现有版式的做法 |
 | --- | --- | --- |
 | 一个关键成果 | 大数字与基线 | Keynote 的 number 或网格中的 metric，说明比较对象 |
-| 多项指标的差异 | 条形图、对照表 | bars 比较同口径的量。并列比较不同维度时用对齐的卡片 |
+| 多项指标的差异 | 条形图、对照表 | bars 比较同口径的量。并列比较不同维度时用原生 table，确保列名、量纲和行标题齐全 |
 | 变化趋势 | 折线图、面积图 | 有可靠时间序列才画趋势。保留时间间隔和缺测点，数据少时改用按时间排列的指标卡 |
 | 整体构成 | 环形图、堆叠图 | ring 表示单个占比，明确分母。多类别可用带百分比的 bars，并核对总和 |
 | 里程碑、工作流程 | 时间轴、流程图、泳道图 | sequence 按时间或依赖排序。多角色时按行分组，同列表示同一阶段 |
@@ -19,13 +19,13 @@
 
 ## 制作
 
-- 现场讲演优先看 [Keynote 规范](keynote.md)和[示例](../examples/keynote.json)。密集分析与独立阅读优先看 [Insight 规范](insight.md)和[示例](../examples/insight.json)。用户已选定风格时沿用。整稿使用一种风格。
+- 现场讲演优先看 [Keynote 规范](keynote.md)和[示例](../examples/keynote.json)。紧凑讲解和独立阅读优先看 [Insight 规范](insight.md)和[趋势聚焦样例](../examples/insight-a.json)。技术与管理汇报按[风格选择](../workflows/design.md)准备。用户已选定风格时沿用。整稿使用一种风格。
 - 将确认后的内容映射到标题、解读、正文、来源与可公开讲稿。图片放在工作目录 assets/ 下，从 deck.json 使用相对路径引用。只使用有权使用的素材，不将正文做成整页截图。
 - 同一对象在相邻页复用 key，需要停顿时才加 step。将同组比较项一并呈现。按[动效规范](motion.md)决定跨页过渡与分步节奏。
 - 从技能目录运行[生成器](../scripts/build.py)。输出到新路径，先提供完整审阅稿。以下示例沿用[工作目录](workspace.md)中的项目名。
 
 ```sh
-python3 scripts/build.py /用户项目/.yi-slides/年度述职/deck.json /用户项目/.yi-slides/年度述职/年度述职-v01.html
+python3 scripts/build.py /用户项目/.yi-slides/年度述职/deck.json /用户项目/.yi-slides/年度述职/年度述职-v01.html --audience
 ```
 
 ## 整稿完成后统一验收

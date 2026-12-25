@@ -9,20 +9,10 @@ import subprocess
 from xml.etree import ElementTree
 from pathlib import Path
 
+import components
+from model import fields, normalize, require
+
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
-
-
-def require(ok, message):
-    if not ok:
-        raise ValueError(message)
-
-
-def fields(obj, required, optional=""):
-    require(isinstance(obj, dict), "需要一个对象")
-    missing = set(required.split()) - obj.keys()
-    extra = obj.keys() - set((required + " " + optional).split())
-    require(not missing, f"缺少字段 {sorted(missing)}")
-    require(not extra, f"未知字段 {sorted(extra)}")
 
 
 def text(value):
@@ -123,7 +113,8 @@ def visual(spec, colors, queue, page):
     palette.extend(color for color in PALETTE if color not in palette)
     position = len(queue)
     queue.append({**spec, "kind": kind, "page": page, "unit": spec.get("unit", ""), "palette": palette})
-    return f'<img class="plot" data-kind="{text(kind)}" src="plot:{position}" alt="{text(spec["alt"])}">'
+    payload = escape(json.dumps({**spec, "kind": kind, "palette": palette}, ensure_ascii=False, allow_nan=False))
+    return f'<img data-visual="{payload}" class="plot" data-kind="{text(kind)}" src="plot:{position}" alt="{text(spec["alt"])}">'
 
 
 def render_visuals(html, queue, css):
@@ -167,7 +158,7 @@ def scene(page):
             f'<ol class="nodes">{labels}</ol></div><ol class="cues" aria-live="polite">{cues}</ol>')
 
 
-def grid(rows, colors, queue, page):
+def grid(rows, colors, queue, page, root):
     steps, keys, output = set(), set(), []
     heights = []
     for row in sequence(rows, 1, 4, "行"):
@@ -181,8 +172,9 @@ def grid(rows, colors, queue, page):
             kind = card.get("type", "text")
             options = {"metric": "value", "text": "body", "list": "items",
                        "bars": "bars", "ring": "percent body", "code": "code", "visual": "visual"}
+            options.update(components.REQUIRED)
             require(isinstance(kind, str) and kind in options, "不支持的卡片类型")
-            fields(card, "title " + options[kind], "type width key step " +
+            fields(card, "title " + options[kind], "type width key step meta " + components.OPTIONAL.get(kind, "") + " " +
                    {"metric": "body", "bars": "unit", "ring": "category"}.get(kind, ""))
             columns.append(track(card.get("width", 1)))
             step = card.get("step", 0)
@@ -197,11 +189,18 @@ def grid(rows, colors, queue, page):
             if "unit" in card:
                 text(card["unit"])
             title = text(card["title"])
-            body = visual(card["visual"], colors, queue, page) if kind == "visual" else chart(card, kind, colors)
+            meta = f'<small>{text(card["meta"])}</small>' if "meta" in card else ""
+            if kind == "visual":
+                body = visual(card["visual"], colors, queue, page)
+            elif kind in components.REQUIRED:
+                body = components.card_content(card, root)
+            else:
+                body = chart(card, kind, colors)
             content.append(f'<article class="tile {kind}" data-step="{step}"{key}>'
-                           f'<h2>{title}</h2>{body}'
+                           f'<h2>{title}{meta}</h2>{body}'
                            f'<button class="expand" aria-label="放大：{title}"></button></article>')
-        output.append(f'<div class="row" style="grid-template-columns:{" ".join(columns)}">{"".join(content)}</div>')
+        row_class = "row kpi-row" if all(item.get("type") == "kpi" for item in cards) else "row"
+        output.append(f'<div class="{row_class}" style="grid-template-columns:{" ".join(columns)}">{"".join(content)}</div>')
     require(steps == set(range(max(steps) + 1)),
             "step 从 0 起连续编号，首屏至少一张卡片")
     return f'<div class="grid" style="grid-template-rows:{" ".join(heights)}">{"".join(output)}</div>'
@@ -222,16 +221,18 @@ def photo(page, root):
     return f'<img src="data:image/{mime};base64,{data}" alt="{text(page["alt"])}">'
 
 
-def slide(page, style, root, index, total, colors, queue):
+def slide(page, style, root, index, total, colors, queue, chapters):
     require(isinstance(page, dict), "页面需要对象")
-    layout = page.get("layout", "board" if style == "insight" else "statement")
-    layouts = {"board": "rows"} if style == "insight" else {
+    layout = page.get("layout", "board" if style != "keynote" else "statement")
+    layouts = {
         "cover": "", "statement": "", "number": "value", "image": "image alt",
         "sequence": "items", "recap": "rows"}
+    if style != "keynote":
+        layouts["board"] = "rows"
     layouts.update(visual="visual", scene="scene nodes", video="video image alt")
     require(isinstance(layout, str) and layout in layouts, f"{style} 不支持该版式")
-    fields(page, "title lead " + layouts[layout], "layout notes source" + (" motion steps" if layout == "scene" else ""))
-    title, lead = text(page["title"]), text(page["lead"])
+    fields(page, "title lead " + layouts[layout], "layout notes source id duration chapter focus transition evidence fallback" + (" motion steps" if layout == "scene" else ""))
+    title, lead = components.headline(page), text(page["lead"])
     body = ""
     if layout == "scene":
         body = scene(page)
@@ -254,55 +255,82 @@ def slide(page, style, root, index, total, colors, queue):
         require(isinstance(page["image"], str), "图片路径应为字符串")
         body = photo(page, root)
     elif layout in ("board", "recap"):
-        body = grid(page["rows"], colors, queue, index)
+        body = grid(page["rows"], colors, queue, index, root)
     elif layout == "sequence":
         items = sequence(page["items"], 2, 4, "流程")
-        body = grid([{"cards": items}], colors, queue, index)
+        body = grid([{"cards": items}], colors, queue, index, root)
     notes = text(page["notes"]) if "notes" in page else ""
     source = text(page["source"]) if "source" in page else ""
-    return f'''<section class="{layout}" aria-label="第 {index} 页，共 {total} 页" hidden>
+    chapter = escape(chapters.get(page.get("chapter"), ""))
+    uid = page["id"]
+    if "fallback" in page:
+        body += f'<div class="static-summary">{text(page["fallback"])}</div>'
+    return f'''<section id="slide-{uid}" data-id="{uid}" class="{layout}" data-chapter="{chapter}"
+      data-duration="{page.get('duration', 0)}" data-transition="{page.get('transition', 'auto')}" aria-label="第 {index} 页，共 {total} 页" hidden>
       <header><h1>{title}</h1><p>{lead}</p></header>{body}
       <footer><span>{source}</span><span>{index:02d} / {total:02d}</span></footer>
       <template>{notes}</template></section>'''
 
 
-def build(data, root):
-    fields(data, "title style slides", "colors")
+def build(data, root, audience=None):
+    if audience is None:
+        audience = isinstance(data, dict) and "schemaVersion" in data
+    require(isinstance(data, dict), "演示稿需要对象")
     colors = data.get("colors", {})
     require(isinstance(colors, dict), "colors 应为类别与颜色的映射")
     for label, color in colors.items():
         text(label)
         require(color in PALETTE, f"图表颜色仅支持 {', '.join(PALETTE)}")
     colors = colors.copy()
+    data = normalize(data)
+    chapters = {c["id"]: c["title"] for c in data.get("chapters", [])}
+    if audience:
+        for page in data["slides"]:
+            page.pop("notes", None)
+    theme = components.brand_style(data.get("theme", {}))
     style = data["style"]
-    require(style in ("keynote", "insight"), "style 仅支持 keynote 或 insight")
+    density = data.get("density", "dense" if style == "insight" else "comfortable")
+    motion = data.get("motion", "smooth")
+    view = data.get("navigation", {}).get("view", "slide")
+    duration = data.get("presenter", {}).get("duration", 0)
     slides = sequence(data["slides"], 1, 200, "演示稿")
+    ids = {slide["id"] for slide in slides}
     pages, queue = [], []
     for i, page in enumerate(slides, 1):
         try:
-            pages.append(slide(page, style, root, i, len(slides), colors, queue))
+            pages.append(slide(page, style, root, i, len(slides), colors, queue, chapters))
+            groups = page.get("rows", []) + [{"cards": page.get("items", [])}]
+            for row in groups:
+                for card in row["cards"]:
+                    if card.get("type") == "branch":
+                        for _, target in card["items"]:
+                            require(target in ids, f"分支目标不存在 {target}")
         except (OSError, ValueError) as error:
             raise ValueError(f"第 {i} 页：{error}") from error
     css = (ASSETS / "deck.css").read_text(encoding="utf-8")
+    css += "\n" + (ASSETS / "player.css").read_text(encoding="utf-8")
     script = (ASSETS / "player.js").read_text(encoding="utf-8")
     if any(page.get("layout") == "scene" for page in slides):
         script += "\n" + (ASSETS / "scenes.js").read_text(encoding="utf-8")
+    for module in ("presenter.js", "components.js", "download.js"):
+        script += "\n;\n" + (ASSETS / module).read_text(encoding="utf-8")
     content = render_visuals("".join(pages), queue, css)
     return f'''<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data:">
 <title>{text(data["title"])}</title><style>{css}</style></head>
-<body class="{style}">
+<body class="{style}" data-density="{density}" data-motion="{motion}" data-view="{view}"
+  data-duration="{duration}" style="{escape(theme)}">
 <main>{content}</main>
 <nav aria-label="演示控制">
 <button id="previous" aria-label="后退" data-tip="后退（←）">←</button>
 <span id="position" aria-live="polite"></span>
 <button id="next" aria-label="前进" data-tip="前进（→ 或空格）">→</button>
-<button id="replay" title="重新演示本页（R）">重播</button>
-<button id="motion" title="切换动效（M）">动效</button>
-<button id="notes" title="查看讲稿（N）">讲稿</button>
-<button id="full" title="切换全屏（F）">全屏</button>
+<button id="replay" data-tip="重新演示本页（R）">重播</button>
+<button id="motion" data-tip="切换动效（M）">动效</button>
+<button id="notes" data-tip="查看讲稿（N）">讲稿</button>
+<button id="full" data-tip="切换全屏（F）">全屏</button>
 </nav>
 <dialog aria-label="演示详情"><button id="close" aria-label="关闭" data-tip="关闭（Esc）">×</button><div id="detail"></div></dialog>
 <script>{script}</script></body></html>'''
@@ -313,22 +341,26 @@ def main():
     parser.add_argument("--recommend", metavar="表达目标", help="按表达目标推荐图形")
     parser.add_argument("source", type=Path, nargs="?", help="演示内容 JSON")
     parser.add_argument("output", type=Path, nargs="?", help="新建的 HTML 文件")
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--audience", dest="audience", action="store_true", default=None, help="移除所有讲稿")
+    target.add_argument("--presenter", dest="audience", action="store_false", help="保留讲稿，仅用于可信设备")
     args = parser.parse_args()
     if args.recommend:
-        print(json.dumps({key: value for key, value in INTENTS.items() if key in args.recommend} or INTENTS, ensure_ascii=False))
+        words = re.findall("|".join(sorted(INTENTS, key=len, reverse=True)), args.recommend)
+        print(json.dumps({key: INTENTS[key] for key in words} or INTENTS, ensure_ascii=False))
         return
     if not args.source or not args.output:
         parser.error("请指定演示内容 JSON 和输出文件")
     try:
         require(args.output.suffix.lower() == ".html", "输出扩展名必须为 .html")
         data = json.loads(args.source.read_text(encoding="utf-8"))
-        html = build(data, args.source.resolve().parent)
+        html = build(data, args.source.resolve().parent, args.audience)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("x", encoding="utf-8") as stream:
             stream.write(html)
     except FileExistsError:
         parser.error("输出已存在，请更换文件名")
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, TypeError, KeyError) as error:
         parser.error(str(error))
     print(f'已生成 {args.output}，共 {len(data["slides"])} 页。')
 
