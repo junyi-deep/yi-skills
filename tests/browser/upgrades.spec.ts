@@ -28,6 +28,9 @@ test('组合预览离线运行，搜索可取消，删除需两次独立触发�
       await input.press('ArrowDown')
       await input.press('Enter')
       await expect(input).toHaveValue('推理 · 代码')
+      await expect(input).toHaveAttribute('aria-expanded', 'false')
+      // 关闭的浮层在离场动画结束前仍可能占据旧视口宽度。
+      await expect(page.locator('[role="listbox"]')).toHaveCount(0)
     } else {
       const button = page.locator('button.danger')
       await button.hover()
@@ -43,7 +46,7 @@ test('组合预览离线运行，搜索可取消，删除需两次独立触发�
       await expect(button).toBeFocused()
     }
     await page.setViewportSize({ width: 320, height: 800 })
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   }
   expect(errors).toEqual([])
 })
