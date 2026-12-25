@@ -1,8 +1,8 @@
 :root {
   --yi-canvas: #ffffff;
   --yi-panel: #ffffff;
-  --yi-rail: #f9f9f9;
-  --yi-hover: #eeeeee;
+  --yi-rail: #f7f7f7;
+  --yi-hover: #ededed;
   --yi-ink: #171717;
   --yi-muted: #636363;
   --yi-line: #e6e6e6;
@@ -31,7 +31,7 @@
   --yi-radius-nav: 10px;
   --yi-radius-dialog: 20px;
   --yi-radius-composer: 26px;
-  --yi-radius-compact: 30px;
+  --yi-radius-compact: 26px;
   --yi-radius-bubble: 22px;
   --yi-radius-mode: 12px;
   --yi-motion-search: 140ms;

@@ -1,6 +1,6 @@
 /* 工坊的工作区使用单独一组中性色，示例的主题只影响 iframe。 */
 body:has(.yi-studio) { margin: 0; }
-.yi-studio {
+:root {
   --work-bg: #fff;
   --work-rail: #f6f7f7;
   --work-paper: #f4f5f5;
@@ -18,6 +18,8 @@ body:has(.yi-studio) { margin: 0; }
   --work-lift: 0 1px 2px #12251e0d, 0 3px 8px #12251e05;
   --work-font: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   color-scheme: light;
+}
+.yi-studio {
   box-sizing: border-box;
   background: var(--work-bg);
   color: var(--work-ink);
@@ -27,7 +29,7 @@ body:has(.yi-studio) { margin: 0; }
   font: 400 14px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.yi-studio[data-theme="dark"] {
+:root[data-theme="dark"] {
   --work-bg: #1c1f20;
   --work-rail: #191b1c;
   --work-paper: #131516;
@@ -253,7 +255,7 @@ body:has(.yi-studio) { margin: 0; }
   flex-shrink: 1;
 }
 .yi-studio .yi-style svg:last-of-type { width: 13px; }
-.yi-style select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+
 .yi-style:focus-within { outline: 2px solid var(--work-focus); outline-offset: 1px; }
 
 /* 实际预览和源码 */
@@ -334,12 +336,12 @@ body:has(.yi-studio) { margin: 0; }
 }
 .yi-fallback h2 { font-size: 16px; font-weight: 600; }
 .yi-fallback textarea { width: 100%; display: block; max-height: 50dvh; margin: 14px 0; padding: 8px; font: 13px/1.5 var(--work-font); border: 1px solid var(--work-line); }
-.yi-drawer::backdrop, .yi-fallback::backdrop { background: #040d0a52; }
+
 @media (prefers-reduced-motion: no-preference) {
   .yi-studio :is(button, a, .yi-style, .yi-option) { transition: background-color 130ms, color 130ms; }
   .yi-viewport { transition: max-width 220ms cubic-bezier(.2,.75,.25,1); }
-  .yi-drawer[open] { animation: yi-open-catalog 170ms ease-out; }
-  @keyframes yi-open-catalog { from { transform: translateX(-24px); opacity: 0; } }
+
+
 }
 @media (max-width: 980px) {
   .yi-gallery-title, .yi-actions { padding-inline: 12px; }
@@ -365,7 +367,7 @@ body:has(.yi-studio) { margin: 0; }
   .yi-studio .yi-view .yi-option { padding: 0; }
   .yi-view .yi-option span:not(.yi-selected) { display: none; }
   .yi-studio .yi-style { width: 36px; height: 36px; padding: 0; }
-  .yi-style span, .yi-style svg:last-of-type { display: none; }
+  .yi-style [data-slot="select-value"], .yi-style svg:last-of-type { display: none; }
   .yi-actions .yi-rule { margin: 0 3px; }
   .yi-bench { padding: 0; }
   .yi-viewport, .yi-code { outline: 0; border-radius: 0; }

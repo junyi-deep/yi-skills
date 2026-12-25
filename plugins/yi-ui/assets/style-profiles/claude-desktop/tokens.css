@@ -1,13 +1,15 @@
 :root {
   --yi-canvas: #faf9f5;
   --yi-panel: #ffffff;
-  --yi-rail: #f3f2ed;
+  --yi-rail: #f5f4ef;
   --yi-hover: #eae9e2;
   --yi-ink: #292823;
   --yi-muted: #69675f;
   --yi-line: #e3e1d9;
   --yi-control-border: #87847b;
-  --yi-accent: #ae492c;
+  --yi-accent: #ad492b;
+  --yi-emblem: #d97757;
+  --yi-shadow-input: 0 2px 5px #18151208, 0 5px 22px #18151204;
   --yi-accent-soft: #eae8e1;
   --yi-on-accent: #ffffff;
   --yi-danger: #a02d27;
@@ -27,7 +29,7 @@
   --yi-font-heading: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
   --yi-motion-fast: 120ms;
   --yi-motion-base: 180ms;
-  --yi-motion-ease: cubic-bezier(.2,.75,.25,1);
+  --yi-motion-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
   --yi-radius-nav: 10px;
   --yi-radius-dialog: 20px;
   --yi-radius-composer: 20px;
@@ -50,9 +52,10 @@
   --yi-muted: #bab9b1;
   --yi-line: #444440;
   --yi-control-border: #94948e;
-  --yi-accent: #f4a488;
+  --yi-accent: #d97757;
+  --yi-emblem: #e68c6d;
   --yi-accent-soft: #41413d;
-  --yi-on-accent: #30201a;
+  --yi-on-accent: #201b18;
   --yi-danger: #ffa8a5;
   --yi-danger-soft: #502b29;
   --yi-focus: #f5b399;

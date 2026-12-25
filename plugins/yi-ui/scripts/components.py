@@ -163,7 +163,7 @@ def preview(item, resolved, target, *, recipe=False):
     styles = re.sub("</style", lambda match: "<\\/" + match[0][2:], "\n".join(css), flags=re.I)
     script = (runtime / (resolved["framework"] + ".js")).read_text(encoding="utf-8")
     script = re.sub("</script", lambda match: "<\\/" + match[0][2:], script, flags=re.I)
-    sprite = ASSETS / "style-profiles/claude-desktop/templates/tool-app/icons.svg"
+    sprite = ASSETS / "kit/icons.svg"
     icons = sprite.read_text(encoding="utf-8").replace("<svg ", '<svg width="0" height="0" style="position:absolute" aria-hidden="true" ', 1)
     html = f"""<!doctype html>
 <html lang="zh-CN" data-framework="{resolved['framework']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

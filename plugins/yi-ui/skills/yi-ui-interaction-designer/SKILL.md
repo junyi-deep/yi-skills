@@ -5,6 +5,8 @@ description: 为 yi-ui 项目设计或修复渐进式披露、输入、导航、
 
 # 交互设计
 
+每次新增或编辑 UI 都要按[控件使用规范](../../references/component-policy.md)选择对应组件。禁止在业务层直接使用原生控件，含系统下拉、临时回退和动态内容。交付前用 `check-controls` 检查变动源码，展开弹层复核键盘、触屏和图标提示。
+
 所有控制与反馈均遵循[紧凑布局与渐进式披露](../../references/compact-disclosure.md)。按[场景交互规则](../../references/interaction-rules.md)确定具体行为，先区分直接执行后可撤销、原位二次确认和高风险对话框。
 
 按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`，切换台用 `builtin:cc-switch`。保留项目已确认的例外。

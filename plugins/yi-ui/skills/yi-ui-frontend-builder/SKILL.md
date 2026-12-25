@@ -5,6 +5,8 @@ description: 使用 yi-ui 设计规范创建或改进 React 与 Vue 页面，复
 
 # 前端开发
 
+每次新增或编辑 UI 都要按[控件使用规范](../../references/component-policy.md)选择对应组件。禁止在业务层直接使用原生控件，含系统下拉、临时回退和动态内容。交付前用 `check-controls` 检查变动源码，展开弹层复核键盘、触屏和图标提示。
+
 先做[组件推荐与页面对照](../../references/component-workflow.md)，再写代码。记录模式、五项取值、组件来源与必测状态。按 [Impeccable 阶段](../yi-ui-impeccable-bridge/references/impeccable-integration.md)规划、实测、修复并复验。
 
 新建或改造界面时，落实[紧凑布局与渐进式披露](../../references/compact-disclosure.md)。按[场景交互规则](../../references/interaction-rules.md)核对组件的触发条件、状态变化与失败恢复，在实际页面验证对应行为。

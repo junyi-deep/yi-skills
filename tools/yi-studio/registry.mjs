@@ -4,7 +4,7 @@ import path from 'node:path'
 const homepage = 'https://github.com/junyi-deep/yi-skills'
 const raw = 'https://raw.githubusercontent.com/junyi-deep/yi-skills'
 const defaultProfile = 'claude-desktop'
-const templateRoot = 'style-profiles/claude-desktop/templates/tool-app'
+const templateRoot = 'kit'
 function sprite(source) {
   return source.replace(
     '<svg ',
@@ -12,35 +12,76 @@ function sprite(source) {
   )
 }
 
+// 安装到已有项目后没有预览目录的 HTML 路由。保持浏览器的后退、刷新和深链接行为，
+// 用查询参数切换同一模板内的页面。宿主也可以直接导入 pages/ 下的独立组件。
+function templateEntry(item, ext, pages) {
+  const react = ext === 'tsx'
+  const main = item.entry.split('/')[1]
+  const imports = pages
+    .map((page, i) => `import Page${i} from "./pages/${page}/index${react ? '' : '.vue'}"`)
+    .join('\n')
+  const shared = `${imports}
+import { ensureTips } from "../kit/tooltip.js"
+import "./style.css"
+const pages = { ${pages.map((page, i) => JSON.stringify(page) + ': Page' + i).join(', ')} }
+function currentPage() {
+  const value = new URLSearchParams(window.location.search).get('yi-page')
+  return value && Object.hasOwn(pages, value) ? value as keyof typeof pages : "${main}"
+}`
+  const scope = `data-yi-style="${item.profile}"`
+  return react
+    ? `'use client'
+import { useEffect, useState } from "react"
+${shared}
+export default function YiPage() {
+  const [page, setPage] = useState<keyof typeof pages>("${main}")
+  useEffect(() => { ensureTips(); setPage(currentPage()) }, [])
+  const Current = pages[page]
+  return <div className="yi-app" ${scope}><Current /></div>
+}
+`
+    : `<script setup lang="ts">
+import { onMounted, ref } from "vue"
+${shared}
+const page = ref<keyof typeof pages>("${main}")
+onMounted(() => { ensureTips(); page.value = currentPage() })
+</script>
+<template><div class="yi-app" ${scope}><component :is="pages[page]" /></div></template>
+`
+}
+
+function templateStyles(item, get) {
+  const root = `:root:has(.yi-app[data-yi-style="${item.profile}"])`
+  const tokens = get('style-profiles/' + item.profile + '/tokens.css').replaceAll(':root', root)
+  // 将预览主题映射至 shadcn 的语义变量，弹层挂载到 body 时也能取得相同颜色。
+  const roles = [
+    ...get('kit/theme.css').matchAll(/--color-([a-z-]+): (var\(--yi-[a-z-]+\));/g),
+  ].map(([, name, value]) => '  --' + name + ': ' + value + ';')
+  return tokens + '\n' + root + ' {\n' + roles.join('\n') + '\n}\n'
+}
+
 // 页面组合和模板入口同时用于源码面板与 CLI 安装。把模板里的相对图标变成内联图标，
 // 使用方不需要约定 public 目录。共用文件始终写到同一目标，便于 CLI 检测本地修改。
 function compose(item, ext) {
   const react = ext === 'tsx'
-  const template = item.type === 'template'
-  const children = template
-    ? ['./' + item.entry.replace(/\.html$/, react ? '' : '.vue')]
-    : item.components.map((name) => '../' + name + '/index' + (react ? '' : '.vue'))
+  const children = item.components.map((name) => '../' + name + '/index' + (react ? '' : '.vue'))
   const imports = children.map((child, i) => 'import Part' + i + ' from "' + child + '"').join('\n')
   const parts = children.map((_, i) => '<Part' + i + ' />').join('\n')
-  const inside = template
-    ? parts
-    : '<main><header><h1>' +
-      item.name +
-      '</h1></header><div ' +
-      (react ? 'className' : 'class') +
-      '="gallery">' +
-      parts +
-      '</div></main>'
-  const cls = template ? (item.id === 'cc-switch' ? 'yi-app' : 'yi-template') : 'yi-recipe ' + item.id
+  const inside =
+    '<main><header><h1>' +
+    item.name +
+    '</h1></header><div ' +
+    (react ? 'className' : 'class') +
+    '="gallery">' +
+    parts +
+    '</div></main>'
+  const cls = 'yi-recipe ' + item.id
   let scripts = imports + '\nimport { ensureTips } from "../kit/tooltip.js"\nimport "./style.css"'
-  let setup = 'ensureTips'
-  if (!template) {
-    scripts += '\nimport { mountGallery } from "../kit/gallery.js"'
-    setup =
-      "() => { ensureTips(); const recipe = document.querySelector('.yi-recipe." +
-      item.id +
-      "'); if (recipe instanceof HTMLElement) mountGallery(recipe) }"
-  }
+  scripts += '\nimport { mountGallery } from "../kit/gallery.js"'
+  const setup =
+    "() => { ensureTips(); const recipe = document.querySelector('.yi-recipe." +
+    item.id +
+    "'); if (recipe instanceof HTMLElement) mountGallery(recipe) }"
   return react
     ? `'use client'
 import { useEffect } from "react"
@@ -77,6 +118,10 @@ function addItem(item, { stack, ext, root, get, versions }) {
   let source
   if (isTemplate) {
     const dir = item.dir
+    const pages = fs
+      .readdirSync(root + '/' + dir + '/pages')
+      .filter((name) => fs.existsSync(root + '/' + dir + '/pages/' + name + '/index.' + ext))
+      .sort()
     const paths = fs.readdirSync(root + '/' + dir, { recursive: true }).sort()
     for (const local of paths) {
       if (
@@ -86,22 +131,31 @@ function addItem(item, { stack, ext, root, get, versions }) {
         !local.endsWith('.css')
       )
         continue
-      let code = get(dir + '/' + local).replaceAll('../../../../../../kit/', '../../../kit/')
-      add(item.id + '/' + local, code)
+      const code = get(dir + '/' + local).replaceAll(
+        /(?:\.\.\/)+kit\//g,
+        path.relative(path.dirname(item.id + '/' + local), 'kit') + '/',
+      )
+      const linked = code
+        .replace(/href="\.\.\/([a-z-]+)\/"/g, (link, name) =>
+          pages.includes(name) ? 'href="?yi-page=' + name + '"' : link,
+        )
+        .replaceAll("'../' + id + '/'", "'?yi-page=' + id")
+        .replaceAll('../../../tool-app/pages/workspace/', '/workspace/')
+      add(item.id + '/' + local, linked)
     }
-    const css = [
-      get('style-profiles/' + item.profile + '/tokens.css'),
-      get('kit/tooltip.css'),
-      get('kit/controls.css'),
-    ]
+    const css = [templateStyles(item, get), get('kit/tooltip.css'), get('kit/controls.css')]
     const page = dir + '/' + item.entry
     for (const [, file] of get(page).matchAll(/href="([^"]+\.css)"/g)) {
-      if (!file.endsWith('tokens.css') && !file.endsWith('theme.css'))
+      if (
+        !file.endsWith('tokens.css') &&
+        !file.endsWith('theme.css') &&
+        !file.endsWith('icon-tooltip/index.css')
+      )
         css.push(get(path.join(path.dirname(page), file)))
     }
     add(item.id + '/style.css', css.join('\n'))
     source = get(page.replace(/html$/, ext))
-    add(item.id + '/index.' + ext, compose(item, ext))
+    add(item.id + '/index.' + ext, templateEntry(item, ext, pages))
   } else {
     for (const name of item.components ?? [item.id]) {
       const from = 'patterns/components/' + name + '/'
@@ -111,7 +165,15 @@ function addItem(item, { stack, ext, root, get, versions }) {
         .replace('import { ensureTips }', "import '../kit/patterns.css'\nimport { ensureTips }")
       add(name + '/index.' + ext, content)
       if (fs.existsSync(root + '/' + from + 'controller.js'))
-        add(name + '/controller.js', get(from + 'controller.js').replaceAll('../../../kit/', '../kit/'))
+        add(
+          name + '/controller.js',
+          get(from + 'controller.js').replaceAll('../../../kit/', '../kit/'),
+        )
+      for (const extra of fs.readdirSync(root + '/' + from).sort()) {
+        if (extra === 'controller.js' || extra === 'index.' + ext || !extra.match(/\.(ts|js|css)$/))
+          continue
+        add(name + '/' + extra, get(from + extra).replaceAll('../../../kit/', '../kit/'))
+      }
       source = content
     }
     const css = get('patterns/gallery.css').replaceAll(/\bbody\b/g, ':scope')
@@ -140,8 +202,14 @@ function addItem(item, { stack, ext, root, get, versions }) {
   add('kit/tooltip.js', get('kit/tooltip.js'))
   add('kit/sprite.js', get('kit/sprite.js'))
   const dependencies = [(stack === 'react' ? 'motion' : 'motion-v') + '@' + versions[stack].motion]
-  if (item.id === 'cc-switch')
-    dependencies.push((stack === 'react' ? 'lucide-react' : '@lucide/vue') + '@' + versions[stack].icons)
+  if (
+    files.some(({ content }) =>
+      content.includes(stack === 'react' ? 'lucide-react' : '@lucide/vue'),
+    )
+  )
+    dependencies.push(
+      (stack === 'react' ? 'lucide-react' : '@lucide/vue') + '@' + versions[stack].icons,
+    )
   if (deps.size) dependencies.push('class-variance-authority')
   if (stack === 'react' && deps.size) dependencies.push('@base-ui/react')
   return { source, files, dependencies, registryDependencies: [...deps].sort() }
@@ -183,7 +251,8 @@ ${sprite(get(templateRoot + '/icons.svg'))}
 export function publish(options) {
   const { stack, versions, version, catalog, emit, profiles, get } = options
   const base = 'registry/' + stack + '/'
-  const schema = stack === 'react' ? 'https://ui.shadcn.com/schema/' : 'https://shadcn-vue.com/schema/'
+  const schema =
+    stack === 'react' ? 'https://ui.shadcn.com/schema/' : 'https://shadcn-vue.com/schema/'
   const cli = stack === 'react' ? 'shadcn' : 'shadcn-vue'
   const items = []
   for (const item of catalog) {

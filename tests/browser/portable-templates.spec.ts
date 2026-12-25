@@ -1,10 +1,12 @@
 import { execFileSync } from 'node:child_process'
+import { realpathSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { test, expect } from '@playwright/test'
 
 test('导出、派生、项目副本和单页沉淀可在离线目录预览两种框架', async ({ page }, info) => {
-  const folder = info.outputPath('独立副本')
+  const output = info.outputPath('独立副本')
+  const folder = join(realpathSync(resolve(output, '..')), '独立副本')
   const run = (...args: string[]) =>
     execFileSync('python3', ['plugins/yi-ui/scripts/yi_ui.py', '--project', folder, ...args], {
       encoding: 'utf8',

@@ -1,15 +1,41 @@
 /* 在高密度模板中，控制尺寸由各自的风格档案决定。 */
-.yi-page { min-height: 100%; }
-:where(.yi-template, .yi-page, .gallery) :where([data-slot=button],[data-slot=input],[data-slot=textarea],[data-slot=badge]) {
-  min-height: 0; width: auto; height: auto; box-shadow: none; white-space: normal;
-  border: 0; padding: 0; border-radius: 0; background: transparent; color: inherit;
+.yi-page {
+  min-height: 100%;
 }
-:where(.yi-template, .yi-page, .gallery) :where([data-slot=button]) { display: inline-block; }
-:where(.yi-template, .yi-page, .gallery) :where([data-slot=input],[data-slot=textarea]) { display: inline-block; }
-:where(.yi-template, .yi-app, .gallery, .yi-studio) :disabled[data-slot] { pointer-events: auto; }
-:where(.yi-template, .yi-app, .gallery, .yi-studio) [hidden] { display:none !important; }
-.yi-app { margin: 0; background: var(--yi-canvas); color:var(--yi-ink); font-family:var(--yi-font-body); }
-.yi-app button:not(:disabled) { cursor: pointer; }
+:where(.yi-app, .gallery, .yi-studio) :disabled[data-slot] {
+  pointer-events: auto;
+}
+:where(.yi-app, .gallery, .yi-studio) [hidden] {
+  display: none !important;
+}
+.yi-app {
+  margin: 0;
+  background: var(--yi-canvas);
+  color: var(--yi-ink);
+  font-family: var(--yi-font-body);
+}
+:where(.yi-app, [data-base-ui-portal], [data-reka-popper-content-wrapper]) button:not(:disabled) {
+  cursor: pointer;
+}
 @media (prefers-reduced-motion: reduce) {
-  :where(.yi-template,.yi-app,.gallery,.yi-studio) * { transition-duration: 0s !important; animation: none !important; }
+  :where(.yi-app, .gallery, .yi-studio) * {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+
+/* Portal 挂载到 body，减弱动效及焦点规则必须覆盖浮层。 */
+:root[data-motion='reduce'] :is([data-slot], .yi-app *),
+:root[data-motion='reduce'] [data-slot] * {
+  transition-duration: 0s !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot], [data-slot] *) {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+[data-slot]:disabled[data-tip] {
+  pointer-events: auto;
 }

@@ -1,22 +1,30 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { motion, useReducedMotion } from 'motion-v'
 import { ensureTips } from '../../../kit/tooltip.js'
-import { mount } from './controller.js'
 import { CardTitle } from '@/components/ui/card'
+import { Progress } from '@/components/ui/progress'
 import { Button } from '@/components/ui/button'
+
 const reduce = useReducedMotion()
-const root = ref()
-let cleanup: void | (() => void)
-onMounted(() => {
-  ensureTips()
-  cleanup = mount(root.value.$el)
+onMounted(ensureTips)
+
+const count = ref(0)
+const running = ref(false)
+function toggle() {
+  if (count.value === 8) count.value = 0
+  running.value = !running.value
+}
+watch([running, count], ([active], _, cleanup) => {
+  if (!active) return
+  const timer = window.setTimeout(() => {
+    if (++count.value === 8) running.value = false
+  }, 500)
+  cleanup(() => clearTimeout(timer))
 })
-onBeforeUnmount(() => cleanup?.())
 </script>
 <template>
   <motion.section
-    ref="root"
     class="min-w-0 text-card-foreground"
     data-component="progress"
     :initial="reduce ? false : { opacity: 0, y: 3 }"
@@ -24,10 +32,12 @@ onBeforeUnmount(() => cleanup?.())
     :transition="{ duration: 0.16 }"
   >
     <CardTitle><h2>任务进度</h2></CardTitle>
-    <progress max="8" value="0" aria-label="处理进度" />
+    <Progress :model-value="(count / 8) * 100" aria-label="处理进度" />
     <div class="row">
-      <output>已完成 0/8</output>
-      <Button type="button" variant="ghost">开始</Button>
+      <output>已完成 {{ count }}/8</output>
+      <Button variant="outline" @click="toggle">
+        {{ running ? '暂停' : count === 8 ? '重新开始' : count ? '继续' : '开始' }}
+      </Button>
     </div>
   </motion.section>
 </template>

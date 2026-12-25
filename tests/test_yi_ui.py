@@ -33,6 +33,31 @@ class StyleWorkflow(unittest.TestCase):
         except json.JSONDecodeError:
             return result.stdout.strip()
 
+    def test_control_source_audit_and_capture(self):
+        base = self.project / "src"
+        base.mkdir(parents=True)
+        (base / "bad.tsx").write_text(
+            "export const Settings = () => <><select><option>全部</option></select>\n"
+            "<Input type='date'/><div role='button'/><NativeSelect/></>")
+        (base / "bad.vue").write_text("""<template><component :is="'input'"/><dialog /></template>""")
+        (base / "dynamic.ts").write_text("""document.createElement("button"); window.confirm('删除？'); prompt('名称')""")
+        result = subprocess.run([sys.executable, str(SCRIPT), "--project", str(self.project), "check-controls", "src"],
+                                capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["files"], 3)
+        self.assertEqual({item["control"] for item in data["issues"]},
+                         {"select", "option", "date", "button", "NativeSelect", "dialog", "input", "confirm", "prompt"})
+        self.assertIn(2, [issue["line"] for issue in data["issues"]])
+        self.cli("template", "capture", "component", "bad", base,
+                 "--profile", "builtin:chatgpt", "--template", "conversation", fail="业务层禁止")
+        good = base / "good.tsx"
+        good.write_text("""// <select> 是反例
+const sample = createElement(Text, "button")
+export const Filter = () => <Select><SelectTrigger/><SelectContent/></Select>""")
+        self.assertEqual(self.cli("check-controls", "src/good.tsx"), {"files": 1, "issues": []})
+        self.cli("check-controls", "src/missing.vue", fail="检查路径不存在")
+
     def test_component_recommendations_and_previews(self):
         self.project.mkdir()
         (self.project / "components.json").write_text("{}")
@@ -131,7 +156,7 @@ class StyleWorkflow(unittest.TestCase):
     def test_empty_project_receives_the_versioned_tokens_and_component_directory(self):
         result = self.cli("project", "init")
         self.assertIn("src/styles/tokens.css", result["created"])
-        self.assertEqual(result["profile"]["version"], "1.4.0")
+        self.assertEqual(result["profile"]["version"], "2.0.0")
         design = (self.project / "DESIGN.md").read_text()
         self.assertIn("## 紧凑布局与渐进式披露", design)
         self.assertIn("简单二次确认在原位完成", design)
@@ -176,7 +201,7 @@ class StyleWorkflow(unittest.TestCase):
         shutil.copyfile(legacy / "tokens.css", css)
         self.cli("project", "validate", fail="project sync")
         self.assertEqual(len(self.cli("project", "sync")["updated"]), 2)
-        self.assertIn("builtin:chatgpt@1.4.0", doc.read_text())
+        self.assertIn("builtin:chatgpt@2.0.0", doc.read_text())
         self.assertIn("## 按场景应用交互规则", doc.read_text())
         self.assertIn("--yi-accent: #171717;", css.read_text())
         custom = css.read_text().replace("--yi-accent: #f5f5f5;", "--yi-accent: #83dcca;")
@@ -213,7 +238,7 @@ class StyleWorkflow(unittest.TestCase):
         self.assertIn("status", {Path(component).name for component in chatgpt["components"]})
         self.assertEqual({Path(page).name for page in chatgpt["pages"]}, {"workspace", "focus", "settings"})
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [])
-        templates = self.project / ".yi-ui/styles/chatgpt/1.4.0/templates"
+        templates = self.project / ".yi-ui/styles/chatgpt/2.0.0/templates"
         shutil.rmtree(templates / "_yi-ui")
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [str((templates / "_yi-ui").resolve())])
         self.assertTrue((templates / "_yi-ui/runtime/load.js").is_file())
@@ -242,8 +267,14 @@ class StyleWorkflow(unittest.TestCase):
         self.cli("style", "vendor", "personal:compact")
         templates = self.cli("template", "list", "--profile", "project:compact")
         self.assertEqual([item["id"] for item in templates], ["conversation"])
-        self.assertEqual(templates[0]["profile"], "chatgpt@1.4.0")
+        self.assertEqual(templates[0]["profile"], "chatgpt@2.0.0")
         self.assertTrue((Path(templates[0]["path"]).parent / "_yi-ui/runtime/vue.js").is_file())
+
+        frozen = self.root / "frozen"
+        self.cli("style", "export", "builtin:chatgpt@1.4.0", "--into", frozen)
+        self.assertTrue((frozen / "templates/_yi-ui/runtime/react.js").is_file())
+        self.assertIn("../../../_yi-ui/runtime/load.js",
+                      (frozen / "templates/conversation/pages/workspace/index.html").read_text())
 
         archived = self.root / "archive"
         self.cli("style", "export", "builtin:chatgpt@1.3.1", "--into", archived)

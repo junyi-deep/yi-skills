@@ -17,6 +17,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from yaml.constructor import ConstructorError
 from project_style import DESIGN, TOKENS, design_block, inspect_project, token_text
 from template_library import capture_template_piece, inherited_preview, portable_templates, template_catalog
+from control_audit import check_controls
 from components import check_page, preview_link, run_components, run_registry
 from project import framework_flags, read_package, resolve_framework
 
@@ -570,6 +571,8 @@ def run(args):
                       getattr(args, "framework", None), getattr(args, "framework_version", None))
     if args.command == "doctor":
         return doctor(library)
+    if args.command == "check-controls":
+        return check_controls(library.project / item for item in args.paths)
     if args.command == "check":
         return check_page(args, library)
     if args.command in ("component", "recipe"):
@@ -619,6 +622,8 @@ def parser():
             sub.add_argument("--profile")
             if action == "preview":
                 sub.add_argument("--out", help="新建的预览 HTML 路径")
+    controls = commands.add_parser("check-controls", help="检查业务组件源码中的原生控件及替代组件")
+    controls.add_argument("paths", nargs="+", help="相对于项目目录的业务源码文件或目录")
     check = commands.add_parser("check", help="用 Chromium 验证真实页面")
     check.add_argument("target", help="本地页面路径或开发地址")
     check.add_argument("--shots", help="截图目录")
@@ -676,7 +681,7 @@ def main():
         args = parser().parse_args()
         result = run(args)
         print(result if isinstance(result, str) else json_text(result).rstrip())
-        if args.command == "check" and result["issues"]:
+        if args.command in ("check", "check-controls") and result["issues"]:
             sys.exit(1)
     except (OSError, ValueError, yaml.YAMLError) as error:
         sys.exit(str(error))

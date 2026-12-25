@@ -1,5 +1,7 @@
 # 模板工作流
 
+每次新增或编辑 UI 都要按[控件使用规范](../references/component-policy.md)选择对应组件。禁止在业务层直接使用原生控件，含系统下拉、临时回退和动态内容。交付前用 `check-controls` 检查变动源码，展开弹层复核键盘、触屏和图标提示。
+
 选择、改造或沉淀前，按[紧凑布局与渐进式披露](compact-disclosure.md)，交接时记录默认可见的主任务、披露入口、风险提示和静态替代。
 
 一个风格档案可包含多个模板。模板的 `template.json` 记录名称、简介和相对入口，`pages/<页面>` 与 `components/<组件>` 分别存实现与说明。运行时可以从页面引用相邻组件，也可以用同一个页面的资源组装多个布局。内置页面与组件提供 `index.tsx` 和 `index.vue` 源码。复用时选择与项目一致的入口，沿用[组件架构](component-architecture.md)中的主题、图标气泡、Motion 和依赖约定。
@@ -29,7 +31,7 @@ python scripts/yi_ui.py --project ~/workspace/my-app style vendor builtin:chatgp
 - 导出副本直接打开 `switch-demo/templates/switchboard/pages/workspace/index.html`。React 默认加载，Vue 在地址末尾加 `?framework=vue`。移动时保留完整目录，`templates/_yi-ui/` 存放两端运行时、主题、图标和提示层源码。
 - 派生草稿通过 `compact-draft/preview/templates/tool-app/pages/workspace/index.html` 预览父模板。预览会加载草稿中的 `tokens.css`。保存个人风格时保留 `extends` 继承关系，预览副本不会覆盖父模板。导出派生档案时同样附带父模板预览。
 - 随项目分发用 `style vendor` 复制档案及整条父档案链。用 `template list --profile project:chatgpt --framework vue` 核对副本的入口。断网验证跨页、主题、按键和图标气泡，确保不会回到插件安装目录。
-- 上述离线预览适用于织语和拾页 1.4.0、切换台 1.0.0。历史版本保留原始模板。离线预览使用构建时打包的实现，若修改 TSX 或 Vue 源码，请在目标项目中重新构建和验证。
+- 上述离线预览适用于织语和拾页 2.0.0、切换台 1.0.0。历史版本保留原始模板。离线预览使用构建时打包的实现，若修改 TSX 或 Vue 源码，请在目标项目中重新构建和验证。
 
 ## 保存页面和组件
 

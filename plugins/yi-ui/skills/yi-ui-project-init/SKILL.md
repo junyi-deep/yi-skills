@@ -5,6 +5,8 @@ description: 为新项目建立 yi-ui 产品上下文及设计系统，或为已
 
 # 初始化项目
 
+每次新增或编辑 UI 都要按[控件使用规范](../../references/component-policy.md)选择对应组件。禁止在业务层直接使用原生控件，含系统下拉、临时回退和动态内容。交付前用 `check-controls` 检查变动源码，展开弹层复核键盘、触屏和图标提示。
+
 确认首个任务后按[页面组合](../../references/component-workflow.md)选模式和五项取值，查看参照截图，将组件来源、关键状态和验收条件记入 DESIGN.md 的手写区。
 
 在首个任务中落实[紧凑布局与渐进式披露](../../references/compact-disclosure.md)，按首版功能从[场景交互规则](../../references/interaction-rules.md)选取验收场景。

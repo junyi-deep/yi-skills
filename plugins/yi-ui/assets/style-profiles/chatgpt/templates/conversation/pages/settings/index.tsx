@@ -1,185 +1,120 @@
 'use client'
-import { useEffect } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
-import Status from '../../components/status/index'
+import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
+import { ArrowLeft, SunMoon, Sparkles, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { mount } from './settings.js'
-import { ensureTips } from '../../components/icon-tooltip/controller.js'
-export default function ConversationSettings() {
-  const reduce = useReducedMotion()
-  useEffect(() => {
-    ensureTips()
-    return mount()
-  }, [])
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { Separator } from '@/components/ui/separator'
+import IconTooltip from '../../components/icon-tooltip/index'
+import ChoiceMenu from '../../components/choice-menu/index'
+import Status from '../../components/status/index'
+import { idle, clearHistory } from '../../workspace'
+import {
+  appearance,
+  observeAppearance,
+  curve,
+  iconButton,
+  saveAppearance,
+  themes,
+  motions,
+} from '../../appearance'
+export default function Settings() {
+  const [prefs, update] = useState(appearance)
+  const [feedback, notify] = useState(idle),
+    [confirm, ask] = useState(false)
+  useEffect(() => observeAppearance(update), [])
+  function set(key: 'theme' | 'motion', value: string) {
+    if (!saveAppearance({ ...prefs, [key]: value })) {
+      notify({ kind: 'error', text: '当前浏览器无法保存设置，已保留原设置' })
+      return
+    }
+    window.dispatchEvent(new Event('yi-appearance'))
+    notify({ kind: 'success', text: '设置已保存' })
+  }
+  function clear() {
+    ask(false)
+    notify(
+      clearHistory()
+        ? { kind: 'success', text: '本地历史已清除' }
+        : { kind: 'error', text: '无法清除本地历史，请重试' },
+    )
+  }
   return (
-    <motion.div
-      className="yi-page"
-      initial={reduce ? false : { opacity: 0.6 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.15 }}
-    >
-      <header className="page-top">
-        <a href="../workspace/">
-          <svg className="icon" aria-hidden="true">
-            <use href="#yi-icon-back" />
-          </svg>
-          返回工作台
-        </a>
-        <span className="muted">织语</span>
-      </header>
-      <main className="content settings">
-        <div className="settings-heading">
-          <h1>工作台设置</h1>
-          <Status id="status" />
+    <main className="yi-conversation min-h-dvh bg-background px-4 py-3 text-sm">
+      <IconTooltip />
+      <a href="../workspace/" aria-label="返回工作台" data-tip="返回工作台" className={iconButton}>
+        <ArrowLeft className="size-4" aria-hidden />
+      </a>
+      <motion.section
+        className="mx-auto mt-[9vh] max-w-[610px]"
+        initial={prefs.reduce ? false : { y: 6, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={curve(prefs.reduce, 0.22)}
+      >
+        <div className="mb-7 flex items-center justify-between gap-3">
+          <h1 className="shrink-0 text-[24px] font-semibold tracking-tight">工作台设置</h1>
+          <Status state={feedback} reduce={prefs.reduce} />
         </div>
-        <fieldset>
-          <legend>显示</legend>
-          <div className="row">
-            <span id="theme-label">
-              <svg className="icon" aria-hidden="true">
-                <use href="#yi-icon-moon" />
-              </svg>
-              颜色主题
-            </span>
-            <Button
-              id="theme"
-              className="choice"
-              aria-labelledby="theme-label theme-value"
-              popoverTarget="theme-menu"
-              data-tip="更改颜色主题"
-              type="button"
-              variant="ghost"
-            >
-              <span id="theme-value" />
-              <svg className="icon" aria-hidden="true">
-                <use href="#yi-icon-down" />
-              </svg>
-            </Button>
-            <div id="theme-menu" role="menu" aria-labelledby="theme-label" popover="auto">
-              <Button
-                type="button"
-                role="menuitemradio"
-                data-value="system"
-                aria-checked="false"
-                variant="ghost"
-              >
-                <svg className="icon" aria-hidden="true">
-                  <use href="#yi-icon-system" />
-                </svg>
-                跟随系统
-                <svg className="icon" aria-hidden="true">
-                  <use href="#yi-icon-check" />
-                </svg>
+        <h2 className="mb-1 text-[13px] text-muted-foreground">外观</h2>
+        <div className="flex min-h-14 items-center gap-2">
+          <SunMoon className="size-4" aria-hidden />
+          <span className="mr-auto">颜色主题</span>
+          <ChoiceMenu
+            name="颜色主题"
+            id="theme"
+            items={themes}
+            value={prefs.theme}
+            change={(v) => set('theme', v)}
+            reduce={prefs.reduce}
+          />
+        </div>
+        <Separator />
+        <div className="flex min-h-14 items-center gap-2">
+          <Sparkles className="size-4" aria-hidden />
+          <span className="mr-auto">动效</span>
+          <ChoiceMenu
+            name="动效"
+            id="motion"
+            items={motions}
+            value={prefs.motion}
+            change={(v) => set('motion', v)}
+            reduce={prefs.reduce}
+          />
+        </div>
+        <h2 className="mt-8 mb-3 text-[13px] text-muted-foreground">数据控制</h2>
+        <div className="flex items-center justify-between gap-2">
+          <span>删除此浏览器中的所有任务及消息</span>
+          <Button
+            variant="outline"
+            className="rounded-full text-destructive hover:bg-destructive/10 hover:text-destructive"
+            data-tip="清除本地历史"
+            onClick={() => ask(true)}
+          >
+            <Trash2 aria-hidden />
+            清除历史
+          </Button>
+        </div>
+        <Dialog open={confirm} onOpenChange={ask}>
+          <DialogContent
+            className="rounded-[var(--yi-radius-dialog)] p-5 sm:max-w-[410px]"
+            showCloseButton={false}
+          >
+            <DialogTitle>清除本地演示历史？</DialogTitle>
+            <DialogDescription>当前浏览器中的任务和消息将永久删除。此操作无法撤销。</DialogDescription>
+            <div className="flex justify-end gap-2">
+              <Button autoFocus variant="outline" className="rounded-full" onClick={() => ask(false)}>
+                取消
               </Button>
               <Button
-                type="button"
-                role="menuitemradio"
-                data-value="light"
-                aria-checked="false"
-                variant="ghost"
+                className="rounded-full bg-destructive text-[var(--yi-canvas)] hover:bg-destructive/85"
+                onClick={clear}
               >
-                <svg className="icon" aria-hidden="true">
-                  <use href="#yi-icon-sun" />
-                </svg>
-                浅色
-                <svg className="icon" aria-hidden="true">
-                  <use href="#yi-icon-check" />
-                </svg>
-              </Button>
-              <Button
-                type="button"
-                role="menuitemradio"
-                data-value="dark"
-                aria-checked="false"
-                variant="ghost"
-              >
-                <svg className="icon" aria-hidden="true">
-                  <use href="#yi-icon-moon" />
-                </svg>
-                深色
-                <svg className="icon" aria-hidden="true">
-                  <use href="#yi-icon-check" />
-                </svg>
+                确认清除
               </Button>
             </div>
-          </div>
-          <div className="row">
-            <span id="motion-label">
-              <svg className="icon" aria-hidden="true">
-                <use href="#yi-icon-motion" />
-              </svg>
-              动效
-            </span>
-            <Button
-              id="motion"
-              className="choice"
-              aria-labelledby="motion-label motion-value"
-              popoverTarget="motion-menu"
-              data-tip="更改动效偏好"
-              type="button"
-              variant="ghost"
-            >
-              <span id="motion-value" />
-              <svg className="icon" aria-hidden="true">
-                <use href="#yi-icon-down" />
-              </svg>
-            </Button>
-            <div id="motion-menu" role="menu" aria-labelledby="motion-label" popover="auto">
-              <Button
-                type="button"
-                role="menuitemradio"
-                data-value="system"
-                aria-checked="false"
-                variant="ghost"
-              >
-                <svg className="icon" aria-hidden="true">
-                  <use href="#yi-icon-motion" />
-                </svg>
-                跟随系统
-                <svg className="icon" aria-hidden="true">
-                  <use href="#yi-icon-check" />
-                </svg>
-              </Button>
-              <Button
-                type="button"
-                role="menuitemradio"
-                data-value="reduce"
-                aria-checked="false"
-                variant="ghost"
-              >
-                <svg className="icon" aria-hidden="true">
-                  <use href="#yi-icon-layers" />
-                </svg>
-                减少动效
-                <svg className="icon" aria-hidden="true">
-                  <use href="#yi-icon-check" />
-                </svg>
-              </Button>
-            </div>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>本地数据</legend>
-          <div className="row">
-            <span>清除后将失去本浏览器的任务和消息。</span>
-            <Button type="button" className="quiet bordered" id="clear" variant="ghost">
-              清除历史
-            </Button>
-          </div>
-        </fieldset>
-      </main>
-      <dialog id="confirm" aria-labelledby="confirm-title">
-        <h2 id="confirm-title">清除本地演示历史？</h2>
-        <p className="muted">当前浏览器中的演示任务及消息将被清除。</p>
-        <form method="dialog">
-          <Button className="quiet" value="cancel" autoFocus type="submit" variant="ghost">
-            取消
-          </Button>
-          <Button className="quiet bordered" value="clear" type="submit" variant="ghost">
-            确认清除
-          </Button>
-        </form>
-      </dialog>
-    </motion.div>
+          </DialogContent>
+        </Dialog>
+      </motion.section>
+    </main>
   )
 }

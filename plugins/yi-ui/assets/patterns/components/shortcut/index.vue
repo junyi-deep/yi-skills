@@ -3,6 +3,7 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { motion, useReducedMotion } from 'motion-v'
 import { ensureTips } from '../../../kit/tooltip.js'
 import { mount } from './controller.js'
+import { Label } from '@/components/ui/label'
 import { CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 const reduce = useReducedMotion()
@@ -24,9 +25,9 @@ onBeforeUnmount(() => cleanup?.())
     :transition="{ duration: 0.16 }"
   >
     <CardTitle><h2>快捷键录入</h2></CardTitle>
-    <label>
+    <Label>
       搜索快捷键
       <Input readonly="" default-value="Ctrl + K" />
-    </label>
+    </Label>
   </motion.section>
 </template>

@@ -38,4 +38,5 @@ export function mount(root) {
     input.value = ''
     input.focus()
   }
+  return () => URL.revokeObjectURL(image.src)
 }

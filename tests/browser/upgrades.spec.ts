@@ -50,7 +50,7 @@ test('组合预览离线运行，搜索可取消，删除需两次独立触发�
 
 test('页面检查会拒绝缺少预期组件、只有 title 的图标与窄屏溢出', () => {
   const target = test.info().outputPath('broken.html')
-  writeFileSync(target, '<div style="width:500px"><button title="查看"><svg></svg></button></div>')
+  writeFileSync(target, '<div style="width:500px"><button title="查看"><svg></svg></button><select><option>系统菜单</option></select></div>')
   const result = spawnSync(
     'python3',
     [ui, '--project', test.info().outputDir, 'check', target, '--expect', 'main'],
@@ -58,7 +58,7 @@ test('页面检查会拒绝缺少预期组件、只有 title 的图标与窄屏�
   )
   expect(result.status, result.stderr).toBe(1)
   expect(JSON.parse(result.stdout).views).toHaveLength(5)
-  for (const problem of ['页面横向溢出', '未找到预期组件', '无法通过悬停或键盘读取气泡'])
+  for (const problem of ['发现原生控件或未识别的组件 select', '页面横向溢出', '未找到预期组件', '无法通过悬停或键盘读取气泡'])
     expect(result.stdout).toContain(problem)
 })
 

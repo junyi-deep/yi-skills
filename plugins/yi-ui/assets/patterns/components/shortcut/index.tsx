@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ensureTips } from '../../../kit/tooltip.js'
 import { mount } from './controller.js'
+import { Label } from '@/components/ui/label'
 import { CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 export default function ShortcutPattern() {
@@ -24,9 +25,9 @@ export default function ShortcutPattern() {
       <CardTitle>
         <h2>快捷键录入</h2>
       </CardTitle>
-      <label>
+      <Label>
         搜索快捷键 <Input readOnly defaultValue="Ctrl + K" />
-      </label>
+      </Label>
     </motion.section>
   )
 }

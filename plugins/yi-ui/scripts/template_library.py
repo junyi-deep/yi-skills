@@ -8,6 +8,8 @@ import re
 import shutil
 import tempfile
 
+from control_audit import require_controls
+
 IDENTIFIER = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 SKIP_DIRS = {"node_modules", "__pycache__"}
 COLLECTIONS = {"page": "pages", "component": "components"}
@@ -51,7 +53,7 @@ def portable_templates(directory):
     files = {path.relative_to(directory).as_posix(): path.read_bytes() for path in template_files(root)}
     if directory.parent == PROFILES:
         for key, body in files.items():
-            if key.endswith(("/index.html", "/controller.js")):
+            if key.endswith(("/index.html", ".js", ".ts", ".tsx", ".vue")):
                 for folder in (b"runtime/", b"kit/"):
                     body = body.replace(b"../../../../../../" + folder, b"../../../_yi-ui/" + folder)
                 files[key] = body
@@ -212,6 +214,8 @@ def capture_template_piece(library, reference, template, kind, name, source, sco
         raise ValueError("保存位置不可位于源目录内")
     if target.exists() or target.is_symlink():
         raise FileExistsError(f"同名条目已存在：{target}")
+    # 在原始业务源码进入个人或项目模板库之前检查。预编译运行时不属于业务源码。
+    require_controls(template_files(source))
     files = captured_files(source)
     if not any(Path(file).name != "README.md" for file in files):
         raise ValueError("请提供至少一个页面或组件实现文件")

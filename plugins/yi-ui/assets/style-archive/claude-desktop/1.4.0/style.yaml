@@ -1,0 +1,161 @@
+id: claude-desktop
+name: 受 Claude Desktop 启发的工具界面风格
+description: 暖纸画布与墨色正文，陶色集中在品牌和主动作。
+version: 1.4.0
+status: active
+createdAt: '2026-12-11'
+updatedAt: '2026-12-25'
+references:
+- title: Claude Desktop 工作区风格及交互参考
+  url: https://claude.com/download
+designPhilosophy:
+- 实用、精致
+- 暖色极简
+- 内容优先
+- 减少视觉干扰
+- 围绕工具操作设计
+- 动效克制
+visual:
+  surfaces: 暖纸画布与墨色正文，陶色集中在品牌和主动作。
+  states: 停留用 hover，持续选中用 accent-soft 与文字或勾号。普通文字和图标用 ink 或 muted。危险操作、错误和限额告警用 danger。
+  palette: 暖灰侧栏，正文墨色。品牌、主动作、编辑批注、选项勾号可用陶色。普通导航和成功说明保持墨色。
+typography:
+  body: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif
+  heading: Georgia, "Songti SC", "Noto Serif CJK SC", serif
+  numbers: 需要比较数字时采用等宽数字
+  bodySize: 14–16px
+  usage: 欢迎语、长回复及编辑样张使用标题衬线字体。正文 16–17px，工作台导航 14px。
+colors:
+  light:
+    canvas: '#faf9f5'
+    panel: '#ffffff'
+    rail: '#f3f2ed'
+    hover: '#eae9e2'
+    ink: '#292823'
+    muted: '#69675f'
+    line: '#e3e1d9'
+    control-border: '#87847b'
+    accent: '#ae492c'
+    accent-soft: '#eae8e1'
+    on-accent: '#ffffff'
+    danger: '#a02d27'
+    danger-soft: '#fae9e6'
+    focus: '#974026'
+  dark:
+    canvas: '#262624'
+    panel: '#30302e'
+    rail: '#1f1f1d'
+    hover: '#393936'
+    ink: '#f6f5ef'
+    muted: '#bab9b1'
+    line: '#444440'
+    control-border: '#94948e'
+    accent: '#f4a488'
+    accent-soft: '#41413d'
+    on-accent: '#30201a'
+    danger: '#ffa8a5'
+    danger-soft: '#502b29'
+    focus: '#f5b399'
+spacing:
+  base: 4
+  scale:
+  - 4
+  - 8
+  - 12
+  - 16
+  - 24
+  - 32
+radii:
+  control: 8
+  panel: 14
+  nav: 10
+  dialog: 20
+  composer: 20
+borders:
+  width: 1
+  role: line 用于细轮廓和组间分隔，control-border 用于独立表单输入框与输入区聚焦边界，focus 提供键盘焦点环。普通回复和导航项不描边。
+shadows:
+  use: 只有菜单、对话框、浮层、移动抽屉使用浮层阴影。常驻面板和输入框不用投影。
+layout:
+  patterns:
+  - 工作区
+  - 对话
+  - 设置
+  - 列表与详情
+  - 侧边面板
+  - 命令中心
+  workspace: 工作台侧栏 258px，阅读与输入轴上限 690px。官网首页双栏，指南单列。
+density:
+  default: comfortable
+  compact: 由用户选择紧凑布局，适合频繁重复的操作。
+  compactLayout: 按宿主的操作密度组织同组控件，能一行则一行，窄屏允许自然换行，保持正文行距和触控目标。
+components:
+  controls: 图标与动作同列对齐。配置显示当前值、选中标记和键盘焦点。
+  composer: 多行输入区，左下回复方式，右下陶色发送键。普通回复沿阅读轴排版。
+interaction:
+  iconTooltip: 每个可操作图标在悬停或键盘聚焦时显示说明动作的气泡，覆盖菜单、弹层和动态控件。
+  disclosure: 搜索历史显示匹配片段，方向键遍历，取消时恢复触发点。回复方式菜单展示各选项的影响。
+  keyboard: 支持 Tab 导航，并提供可发现的快捷键。
+  compactFeedback: 常用动作与普通状态优先用有可访问名称的图标，低频操作和长说明按需展开，风险、失败原因和后续操作就地可见。
+motion:
+  fast: 120ms
+  base: 180ms
+  reduced: 应用或系统任一要求减少运动时，移除入场、位移和过渡，保留焦点、选中与完成提示。
+  history: 搜索框淡入并上移 4px，支持离散过渡时反向退出。恢复历史时容器整体入场，不重播每条消息。
+  press: 常规模式下工作台按钮按下位移 1px，松开复原。
+  search: 140ms
+  message: 160ms
+  drawer: 160ms
+  menu: 145ms
+  feedback: 150ms
+accessibility:
+  target: WCAG 2.2 AA
+  focus: 2px 可见焦点环
+  hitArea: 触控布局使用 44px 的操作目标
+responsive:
+  rail: 720px 及以下侧栏改为带遮罩抽屉，Esc 收起并恢复焦点。宽屏可折叠。
+  panels: 组件预览 790px 及以下收起导航，570px 及以下改为单列。官网 680px 及以下单列。
+antiPatterns:
+- 多个主操作争夺注意力
+- 文字对比度过低
+- 依赖动效才能理解状态
+- 仅用于装饰的视觉层级
+- 用悬停底色代表持久选择
+- 用旧版档案或其他模板的色值覆盖当前语义变量
+tokens:
+  space-1: 4px
+  space-2: 8px
+  space-3: 12px
+  space-4: 16px
+  space-6: 24px
+  space-8: 32px
+  radius-control: 8px
+  radius-panel: 14px
+  border-width: 1px
+  shadow-float: '0 8px 32px #00000014, 0 2px 6px #0000000a'
+  font-body: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif
+  font-heading: Georgia, "Songti SC", "Noto Serif CJK SC", serif
+  motion-fast: 120ms
+  motion-base: 180ms
+  motion-ease: cubic-bezier(.2,.75,.25,1)
+  radius-nav: 10px
+  radius-dialog: 20px
+  radius-composer: 20px
+  motion-search: 140ms
+  motion-message: 160ms
+  motion-drawer: 160ms
+  motion-menu: 145ms
+  motion-feedback: 150ms
+  scrim: '#0003'
+  backdrop: '#0005'
+changelog:
+- version: 1.4.0
+  summary: 所有可操作图标使用随主题变化的提示气泡，支持悬停和键盘聚焦。
+- version: 1.3.0
+  summary: 压缩同组操作和反馈布局，低频详情按需展开，并为状态提供可访问的图标与减弱动效。
+- version: 1.2.0
+  summary: 对齐浅深主题、选中和悬停、输入焦点、弹层、动效与窄屏规则。
+- version: 1.1.0
+  summary: 暖纸画布与墨色正文，陶色只标识主动作与品牌。更新历史、配置、反馈和动效规范。
+- version: 1.0.0
+  summary: 建立首版工作区风格档案和交互预览。

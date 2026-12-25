@@ -1,333 +1,328 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount } from 'vue'
-import { motion, useReducedMotion } from 'motion-v'
-import { Button } from '@/components/ui/button'
+import { onMounted, onBeforeUnmount, shallowRef, computed } from 'vue'
+import { motion, AnimatePresence } from 'motion-v'
+import { ArrowLeft, Menu, Search, Sun, Moon, ChevronRight, CircleHelp } from '@lucide/vue'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import Combobox from '../../components/combobox/index.vue'
 import Feedback from '../../components/feedback/index.vue'
-import { mount } from './playground.js'
-import { ensureTips } from '../../components/icon-tooltip/controller.js'
-const reduce = useReducedMotion()
-let cleanup: void | (() => void)
+import Preferences from '../../components/preferences/index.vue'
+import SettingsDialog from '../../components/settings-dialog/index.vue'
+import IconTooltip from '../../components/icon-tooltip/index.vue'
+import {
+  createDesk,
+  iconClass,
+  sections,
+  navClass,
+  layouts,
+  surface,
+  control,
+  headingClass,
+  actionClass,
+  serif,
+  entrance,
+  spring,
+  instant,
+  isInvalid,
+} from '../../desk'
+
+const desk = createDesk()
+const s = shallowRef(desk.get())
+const remove = desk.subscribe(() => (s.value = desk.get()))
+let stop: () => void
 onMounted(() => {
-  ensureTips()
-  cleanup = mount()
+  stop = desk.mount('settings')
 })
-onBeforeUnmount(() => cleanup?.())
+onBeforeUnmount(() => {
+  remove()
+  stop()
+})
+const view = computed(() => layouts.find((item) => item.id === s.value.workspace.layout)!)
+const busy = computed(() => s.value.request?.state === 'loading')
 </script>
 <template>
-  <motion.div
-    class="yi-page"
-    :initial="reduce ? false : { opacity: 0.6 }"
-    :animate="{ opacity: 1 }"
-    :transition="{ duration: 0.15 }"
-  >
-    <a class="skip" href="#main">跳转到主要内容</a>
-    <div class="shell">
-      <aside class="rail" id="rail">
-        <a class="brand" href="#main">
-          <span aria-hidden="true" class="mark">Y</span>
-          <span>
-            yi-ui
-            <small>设计预览</small>
-          </span>
-        </a>
+  <div class="min-h-dvh bg-background text-sm text-foreground antialiased">
+    <IconTooltip />
+    <header
+      class="sticky top-0 z-30 flex items-center gap-2 border-b border-border bg-background/95 px-3 py-2.5 backdrop-blur-md"
+    >
+      <a
+        data-tip="返回工作区"
+        aria-label="返回工作区"
+        :class="buttonVariants({ variant: 'ghost', class: iconClass })"
+        href="../workspace/"
+        ><ArrowLeft aria-hidden="true"
+      /></a>
+      <Button
+        v-if="s.mobile"
+        variant="ghost"
+        aria-label="菜单"
+        data-tip="打开导航菜单"
+        :class="iconClass"
+        @click="desk.patch({ menu: true, query: '' })"
+        ><Menu aria-hidden="true"
+      /></Button>
+      <b :class="serif + ' text-lg'">Claude</b>
+      <div class="ml-auto flex gap-1">
+        <Button
+          variant="ghost"
+          aria-label="查找章节"
+          data-tip="查找章节（Ctrl 或 ⌘ + K）"
+          id="command-open"
+          :class="iconClass"
+          @click="desk.patch({ command: true, query: '', selected: -1 })"
+          ><Search aria-hidden="true"
+        /></Button>
+        <Button
+          variant="ghost"
+          aria-label="深色主题"
+          id="theme-toggle"
+          :data-tip="s.dark ? '切换浅色主题' : '切换深色主题'"
+          :aria-pressed="s.dark"
+          :class="iconClass"
+          @click="desk.toggleTheme"
+          ><Sun v-if="s.dark" aria-hidden="true" /><Moon v-else aria-hidden="true"
+        /></Button>
+      </div>
+    </header>
+    <div class="mx-auto flex max-w-[1030px] gap-12 px-4 py-8 sm:px-7">
+      <aside v-if="!s.mobile" class="rail sticky top-20 h-fit w-44 shrink-0">
         <nav aria-label="页面导航">
-          <a href="#workspace" aria-current="location">
-            <svg class="icon" aria-hidden="true"><use href="#yi-icon-panel" /></svg>
-            工作区
-          </a>
-          <a href="#foundations">
-            <svg class="icon" aria-hidden="true"><use href="#yi-icon-layers" /></svg>
-            设计基础
-          </a>
-          <a href="#components">
-            <svg class="icon" aria-hidden="true"><use href="#yi-icon-grid" /></svg>
-            组件
-          </a>
-          <a href="#feedback">
-            <svg class="icon" aria-hidden="true"><use href="#yi-icon-chat" /></svg>
-            反馈与动效
-          </a>
-        </nav>
-        <div class="rail-footer">
-          <a href="#settings">
-            <svg class="icon" aria-hidden="true"><use href="#yi-icon-sliders" /></svg>
-            设置
-          </a>
-          <span>拾页 · 工具界面风格</span>
-        </div>
-      </aside>
-      <div class="content">
-        <header class="toolbar">
-          <div>
-            <Button
-              type="button"
-              id="mobile-nav"
-              class="quiet"
-              aria-controls="mobile-dialog"
-              aria-label="菜单"
-              data-tip="打开导航菜单"
-              variant="ghost"
-            >
-              <svg class="icon" aria-hidden="true"><use href="#yi-icon-panel" /></svg>
-            </Button>
-            <span>
-              设计系统
-              <span class="slash" aria-hidden="true">/</span>
-              预览
-            </span>
-          </div>
-          <Button
-            type="button"
-            id="open-commands"
-            class="quiet command-trigger"
-            aria-label="查找章节"
-            data-tip="查找章节（Ctrl 或 ⌘ + K）"
-            variant="ghost"
+          <a
+            v-for="[id, name] in sections"
+            :key="id"
+            :class="
+              buttonVariants({
+                variant: 'ghost',
+                class: navClass + ' aria-[current=location]:bg-[var(--yi-accent-soft)]',
+              })
+            "
+            :aria-current="s.page === id ? 'location' : undefined"
+            :href="'#' + id"
+            >{{ name }}</a
           >
-            <svg class="icon" aria-hidden="true"><use href="#yi-icon-search" /></svg>
-            <kbd aria-hidden="true">⌘ K</kbd>
-          </Button>
-        </header>
-        <main id="main" tabindex="-1">
-          <section id="workspace" aria-labelledby="title">
-            <div class="heading">
-              <div>
-                <h1 id="title">设计预览</h1>
-                <p>体验受 Claude Desktop 启发的工具界面配色、组件和交互。</p>
-              </div>
-              <Button
-                type="button"
-                class="quiet"
-                id="theme-toggle"
-                aria-pressed="false"
-                aria-label="深色主题"
-                data-tip="切换浅色和深色主题"
-                variant="ghost"
-              >
-                <svg class="icon" aria-hidden="true"><use href="#yi-icon-moon" /></svg>
-              </Button>
-            </div>
-            <div class="surface">
-              <form id="workspace-form">
-                <h2>工作区设置</h2>
-                <div class="fields">
-                  <label for="workspace-name">工作区名称</label>
-                  <Input
-                    id="workspace-name"
-                    required=""
-                    default-value="研究工作区"
-                    maxlength="50"
-                    pattern=".*\S.*"
-                  />
-                  <label for="layout">默认布局</label>
-                  <Combobox />
-                  <p id="layout-error" class="error" hidden="">请从列表中选择一种布局。</p>
-                </div>
-                <details id="advanced">
-                  <summary>高级设置</summary>
-                  <label class="check">
-                    <input type="checkbox" id="restore-view" checked />
-                    打开时恢复上次视图
-                  </label>
-                </details>
-                <div class="form-actions">
-                  <Button type="submit" class="primary" variant="ghost">保存工作区</Button>
-                  <Button type="button" class="quiet" id="reset-open" variant="ghost">重置</Button>
-                  <Feedback id="save-status" />
-                </div>
-              </form>
-              <aside class="preview" aria-labelledby="preview-heading">
-                <div class="preview-heading">
-                  <h3 id="preview-heading">布局预览</h3>
-                  <Button
-                    type="button"
-                    class="quiet small"
-                    popovertarget="layout-help"
-                    aria-label="布局说明"
-                    data-tip="布局说明"
-                    variant="ghost"
-                  >
-                    <svg class="icon" aria-hidden="true"><use href="#yi-icon-info" /></svg>
-                  </Button>
-                </div>
-                <div id="layout-help" popover="auto">
-                  <p id="help-text">对话和输入框沿同一阅读轴排列。</p>
-                  <Button
-                    type="button"
-                    class="quiet small"
-                    popovertarget="layout-help"
-                    popovertargetaction="hide"
-                    variant="ghost"
-                  >
-                    关闭
-                  </Button>
-                </div>
-                <div class="diagram" id="diagram" data-layout="conversation" aria-hidden="true">
-                  <div class="mini-rail">
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                  <div class="mini-main">
-                    <div class="mini-title" />
-                    <div class="mini-box">
-                      <i />
-                      <i />
-                      <i />
-                    </div>
-                    <div class="mini-input" />
-                  </div>
-                  <div class="mini-detail">
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                </div>
-                <p id="layout-summary" class="muted">对话 · 消息与输入框</p>
-              </aside>
-            </div>
-          </section>
-
-          <section class="gallery" id="foundations" aria-labelledby="foundations-heading">
-            <h2 id="foundations-heading">设计基础</h2>
-            <div id="palette" class="palette" aria-label="调色板" />
-            <div class="foundation-grid">
-              <div>
-                <h3>排版</h3>
-                <p class="specimen">让思路更清晰的工作区。</p>
-                <p class="muted">
-                  欢迎语、长回复和编辑样张使用 Georgia 或宋体，工具正文使用系统无衬线。
-                </p>
-              </div>
-              <div>
-                <h3>间距</h3>
-                <div id="spacing" class="spacing" />
-              </div>
-            </div>
-          </section>
-
-          <section class="gallery" id="components" aria-labelledby="components-heading">
-            <h2 id="components-heading">组件</h2>
-            <div class="sample-row">
-              <div>
-                <h3>按钮</h3>
-                <div class="examples">
-                  <Button type="button" class="primary sample-button" variant="ghost">主要操作</Button>
-                  <Button type="button" class="quiet sample-button" variant="ghost">次要操作</Button>
-                  <Button type="button" class="quiet" disabled="" variant="ghost">已禁用</Button>
-                </div>
-              </div>
-              <div>
-                <h3>输入框</h3>
-                <label for="example-input">工作区网址</label>
-                <Input
-                  id="example-input"
-                  type="url"
-                  aria-invalid="true"
-                  aria-describedby="example-error"
-                  default-value="workspace"
-                />
-                <p class="error" id="example-error">请输入以 https:// 开头的完整网址。</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="gallery" id="feedback" aria-labelledby="feedback-heading">
-            <h2 id="feedback-heading">反馈与动效</h2>
-            <div class="sample-row">
-              <div>
-                <h3>请求状态</h3>
-                <div class="examples">
-                  <Button type="button" id="simulate" class="primary" variant="ghost">发起请求</Button>
-                  <Feedback id="request-status" />
-                </div>
-                <details class="request-options">
-                  <summary>请求测试选项</summary>
-                  <Button type="button" id="simulate-error" class="quiet" variant="ghost">
-                    模拟失败
-                  </Button>
-                </details>
-              </div>
-              <div>
-                <h3>动效示例</h3>
+        </nav>
+      </aside>
+      <main class="min-w-0 flex-1 space-y-8 pb-20 [&>section]:scroll-mt-20">
+        <section id="workspace">
+          <h1 :class="serif + ' mb-5 text-[32px] font-medium tracking-tight'">设计预览</h1>
+          <div :class="surface + ' grid gap-6 sm:grid-cols-[1.2fr_1fr]'">
+            <form noValidate class="grid min-w-0 gap-3" @submit.prevent="desk.saveWorkspace">
+              <h2 :class="headingClass">工作区设置</h2>
+              <Label for="workspace-name">工作区名称</Label>
+              <Input
+                id="workspace-name"
+                required
+                maxlength="50"
+                :model-value="s.workspace.name"
+                @update:model-value="(v) => desk.edit({ name: String(v) })"
+                :class="control"
+              />
+              <Label for="layout">默认布局</Label>
+              <Combobox :s="s" :desk="desk" />
+              <p v-if="s.invalid" class="text-sm text-destructive" role="alert">
+                请从列表中选择一种布局。
+              </p>
+              <Collapsible :open="s.advanced" @update:open="(advanced) => desk.patch({ advanced })">
+                <CollapsibleTrigger
+                  class="group flex h-8 items-center gap-1 text-muted-foreground hover:text-foreground pointer-coarse:h-11"
+                  :data-tip="s.advanced ? '收起高级设置' : '展开高级设置'"
+                  ><ChevronRight
+                    class="size-4 transition-transform group-aria-expanded:rotate-90"
+                    aria-hidden="true"
+                  />高级设置</CollapsibleTrigger
+                >
+                <CollapsibleContent
+                  ><Label class="my-2 flex items-center gap-2"
+                    ><Checkbox
+                      id="restore-view"
+                      :model-value="s.workspace.restore"
+                      aria-label="打开时恢复上次视图"
+                      data-tip="自动恢复上次视图"
+                      @update:model-value="(value) => desk.edit({ restore: Boolean(value) })"
+                    />打开时恢复上次视图</Label
+                  ></CollapsibleContent
+                >
+              </Collapsible>
+              <div class="flex flex-wrap items-center gap-2">
+                <Button type="submit" :class="actionClass">保存工作区</Button>
                 <Button
                   type="button"
-                  id="motion-demo"
-                  aria-expanded="false"
-                  aria-controls="motion-panel"
-                  class="quiet"
-                  variant="ghost"
+                  variant="outline"
+                  id="reset-open"
+                  :class="actionClass"
+                  @click="desk.patch({ reset: true })"
+                  >重置</Button
                 >
-                  显示活动
-                </Button>
-                <p id="motion-panel" class="motion-panel" hidden="">研究工作区已就绪。</p>
+                <Feedback id="save-status" :value="s.saved" :reduced="s.reduced" />
               </div>
-            </div>
-          </section>
-
-          <section class="gallery" id="settings" aria-labelledby="settings-heading">
-            <h2 id="settings-heading">预览设置</h2>
-            <div class="settings-row">
-              <span id="theme-label">颜色主题</span>
-              <div class="choices" role="radiogroup" aria-labelledby="theme-label" id="theme">
-                <label>
-                  <input type="radio" name="theme" value="system" />
-                  <span>跟随系统</span>
-                </label>
-                <label>
-                  <input type="radio" name="theme" value="light" />
-                  <span>浅色</span>
-                </label>
-                <label>
-                  <input type="radio" name="theme" value="dark" />
-                  <span>深色</span>
-                </label>
+            </form>
+            <div class="flex min-w-0 flex-col gap-3 rounded-xl bg-muted p-4">
+              <div class="flex items-center justify-between">
+                <h2 :class="headingClass">布局预览</h2>
+                <Popover
+                  ><PopoverTrigger as-child
+                    ><Button
+                      variant="ghost"
+                      :class="iconClass"
+                      aria-label="布局说明"
+                      data-tip="查看布局说明"
+                      ><CircleHelp aria-hidden="true" /></Button
+                  ></PopoverTrigger>
+                  <PopoverContent class="rounded-xl text-sm"
+                    ><p id="layout-help">{{ view.hint }}</p></PopoverContent
+                  ></Popover
+                >
               </div>
-            </div>
-            <div class="settings-row">
-              <span id="motion-label">动效</span>
-              <div class="choices" role="radiogroup" aria-labelledby="motion-label" id="motion">
-                <label>
-                  <input type="radio" name="motion" value="system" />
-                  <span>跟随系统</span>
-                </label>
-                <label>
-                  <input type="radio" name="motion" value="reduce" />
-                  <span>减少动效</span>
-                </label>
+              <div
+                id="diagram"
+                :data-layout="view.id"
+                aria-hidden="true"
+                class="flex min-h-32 flex-1 gap-2 rounded-lg border border-border bg-card p-2"
+              >
+                <motion.span
+                  :initial="false"
+                  class="rounded-md bg-muted"
+                  :animate="{ width: view.id === 'master-detail' ? '43%' : '24%' }"
+                  :transition="s.reduced ? instant : spring"
+                />
+                <div class="flex flex-1 flex-col gap-2 p-2">
+                  <motion.span
+                    v-for="n in [0, 1, 2, 3]"
+                    :key="n"
+                    class="rounded-md bg-[var(--yi-accent-soft)]"
+                    :animate="{
+                      height: view.id === 'settings' ? 22 : 8,
+                      width: view.id === 'conversation' && n % 2 ? '72%' : '100%',
+                    }"
+                    :transition="s.reduced ? instant : spring"
+                  />
+                </div>
               </div>
+              <p id="layout-summary" class="text-xs text-muted-foreground">
+                {{ view.label }} · {{ view.summary }}
+              </p>
             </div>
-          </section>
-        </main>
-      </div>
+          </div>
+        </section>
+        <section id="foundations" class="space-y-3">
+          <h2 :class="headingClass">设计基础</h2>
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            <Button
+              v-for="[name, value] in s.palette"
+              :key="name"
+              variant="ghost"
+              class="grid h-auto justify-stretch gap-1 rounded-xl border border-border bg-card p-2 text-left"
+              :aria-label="'复制' + name + '色值 ' + value"
+              :data-tip="'复制' + name + '色值 ' + value"
+              @click="desk.copy(value)"
+            >
+              <span class="mb-1 h-10 rounded-lg border border-border" :style="{ background: value }" />{{
+                name
+              }}<code class="text-xs text-muted-foreground">{{ value }}</code></Button
+            >
+          </div>
+          <p :class="serif + ' pt-2 text-2xl'">让思路更清晰的工作区</p>
+          <div class="flex flex-wrap items-center gap-4 text-xs text-muted-foreground" aria-label="间距">
+            <span v-for="n in [4, 8, 12, 16, 24, 32]" :key="n" class="flex items-center gap-1"
+              ><i class="h-2 bg-primary/70" :style="{ width: n + 'px' }" />{{ n }}</span
+            >
+          </div>
+        </section>
+        <section id="components" :class="surface + ' space-y-4'">
+          <h2 :class="headingClass">组件</h2>
+          <div class="flex flex-wrap gap-2">
+            <Button
+              v-for="(name, i) in ['主要操作', '次要操作', '已禁用']"
+              :key="name"
+              :variant="i ? 'outline' : 'default'"
+              :disabled="i === 2"
+              :class="actionClass"
+              @click="desk.toast('已执行' + name)"
+              >{{ name }}</Button
+            >
+          </div>
+          <Label for="example-input">工作区网址</Label>
+          <Input
+            id="example-input"
+            :class="control"
+            :model-value="s.sampleUrl"
+            @update:model-value="(v) => desk.patch({ sampleUrl: String(v) })"
+            placeholder="https://"
+            :aria-invalid="isInvalid(s.sampleUrl)"
+          />
+          <p v-if="isInvalid(s.sampleUrl)" id="example-error" class="text-destructive">
+            请输入以 https:// 开头的完整网址。
+          </p>
+        </section>
+        <section id="feedback" :class="surface + ' space-y-3'">
+          <h2 :class="headingClass">反馈与动效</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <Button :disabled="busy" :class="actionClass" @click="desk.simulate(false)">发起请求</Button>
+            <Feedback id="request-status" :value="s.request" :reduced="s.reduced" />
+          </div>
+          <Collapsible :open="s.tests" @update:open="(tests) => desk.patch({ tests })">
+            <CollapsibleTrigger
+              :data-tip="s.tests ? '收起请求测试选项' : '展开请求测试选项'"
+              class="group flex h-8 items-center gap-1 text-muted-foreground hover:text-foreground pointer-coarse:h-11"
+              ><ChevronRight
+                class="size-4 transition-transform group-aria-expanded:rotate-90"
+                aria-hidden="true"
+              />请求测试选项</CollapsibleTrigger
+            >
+            <CollapsibleContent
+              ><Button
+                variant="outline"
+                :class="actionClass"
+                :disabled="busy"
+                @click="desk.simulate(true)"
+                >模拟失败</Button
+              ></CollapsibleContent
+            >
+          </Collapsible>
+          <Button
+            variant="outline"
+            :aria-expanded="s.activity"
+            :class="actionClass"
+            @click="desk.patch({ activity: !s.activity })"
+            >{{ s.activity ? '隐藏活动' : '显示活动' }}</Button
+          >
+          <AnimatePresence
+            ><motion.p
+              v-if="s.activity"
+              id="motion-panel"
+              class="rounded-lg bg-muted p-3"
+              :initial="entrance(s.reduced)"
+              :animate="{ opacity: 1, y: 0 }"
+              :exit="{ opacity: 0 }"
+              :transition="{ duration: s.reduced ? 0 : 0.18 }"
+              >{{ s.workspace.name }}已就绪</motion.p
+            ></AnimatePresence
+          >
+        </section>
+        <section id="settings" :class="surface + ' space-y-4'">
+          <h2 :class="headingClass">预览设置</h2>
+          <Preferences :desk="desk" :s="s" />
+        </section>
+      </main>
     </div>
-    <dialog id="mobile-dialog" aria-labelledby="mobile-heading">
-      <h2 id="mobile-heading">章节</h2>
-      <nav id="mobile-links" aria-label="移动端导航" />
-      <form method="dialog"><Button class="quiet" type="submit" variant="ghost">关闭</Button></form>
-    </dialog>
-    <dialog id="reset-dialog" aria-labelledby="reset-heading">
-      <h2 id="reset-heading">重置工作区设置？</h2>
-      <p>示例工作区将恢复默认名称和布局。</p>
-      <form method="dialog" class="examples">
-        <Button class="quiet" value="cancel" autofocus="" type="submit" variant="ghost">取消</Button>
-        <Button class="primary" value="reset" type="submit" variant="ghost">确认重置</Button>
-      </form>
-    </dialog>
-    <dialog id="command-dialog" aria-labelledby="command-heading">
-      <h2 id="command-heading">查找章节</h2>
-      <label for="command-search" class="sr-only">搜索章节</label>
-      <div class="search-field">
-        <Input id="command-search" type="search" placeholder="搜索章节" autofocus="" />
-        <Button type="button" class="clear-search" aria-label="清空搜索" variant="ghost">
-          <svg class="icon" aria-hidden="true"><use href="#yi-icon-close" /></svg>
-        </Button>
-      </div>
-      <nav id="command-results" aria-label="搜索结果" />
-      <form method="dialog"><Button class="quiet" type="submit" variant="ghost">关闭</Button></form>
-    </dialog>
-    <div id="toast-region" role="status" aria-live="polite"><p id="toast" hidden="" /></div>
-  </motion.div>
+    <SettingsDialog :desk="desk" :s="s" />
+    <AnimatePresence
+      ><motion.div
+        v-if="s.toast"
+        id="toast"
+        class="fixed right-4 bottom-4 z-[55] rounded-xl bg-foreground px-4 py-2 text-sm text-background"
+        role="status"
+        :initial="entrance(s.reduced)"
+        :animate="{ opacity: 1, y: 0 }"
+        :exit="{ opacity: 0 }"
+        :transition="{ duration: s.reduced ? 0 : 0.16 }"
+        >{{ s.toast }}</motion.div
+      ></AnimatePresence
+    >
+  </div>
 </template>

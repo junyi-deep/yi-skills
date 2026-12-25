@@ -6,6 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 import yaml
 
+from control_audit import check_controls
 from template_library import describe_template, template_files
 from yi_ui import BUILTIN, ID, PLUGIN, read_yaml, validate_profile
 
@@ -50,6 +51,9 @@ def validate_contract(directory, profile):
 
 
 def validate():
+    report = check_controls([BUILTIN, PLUGIN / "assets/patterns/components"])
+    if report["issues"]:
+        raise ValueError("\n".join(f"{x['path']}:{x['line']} {x['message']}" for x in report["issues"]))
     metadata = read_yaml(PLUGIN / "agent-plugin.yaml")
     entries = (PLUGIN / ".claude-plugin/plugin.json", PLUGIN / "plugin.json", PLUGIN / "package.json")
     for entry in entries:
@@ -87,4 +91,4 @@ try:
     validate()
 except (KeyError, TypeError, OSError, ValueError, yaml.YAMLError) as error:
     sys.exit(str(error))
-print("已校验 yi-ui 清单、技能元数据、引用链接、内置风格档案和模板。")
+print("已校验 yi-ui 组件规范、清单、技能元数据、引用链接、内置风格档案和模板。")

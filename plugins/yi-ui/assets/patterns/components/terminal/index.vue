@@ -1,21 +1,17 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { onMounted, ref } from 'vue'
 import { motion, useReducedMotion } from 'motion-v'
 import { ensureTips } from '../../../kit/tooltip.js'
-import { mount } from './controller.js'
 import { CardTitle } from '@/components/ui/card'
+import { Label } from '@/components/ui/label'
+import { Checkbox } from '@/components/ui/checkbox'
+
 const reduce = useReducedMotion()
-const root = ref()
-let cleanup: void | (() => void)
-onMounted(() => {
-  ensureTips()
-  cleanup = mount(root.value.$el)
-})
-onBeforeUnmount(() => cleanup?.())
+onMounted(ensureTips)
+const only = ref(false)
 </script>
 <template>
   <motion.section
-    ref="root"
     class="min-w-0 text-card-foreground"
     data-component="terminal"
     :initial="reduce ? false : { opacity: 0, y: 3 }"
@@ -23,12 +19,10 @@ onBeforeUnmount(() => cleanup?.())
     :transition="{ duration: 0.16 }"
   >
     <CardTitle><h2>终端日志</h2></CardTitle>
-    <label>
-      <input type="checkbox" />
+    <Label class="inline-flex min-h-8 cursor-pointer items-center gap-2">
+      <Checkbox aria-label="只看错误" data-tip="切换只看错误" v-model="only" />
       只看错误
-    </label>
-    <pre><span>09:31　开始构建
-09:32　已验证文件
-</span>09:33　错误 · 缺少入口文件</pre>
+    </Label>
+    <pre><span v-if="!only">09:31　开始构建<br/>09:32　已验证文件<br/></span><span class="text-destructive">09:33　错误 · 缺少入口文件</span></pre>
   </motion.section>
 </template>

@@ -5,6 +5,8 @@ description: 在 yi-ui 项目中分派设计、初始化、开发、动效、审
 
 # yi-ui
 
+每次新增或编辑 UI 都要按[控件使用规范](../../references/component-policy.md)选择对应组件。禁止在业务层直接使用原生控件，含系统下拉、临时回退和动态内容。交付前用 `check-controls` 检查变动源码，展开弹层复核键盘、触屏和图标提示。
+
 先看用户要求处理哪个项目、风格和交付物。进入初始化、开发或审查时运行 doctor，按[组件与页面工作流](../../references/component-workflow.md)核对项目实现，按宿主实际能力启动 [Impeccable 分阶段协作](../yi-ui-impeccable-bridge/references/impeccable-integration.md)。
 
 按阶段加载[官方技能快照](../../references/upstream.md)。已有工程先检查目标包的框架和版本。React 读 shadcn，Vue 读 shadcn-vue，涉及动画再读 Motion 对应章节。跨框架维护时分别验证。仅讨论风格、追问或记录偏好时无需加载实现资料。

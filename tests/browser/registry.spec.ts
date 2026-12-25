@@ -24,6 +24,15 @@ for (const framework of ['react', 'vue']) {
       )
       expect(entry?.content, name).toBeTruthy()
       expect(item.registryDependencies.length, name).toBeGreaterThan(0)
+      if (['chatgpt', 'tool-app', 'website'].includes(name)) {
+        const sources = item.files.map(({ content }: { content: string }) => content).join('\n')
+        expect(entry.content).toContain('yi-page')
+        expect(entry.content).toContain('data-yi-style')
+        expect(sources).toContain('--background: var(--yi-canvas)')
+        expect(sources).toContain(framework === 'react' ? 'motion/react' : 'motion-v')
+        expect(sources).not.toMatch(/href="\.\.\/(?:settings|workspace|components|guide|focus)\/"/)
+        expect(item.registryDependencies).toContain('button')
+      }
       const uri = pathToFileURL(resolve(assets, 'playground', framework, name + '.html'))
       await page.goto(uri.href + '?theme=dark')
       await expect(page.locator('#root > :first-child'), name).toBeAttached()

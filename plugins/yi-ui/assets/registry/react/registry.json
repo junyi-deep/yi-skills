@@ -76,33 +76,36 @@
       "name": "chatgpt",
       "type": "registry:block",
       "title": "织语 · 智能体工作台",
-      "description": "包含对话、工作、代码演示，以及专注输入和设置。",
+      "description": "ChatGPT 对话与工作、独立的 Codex 视图、专注输入和设置。",
       "dependencies": [
         "motion@15.0.3",
+        "lucide-react@1.96.0",
         "class-variance-authority",
         "@base-ui/react"
       ],
       "registryDependencies": [
         "badge",
         "button",
+        "checkbox",
+        "collapsible",
+        "dialog",
+        "dropdown-menu",
         "input",
+        "label",
+        "popover",
+        "separator",
         "textarea"
       ],
       "files": [
         {
           "type": "registry:file",
+          "path": "yi-ui/chatgpt/appearance.ts",
+          "target": "@components/yi-ui/chatgpt/appearance.ts"
+        },
+        {
+          "type": "registry:file",
           "path": "yi-ui/chatgpt/base.css",
           "target": "@components/yi-ui/chatgpt/base.css"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/chatgpt/components/choice-menu/controller.js",
-          "target": "@components/yi-ui/chatgpt/components/choice-menu/controller.js"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/chatgpt/components/choice-menu/index.css",
-          "target": "@components/yi-ui/chatgpt/components/choice-menu/index.css"
         },
         {
           "type": "registry:file",
@@ -111,18 +114,23 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/chatgpt/components/composer/controller.js",
-          "target": "@components/yi-ui/chatgpt/components/composer/controller.js"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/chatgpt/components/composer/index.css",
-          "target": "@components/yi-ui/chatgpt/components/composer/index.css"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/chatgpt/components/composer/index.tsx",
           "target": "@components/yi-ui/chatgpt/components/composer/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/context/index.tsx",
+          "target": "@components/yi-ui/chatgpt/components/context/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/finder/index.tsx",
+          "target": "@components/yi-ui/chatgpt/components/finder/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/finder/move.ts",
+          "target": "@components/yi-ui/chatgpt/components/finder/move.ts"
         },
         {
           "type": "registry:file",
@@ -141,28 +149,13 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/chatgpt/components/mode-switch/controller.js",
-          "target": "@components/yi-ui/chatgpt/components/mode-switch/controller.js"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/chatgpt/components/mode-switch/index.css",
-          "target": "@components/yi-ui/chatgpt/components/mode-switch/index.css"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/chatgpt/components/mode-switch/index.tsx",
           "target": "@components/yi-ui/chatgpt/components/mode-switch/index.tsx"
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/chatgpt/components/status/controller.js",
-          "target": "@components/yi-ui/chatgpt/components/status/controller.js"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/chatgpt/components/status/index.css",
-          "target": "@components/yi-ui/chatgpt/components/status/index.css"
+          "path": "yi-ui/chatgpt/components/recents/index.tsx",
+          "target": "@components/yi-ui/chatgpt/components/recents/index.tsx"
         },
         {
           "type": "registry:file",
@@ -171,23 +164,13 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/chatgpt/components/usage/controller.js",
-          "target": "@components/yi-ui/chatgpt/components/usage/controller.js"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/chatgpt/components/usage/index.css",
-          "target": "@components/yi-ui/chatgpt/components/usage/index.css"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/chatgpt/components/usage/index.tsx",
           "target": "@components/yi-ui/chatgpt/components/usage/index.tsx"
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/chatgpt/pages/focus/focus.js",
-          "target": "@components/yi-ui/chatgpt/pages/focus/focus.js"
+          "path": "yi-ui/chatgpt/components/usage/periods.ts",
+          "target": "@components/yi-ui/chatgpt/components/usage/periods.ts"
         },
         {
           "type": "registry:file",
@@ -201,38 +184,13 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/chatgpt/pages/settings/settings.css",
-          "target": "@components/yi-ui/chatgpt/pages/settings/settings.css"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/chatgpt/pages/settings/settings.js",
-          "target": "@components/yi-ui/chatgpt/pages/settings/settings.js"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/chatgpt/pages/workspace/index.tsx",
           "target": "@components/yi-ui/chatgpt/pages/workspace/index.tsx"
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/chatgpt/pages/workspace/workspace.css",
-          "target": "@components/yi-ui/chatgpt/pages/workspace/workspace.css"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/chatgpt/pages/workspace/workspace.js",
-          "target": "@components/yi-ui/chatgpt/pages/workspace/workspace.js"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/chatgpt/preferences.js",
-          "target": "@components/yi-ui/chatgpt/preferences.js"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/chatgpt/replies.js",
-          "target": "@components/yi-ui/chatgpt/replies.js"
+          "path": "yi-ui/chatgpt/workspace.ts",
+          "target": "@components/yi-ui/chatgpt/workspace.ts"
         },
         {
           "type": "registry:file",
@@ -263,20 +221,29 @@
       "description": "项目侧栏、任务工作台、搜索与组件预览。",
       "dependencies": [
         "motion@15.0.3",
+        "lucide-react@1.96.0",
         "class-variance-authority",
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "badge",
         "button",
+        "checkbox",
+        "collapsible",
+        "dialog",
+        "dropdown-menu",
         "input",
+        "label",
+        "popover",
+        "radio-group",
+        "separator",
+        "tabs",
         "textarea"
       ],
       "files": [
         {
           "type": "registry:file",
-          "path": "yi-ui/tool-app/components/combobox/controller.js",
-          "target": "@components/yi-ui/tool-app/components/combobox/controller.js"
+          "path": "yi-ui/tool-app/components/catalog/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/catalog/index.tsx"
         },
         {
           "type": "registry:file",
@@ -285,18 +252,23 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/tool-app/components/feedback/controller.js",
-          "target": "@components/yi-ui/tool-app/components/feedback/controller.js"
+          "path": "yi-ui/tool-app/components/composer/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/composer/index.tsx"
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/tool-app/components/feedback/index.css",
-          "target": "@components/yi-ui/tool-app/components/feedback/index.css"
+          "path": "yi-ui/tool-app/components/conversation/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/conversation/index.tsx"
         },
         {
           "type": "registry:file",
           "path": "yi-ui/tool-app/components/feedback/index.tsx",
           "target": "@components/yi-ui/tool-app/components/feedback/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/history/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/history/index.tsx"
         },
         {
           "type": "registry:file",
@@ -315,18 +287,33 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/tool-app/components/option-menu/controller.js",
-          "target": "@components/yi-ui/tool-app/components/option-menu/controller.js"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/tool-app/components/option-menu/index.css",
-          "target": "@components/yi-ui/tool-app/components/option-menu/index.css"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/tool-app/components/option-menu/index.tsx",
           "target": "@components/yi-ui/tool-app/components/option-menu/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/preferences/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/preferences/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/rail/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/rail/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/settings-dialog/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/settings-dialog/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/thread-list/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/thread-list/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/desk.ts",
+          "target": "@components/yi-ui/tool-app/desk.ts"
         },
         {
           "type": "registry:file",
@@ -335,28 +322,8 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/tool-app/pages/components/playground.css",
-          "target": "@components/yi-ui/tool-app/pages/components/playground.css"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/tool-app/pages/components/playground.js",
-          "target": "@components/yi-ui/tool-app/pages/components/playground.js"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/tool-app/pages/workspace/index.tsx",
           "target": "@components/yi-ui/tool-app/pages/workspace/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/tool-app/pages/workspace/workspace.css",
-          "target": "@components/yi-ui/tool-app/pages/workspace/workspace.css"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/tool-app/pages/workspace/workspace.js",
-          "target": "@components/yi-ui/tool-app/pages/workspace/workspace.js"
         },
         {
           "type": "registry:file",
@@ -387,18 +354,15 @@
       "description": "工具产品官网与入门指南。",
       "dependencies": [
         "motion@15.0.3",
+        "lucide-react@1.96.0",
         "class-variance-authority",
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "accordion",
         "button"
       ],
       "files": [
-        {
-          "type": "registry:file",
-          "path": "yi-ui/website/components/disclosure/index.css",
-          "target": "@components/yi-ui/website/components/disclosure/index.css"
-        },
         {
           "type": "registry:file",
           "path": "yi-ui/website/components/disclosure/index.tsx",
@@ -421,11 +385,6 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/website/components/site-header/controller.js",
-          "target": "@components/yi-ui/website/components/site-header/controller.js"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/website/components/site-header/index.tsx",
           "target": "@components/yi-ui/website/components/site-header/index.tsx"
         },
@@ -441,8 +400,8 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/website/site.css",
-          "target": "@components/yi-ui/website/site.css"
+          "path": "yi-ui/website/site.ts",
+          "target": "@components/yi-ui/website/site.ts"
         },
         {
           "type": "registry:file",
@@ -479,7 +438,12 @@
       "registryDependencies": [
         "button",
         "card",
+        "checkbox",
+        "collapsible",
         "input",
+        "label",
+        "popover",
+        "progress",
         "textarea"
       ],
       "files": [
@@ -487,11 +451,6 @@
           "type": "registry:file",
           "path": "yi-ui/model-picker/index.tsx",
           "target": "@components/yi-ui/model-picker/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/model-picker/controller.js",
-          "target": "@components/yi-ui/model-picker/controller.js"
         },
         {
           "type": "registry:file",
@@ -505,18 +464,8 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/task-tree/controller.js",
-          "target": "@components/yi-ui/task-tree/controller.js"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/tool-timeline/index.tsx",
           "target": "@components/yi-ui/tool-timeline/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/tool-timeline/controller.js",
-          "target": "@components/yi-ui/tool-timeline/controller.js"
         },
         {
           "type": "registry:file",
@@ -583,7 +532,11 @@
       "registryDependencies": [
         "button",
         "card",
-        "input"
+        "checkbox",
+        "input",
+        "label",
+        "radio-group",
+        "slider"
       ],
       "files": [
         {
@@ -608,18 +561,8 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/range/controller.js",
-          "target": "@components/yi-ui/range/controller.js"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/tags/index.tsx",
           "target": "@components/yi-ui/tags/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/tags/controller.js",
-          "target": "@components/yi-ui/tags/controller.js"
         },
         {
           "type": "registry:file",
@@ -635,11 +578,6 @@
           "type": "registry:file",
           "path": "yi-ui/async-action/index.tsx",
           "target": "@components/yi-ui/async-action/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/async-action/controller.js",
-          "target": "@components/yi-ui/async-action/controller.js"
         },
         {
           "type": "registry:file",
@@ -696,7 +634,13 @@
       "registryDependencies": [
         "button",
         "card",
-        "input"
+        "checkbox",
+        "collapsible",
+        "label",
+        "popover",
+        "progress",
+        "select",
+        "table"
       ],
       "files": [
         {
@@ -706,18 +650,8 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/multi-select/controller.js",
-          "target": "@components/yi-ui/multi-select/controller.js"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/date-range/index.tsx",
           "target": "@components/yi-ui/date-range/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/date-range/controller.js",
-          "target": "@components/yi-ui/date-range/controller.js"
         },
         {
           "type": "registry:file",
@@ -733,11 +667,6 @@
           "type": "registry:file",
           "path": "yi-ui/data-table/index.tsx",
           "target": "@components/yi-ui/data-table/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/data-table/controller.js",
-          "target": "@components/yi-ui/data-table/controller.js"
         },
         {
           "type": "registry:file",
@@ -789,7 +718,11 @@
       "registryDependencies": [
         "button",
         "card",
+        "collapsible",
         "input",
+        "label",
+        "popover",
+        "progress",
         "textarea"
       ],
       "files": [
@@ -797,11 +730,6 @@
           "type": "registry:file",
           "path": "yi-ui/model-picker/index.tsx",
           "target": "@components/yi-ui/model-picker/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/model-picker/controller.js",
-          "target": "@components/yi-ui/model-picker/controller.js"
         },
         {
           "type": "registry:file",
@@ -888,18 +816,20 @@
       "registryDependencies": [
         "button",
         "card",
-        "input"
+        "checkbox",
+        "collapsible",
+        "context-menu",
+        "dialog",
+        "dropdown-menu",
+        "input",
+        "label",
+        "separator"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/command-palette/index.tsx",
           "target": "@components/yi-ui/command-palette/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/command-palette/controller.js",
-          "target": "@components/yi-ui/command-palette/controller.js"
         },
         {
           "type": "registry:file",
@@ -948,18 +878,8 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/terminal/controller.js",
-          "target": "@components/yi-ui/terminal/controller.js"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/context-menu/index.tsx",
           "target": "@components/yi-ui/context-menu/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/context-menu/controller.js",
-          "target": "@components/yi-ui/context-menu/controller.js"
         },
         {
           "type": "registry:file",
@@ -1005,18 +925,17 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "collapsible",
+        "dialog",
+        "popover",
+        "progress"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/preview-card/index.tsx",
           "target": "@components/yi-ui/preview-card/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/preview-card/controller.js",
-          "target": "@components/yi-ui/preview-card/controller.js"
         },
         {
           "type": "registry:file",
@@ -1032,11 +951,6 @@
           "type": "registry:file",
           "path": "yi-ui/dialog/index.tsx",
           "target": "@components/yi-ui/dialog/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/dialog/controller.js",
-          "target": "@components/yi-ui/dialog/controller.js"
         },
         {
           "type": "registry:file",
@@ -1082,7 +996,10 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "collapsible",
+        "popover",
+        "tabs"
       ],
       "files": [
         {
@@ -1099,11 +1016,6 @@
           "type": "registry:file",
           "path": "yi-ui/tabs/index.tsx",
           "target": "@components/yi-ui/tabs/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/tabs/controller.js",
-          "target": "@components/yi-ui/tabs/controller.js"
         },
         {
           "type": "registry:file",
@@ -1124,11 +1036,6 @@
           "type": "registry:file",
           "path": "yi-ui/preview-card/index.tsx",
           "target": "@components/yi-ui/preview-card/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/preview-card/controller.js",
-          "target": "@components/yi-ui/preview-card/controller.js"
         },
         {
           "type": "registry:file",
@@ -1174,7 +1081,11 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "popover",
+        "progress",
+        "sheet",
+        "tabs"
       ],
       "files": [
         {
@@ -1184,18 +1095,8 @@
         },
         {
           "type": "registry:file",
-          "path": "yi-ui/preview-card/controller.js",
-          "target": "@components/yi-ui/preview-card/controller.js"
-        },
-        {
-          "type": "registry:file",
           "path": "yi-ui/tabs/index.tsx",
           "target": "@components/yi-ui/tabs/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/tabs/controller.js",
-          "target": "@components/yi-ui/tabs/controller.js"
         },
         {
           "type": "registry:file",
@@ -1206,11 +1107,6 @@
           "type": "registry:file",
           "path": "yi-ui/drawer/index.tsx",
           "target": "@components/yi-ui/drawer/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/drawer/controller.js",
-          "target": "@components/yi-ui/drawer/controller.js"
         },
         {
           "type": "registry:file",
@@ -1256,18 +1152,15 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "checkbox",
+        "label"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/async-action/index.tsx",
           "target": "@components/yi-ui/async-action/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/async-action/controller.js",
-          "target": "@components/yi-ui/async-action/controller.js"
         },
         {
           "type": "registry:file",
@@ -1298,7 +1191,9 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "input",
+        "label"
       ],
       "files": [
         {
@@ -1381,18 +1276,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "select"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/cascade/index.tsx",
           "target": "@components/yi-ui/cascade/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/cascade/controller.js",
-          "target": "@components/yi-ui/cascade/controller.js"
         },
         {
           "type": "registry:file",
@@ -1466,6 +1357,7 @@
       "registryDependencies": [
         "button",
         "card",
+        "dialog",
         "input"
       ],
       "files": [
@@ -1473,11 +1365,6 @@
           "type": "registry:file",
           "path": "yi-ui/command-palette/index.tsx",
           "target": "@components/yi-ui/command-palette/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/command-palette/controller.js",
-          "target": "@components/yi-ui/command-palette/controller.js"
         },
         {
           "type": "registry:file",
@@ -1507,7 +1394,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "progress"
       ],
       "files": [
         {
@@ -1586,18 +1474,15 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "context-menu",
+        "dropdown-menu"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/context-menu/index.tsx",
           "target": "@components/yi-ui/context-menu/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/context-menu/controller.js",
-          "target": "@components/yi-ui/context-menu/controller.js"
         },
         {
           "type": "registry:file",
@@ -1628,18 +1513,16 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "checkbox",
+        "label",
+        "table"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/data-table/index.tsx",
           "target": "@components/yi-ui/data-table/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/data-table/controller.js",
-          "target": "@components/yi-ui/data-table/controller.js"
         },
         {
           "type": "registry:file",
@@ -1669,19 +1552,16 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "button",
         "card",
-        "input"
+        "popover",
+        "select"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/date-range/index.tsx",
           "target": "@components/yi-ui/date-range/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/date-range/controller.js",
-          "target": "@components/yi-ui/date-range/controller.js"
         },
         {
           "type": "registry:file",
@@ -1712,18 +1592,14 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "dialog"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/dialog/index.tsx",
           "target": "@components/yi-ui/dialog/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/dialog/controller.js",
-          "target": "@components/yi-ui/dialog/controller.js"
         },
         {
           "type": "registry:file",
@@ -1789,7 +1665,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "collapsible"
       ],
       "files": [
         {
@@ -1826,18 +1703,14 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "sheet"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/drawer/index.tsx",
           "target": "@components/yi-ui/drawer/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/drawer/controller.js",
-          "target": "@components/yi-ui/drawer/controller.js"
         },
         {
           "type": "registry:file",
@@ -1867,7 +1740,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "collapsible"
       ],
       "files": [
         {
@@ -1903,6 +1777,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "button",
         "card"
       ],
       "files": [
@@ -1910,11 +1785,6 @@
           "type": "registry:file",
           "path": "yi-ui/heatmap/index.tsx",
           "target": "@components/yi-ui/heatmap/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/heatmap/controller.js",
-          "target": "@components/yi-ui/heatmap/controller.js"
         },
         {
           "type": "registry:file",
@@ -1944,7 +1814,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "collapsible"
       ],
       "files": [
         {
@@ -2023,19 +1894,16 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "button",
         "card",
-        "input"
+        "input",
+        "popover"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/model-picker/index.tsx",
           "target": "@components/yi-ui/model-picker/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/model-picker/controller.js",
-          "target": "@components/yi-ui/model-picker/controller.js"
         },
         {
           "type": "registry:file",
@@ -2066,18 +1934,15 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "checkbox",
+        "label"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/multi-select/index.tsx",
           "target": "@components/yi-ui/multi-select/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/multi-select/controller.js",
-          "target": "@components/yi-ui/multi-select/controller.js"
         },
         {
           "type": "registry:file",
@@ -2109,7 +1974,8 @@
       "registryDependencies": [
         "button",
         "card",
-        "input"
+        "input",
+        "label"
       ],
       "files": [
         {
@@ -2151,18 +2017,14 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "select"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/pagination/index.tsx",
           "target": "@components/yi-ui/pagination/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/pagination/controller.js",
-          "target": "@components/yi-ui/pagination/controller.js"
         },
         {
           "type": "registry:file",
@@ -2193,18 +2055,14 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "popover"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/preview-card/index.tsx",
           "target": "@components/yi-ui/preview-card/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/preview-card/controller.js",
-          "target": "@components/yi-ui/preview-card/controller.js"
         },
         {
           "type": "registry:file",
@@ -2235,18 +2093,14 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "progress"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/progress/index.tsx",
           "target": "@components/yi-ui/progress/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/progress/controller.js",
-          "target": "@components/yi-ui/progress/controller.js"
         },
         {
           "type": "registry:file",
@@ -2276,18 +2130,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "slider"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/range/index.tsx",
           "target": "@components/yi-ui/range/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/range/controller.js",
-          "target": "@components/yi-ui/range/controller.js"
         },
         {
           "type": "registry:file",
@@ -2317,7 +2167,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "collapsible"
       ],
       "files": [
         {
@@ -2346,14 +2197,16 @@
       "name": "segmented",
       "type": "registry:component",
       "title": "分段选择",
-      "description": "原生单选、方向键",
+      "description": "分段单选、方向键",
       "dependencies": [
         "motion@15.0.3",
         "class-variance-authority",
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "label",
+        "radio-group"
       ],
       "files": [
         {
@@ -2390,18 +2243,15 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "checkbox",
+        "label"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/selection-tools/index.tsx",
           "target": "@components/yi-ui/selection-tools/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/selection-tools/controller.js",
-          "target": "@components/yi-ui/selection-tools/controller.js"
         },
         {
           "type": "registry:file",
@@ -2432,7 +2282,8 @@
       ],
       "registryDependencies": [
         "card",
-        "input"
+        "input",
+        "label"
       ],
       "files": [
         {
@@ -2558,7 +2409,8 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "separator"
       ],
       "files": [
         {
@@ -2641,19 +2493,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "button",
-        "card"
+        "card",
+        "tabs"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/tabs/index.tsx",
           "target": "@components/yi-ui/tabs/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/tabs/controller.js",
-          "target": "@components/yi-ui/tabs/controller.js"
         },
         {
           "type": "registry:file",
@@ -2683,6 +2530,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "button",
         "card",
         "input"
       ],
@@ -2691,11 +2539,6 @@
           "type": "registry:file",
           "path": "yi-ui/tags/index.tsx",
           "target": "@components/yi-ui/tags/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/tags/controller.js",
-          "target": "@components/yi-ui/tags/controller.js"
         },
         {
           "type": "registry:file",
@@ -2725,18 +2568,16 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "checkbox",
+        "collapsible",
+        "label"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/task-tree/index.tsx",
           "target": "@components/yi-ui/task-tree/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/task-tree/controller.js",
-          "target": "@components/yi-ui/task-tree/controller.js"
         },
         {
           "type": "registry:file",
@@ -2766,18 +2607,15 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "checkbox",
+        "label"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/terminal/index.tsx",
           "target": "@components/yi-ui/terminal/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/terminal/controller.js",
-          "target": "@components/yi-ui/terminal/controller.js"
         },
         {
           "type": "registry:file",
@@ -2850,18 +2688,14 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "collapsible"
       ],
       "files": [
         {
           "type": "registry:file",
           "path": "yi-ui/tool-timeline/index.tsx",
           "target": "@components/yi-ui/tool-timeline/index.tsx"
-        },
-        {
-          "type": "registry:file",
-          "path": "yi-ui/tool-timeline/controller.js",
-          "target": "@components/yi-ui/tool-timeline/controller.js"
         },
         {
           "type": "registry:file",
@@ -2891,7 +2725,10 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "collapsible",
+        "label",
+        "radio-group"
       ],
       "files": [
         {
@@ -2963,7 +2800,9 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "collapsible",
+        "progress"
       ],
       "files": [
         {

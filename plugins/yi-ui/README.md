@@ -1,8 +1,18 @@
 # yi-ui
 
-Junyi 的个人前端设计与交互系统。0.9.0 提供 React 和 Vue 两套入口。React 使用 shadcn/ui 和 `motion/react`，Vue 使用 shadcn-vue 和 `motion-v`。两端采用 Tailwind CSS v4，复用同一套风格档案与交互规则。
+Junyi 的个人前端设计与交互系统。0.10.0 提供 React 和 Vue 两套入口。React 使用 shadcn/ui 和 `motion/react`，Vue 使用 shadcn-vue 和 `motion-v`。两端采用 Tailwind CSS v4，复用同一套风格档案与交互规则。
 
 先打开 [Playground](assets/playground/index.html) 查看模板、页面组合和组件的实际效果，再按[组件架构与 Registry](references/component-architecture.md)选择源码和安装方式。
+
+## 组件使用与验收
+
+每次新增或编辑 UI 都要按[控件使用规范](references/component-policy.md)选择对应组件。禁止在业务层直接使用原生控件，含系统下拉、临时回退和动态内容。交付前用 `check-controls` 检查变动源码，展开弹层复核键盘、触屏和图标提示。
+
+```sh
+python3 scripts/yi_ui.py --project /path/to/app check-controls src/features
+```
+
+织语和拾页的 2.0.0 档案采用桌面端公开界面作为参考，交互和文案使用本地示例。1.4.0 的历史预览固定在原运行时。已锁定旧版的项目可继续使用原档案。
 
 ## 使用
 

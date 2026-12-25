@@ -16,6 +16,6 @@
 
 ## 选择器决策
 
-频繁比较少量互斥值，使用[分段单选示例](../../../assets/style-profiles/claude-desktop/templates/tool-app/pages/components/index.html)，保留原生单选键盘行为。需要图标、分组或影响说明，使用[选项菜单](../../../assets/style-profiles/chatgpt/templates/conversation/components/choice-menu/README.md)。对话中短暂改变输出策略时，让触发器直接显示当前值。下拉空间不足时翻转并限制高度，滚动后重新定位。移动焦点不可提前保存。大量数据优先支持搜索和无结果恢复。
+频繁比较少量互斥值，使用[分段单选示例](../../../assets/style-profiles/claude-desktop/templates/tool-app/pages/components/index.html)，使用 RadioGroup 保留单选组的方向键与焦点行为。需要图标、分组或影响说明，使用[选项菜单](../../../assets/style-profiles/chatgpt/templates/conversation/components/choice-menu/README.md)。对话中短暂改变输出策略时，让触发器直接显示当前值。下拉空间不足时翻转并限制高度，滚动后重新定位。移动焦点不可提前保存。大量数据优先支持搜索和无结果恢复。
 
 危险行为放在独立末组。菜单项图标与文字使用同一颜色，修饰键和已选标记靠右。保留至少一个不需要快捷键或鼠标悬停的入口。

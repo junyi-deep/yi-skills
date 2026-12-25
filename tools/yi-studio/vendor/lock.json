@@ -1,4 +1,8 @@
 {
+  "react/tailwind.css": {
+    "url": "https://unpkg.com/shadcn@4.24.1/dist/tailwind.css",
+    "sha256": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae"
+  },
   "react/components/ui/button.tsx": {
     "url": "https://ui.shadcn.com/r/styles/base-nova/button.json",
     "sha256": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b"
@@ -22,6 +26,90 @@
   "react/components/ui/separator.tsx": {
     "url": "https://ui.shadcn.com/r/styles/base-nova/separator.json",
     "sha256": "9a80ff8c110e0c55489509f4f82ebcc929c0174b59544047147b7134f86a54e7"
+  },
+  "react/components/ui/dialog.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/dialog.json",
+    "sha256": "243fe9f9a2c71ac37e8638043ad2eb9554acbd097530b596b584a17b7cb9fcbc"
+  },
+  "react/components/ui/dropdown-menu.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/dropdown-menu.json",
+    "sha256": "16f0c01c41aaab7f1076f41e4e68014fc446c422775eb95662049a94c061c9f6"
+  },
+  "react/components/ui/popover.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/popover.json",
+    "sha256": "b6bc5045e7b67414816f813788b5f699d0cc5e4a23debe76c89a6ddb68079c26"
+  },
+  "react/components/ui/select.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/select.json",
+    "sha256": "ef71fc3d2826fc5826e14aed55e15e228be4df69104facb87c5c2ff2e2ae9d3a"
+  },
+  "react/components/ui/checkbox.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/checkbox.json",
+    "sha256": "3609345355fc6d43a66899c19d1382c1ce2edb63fc0f694bdbc435ac2c53039c"
+  },
+  "react/components/ui/switch.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/switch.json",
+    "sha256": "d232e2ffcfa122c59099872bcb8395eaad36d42fa9d2e0e40382ad19994065e2"
+  },
+  "react/components/ui/slider.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/slider.json",
+    "sha256": "1fd32ee03ddaa382aabccce0bd88669aa8f91e4fe487622a68745d2ed1d5f5b9"
+  },
+  "react/components/ui/radio-group.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/radio-group.json",
+    "sha256": "f779542f2370b82fcbb91278fb94f7ad4af59d0f36512633492604b27da48e8d"
+  },
+  "react/components/ui/accordion.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/accordion.json",
+    "sha256": "4ecde7580663ff7a30e101055a346c183e2ad3c44a0b75add7fb8fe2872175a9"
+  },
+  "react/components/ui/collapsible.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/collapsible.json",
+    "sha256": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065"
+  },
+  "react/components/ui/tabs.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/tabs.json",
+    "sha256": "958b817b256cffae986d046168b70dd0153d542b4c521ee8bbdda349010011ef"
+  },
+  "react/components/ui/scroll-area.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/scroll-area.json",
+    "sha256": "829549f352f1e56dfe887446bcc3d1707c0ced739a9efcb75f0af364cd88c581"
+  },
+  "react/components/ui/tooltip.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/tooltip.json",
+    "sha256": "f83d5f511812573f4ac98b866d397a46fda0f27eeb0af0ea89af01969eefbc5a"
+  },
+  "react/components/ui/label.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/label.json",
+    "sha256": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530"
+  },
+  "react/components/ui/progress.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/progress.json",
+    "sha256": "2c104695a495968e9ee426039e291abc4fb2ff32f36b5faa4e8b450c2a4cc14c"
+  },
+  "react/components/ui/toggle.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/toggle.json",
+    "sha256": "48ab6456afc25c4cf79537252cb9512c5c2846d2b1796170eab8aca91ebf7ddf"
+  },
+  "react/components/ui/toggle-group.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/toggle-group.json",
+    "sha256": "ea72fb41374a94a1585e282cc77b4c90de0c50715f912286646ec24f4c092c2d"
+  },
+  "react/components/ui/sheet.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/sheet.json",
+    "sha256": "bd3fda2832950ab3f3e05e8cf6982e16684b17d25237180088ae982ff201732d"
+  },
+  "react/components/ui/alert-dialog.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/alert-dialog.json",
+    "sha256": "8c0c34f8281c9a2ad1deaf367da1ae540fa0af5cb85d938a729ce018902cd5dc"
+  },
+  "react/components/ui/table.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/table.json",
+    "sha256": "749b0501e97591f8d7c9ef81366d636e4b47857a15a28e6cf3b87841232e74bf"
+  },
+  "react/components/ui/context-menu.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/context-menu.json",
+    "sha256": "dfb8362ba93f56b40251016af69cfd2f1261dff5cff925e08ab94296e580935a"
   },
   "react/LICENSE": {
     "url": "https://raw.githubusercontent.com/shadcn-ui/ui/main/LICENSE.md",
@@ -98,6 +186,538 @@
   "vue/components/ui/separator/index.ts": {
     "url": "https://www.shadcn-vue.com/r/styles/reka-nova/separator.json",
     "sha256": "5e79dd5256c2212bb1fad479a2c967d5f29746e7f42a364a7fc2107373502cd6"
+  },
+  "vue/components/ui/dialog/Dialog.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dialog.json",
+    "sha256": "59ef326fed4fef60691b867c56b089c7a5abf388e6e2eb615dd7d4e7a8dfb60a"
+  },
+  "vue/components/ui/dialog/DialogClose.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dialog.json",
+    "sha256": "700eba3b6a116712879437ea0bba89db3bf223caad860470c682ea097ab143ed"
+  },
+  "vue/components/ui/dialog/DialogContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dialog.json",
+    "sha256": "5f4bf0f2579819067707844f2f4e8c9f1578cadbdc08d57bf7108570831d3ad3"
+  },
+  "vue/components/ui/dialog/DialogDescription.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dialog.json",
+    "sha256": "d40f5a8c805173ba2f9221352ec7fb3e1fc290a37de4cd40bdd941fd95ef90e2"
+  },
+  "vue/components/ui/dialog/DialogFooter.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dialog.json",
+    "sha256": "7b17555595ea9f66ad1b262ee93dc7c7cb2628fc2cfc37355f2c546ea9cef5f3"
+  },
+  "vue/components/ui/dialog/DialogHeader.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dialog.json",
+    "sha256": "992edba382c4eb0b9821542077320415c4de54f205b3d1fe6dd36581b8c46740"
+  },
+  "vue/components/ui/dialog/DialogOverlay.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dialog.json",
+    "sha256": "44d4a2baf2030c5a2a61702e97daa59d8999b7234bca2c22699ba442f7086448"
+  },
+  "vue/components/ui/dialog/DialogScrollContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dialog.json",
+    "sha256": "881bc5e1a57f3c8738bf52048e2b66cee505e34d4c131423b7934ee84342c5ef"
+  },
+  "vue/components/ui/dialog/DialogTitle.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dialog.json",
+    "sha256": "b01e046d9b9503d194f8028452f0b81279f32e68ac6bac3bab3ae6102963f12d"
+  },
+  "vue/components/ui/dialog/DialogTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dialog.json",
+    "sha256": "72ee8fd4b82cb7d5eea9a7896e64323511e0e782554d3931a357221bc89b2f8d"
+  },
+  "vue/components/ui/dialog/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dialog.json",
+    "sha256": "8a51c81fc89c7b71908f9192875632720d8fa58e3f7fbe9b8e9a6e3a308bdc46"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenu.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "c5a371cdcfbada33378ec4a32f196678cd6b498ca20a0b7c0ffe604ee1ee9fef"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuCheckboxItem.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "4237bf79a5a037a56e9533c9591f9277bd896c1042eb9c4add5042ec837fdee0"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "d80796ca231c105cb3d9a5cbd44839e6804f92cb9701b67818a046d171ca7ecf"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuGroup.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "81b14ec49ce987b3f11d8d506c13eb7b99f4831a1c476af7f5faa16b9af0dad4"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuItem.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "24d6ac3109a4158f0e15440e5fd5fc6d26b4327361caba61931b3702df03f186"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuLabel.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "05ba5fc37b2c740a059861a3a80b44d0434795b656c39473ba1ce959c4c13f80"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuRadioGroup.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "9b9232d9c7d0f3c006576eb3f41bb4bad98ab3d663b9a46a2e4b6641a8a457f2"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuRadioItem.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "906cf8045996c762c84bf71b9a5da862b5b763f1412b3579d8f22407a8d99f23"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuSeparator.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "4b9349f8d420cd0084e9b7312177a79a5f8fd54850dad7d59be19c77b6f27c40"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuShortcut.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "92ab1df3c944fbb00947e7f6d048e4e53fadbf55826519ec6a200cd93cfffb91"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuSub.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "a4cf8ded666b67b53b191e30f6e0aacc84af7932a92ec385ecf98aa9bf727bdf"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuSubContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "08db407a8f087b4c59c05a5e489f38f34053e89a0b1c6655f4fab827fbee8d86"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuSubTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "2102e88ce9a919b89946690181bf72172f7af60c42d9ffeb1f3010609bec0645"
+  },
+  "vue/components/ui/dropdown-menu/DropdownMenuTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "26efc7f92bfdf4d185a8288a372ecb25cf2a9442b1fb1f8b47e7bef14ddcccaa"
+  },
+  "vue/components/ui/dropdown-menu/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/dropdown-menu.json",
+    "sha256": "ac38993e66061ce6cbf4dc89abf6fa3bfc792c05c1ef00536a4ef2447eb352a2"
+  },
+  "vue/components/ui/popover/Popover.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/popover.json",
+    "sha256": "2abc35b4f5140a2227a0a59136ee415c6c0adaf97e208b2bd4485eca847e5060"
+  },
+  "vue/components/ui/popover/PopoverAnchor.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/popover.json",
+    "sha256": "48b4dd2a84651f0a7908b81c961cc8973567469b2335c2c2c82dcfa452e9e963"
+  },
+  "vue/components/ui/popover/PopoverContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/popover.json",
+    "sha256": "193d69d83f4b3abc0c1196f79cadd9bdfbc0abdb118fe41f3bf1dcf0b6d9ecc6"
+  },
+  "vue/components/ui/popover/PopoverDescription.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/popover.json",
+    "sha256": "8e1f154c23841dbb6a56d69ad657adc4d0d2ba2d6d4544fbd63bfe757278013a"
+  },
+  "vue/components/ui/popover/PopoverHeader.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/popover.json",
+    "sha256": "e2ed41658bea8e633ca6418d005a218182bbb77a3024624d22b378c5287c8d2f"
+  },
+  "vue/components/ui/popover/PopoverTitle.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/popover.json",
+    "sha256": "c137438e5d829a944e9c199810d5e633b86f2f28de021846ffa99a8c3e072e93"
+  },
+  "vue/components/ui/popover/PopoverTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/popover.json",
+    "sha256": "f1181154dfdee44f95f89f3591954d954b212b113e9ca6910477f137760dc1bf"
+  },
+  "vue/components/ui/popover/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/popover.json",
+    "sha256": "7d9b8aef0d983236f8de29b6bd0bba4857f681408f9aa2900e397ef3845089e3"
+  },
+  "vue/components/ui/select/Select.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "47218e23019c90bdee622ce85f2445595ddf34929d9218cb856f8599c22a9098"
+  },
+  "vue/components/ui/select/SelectContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "6ff5c0ffe3ab1173795b414be34c939c71525965598675c40aacf5d0928a9226"
+  },
+  "vue/components/ui/select/SelectGroup.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "5880a33f686b251a64adf0192b72b332114768819190ba41f4e8682c7f9a4d5f"
+  },
+  "vue/components/ui/select/SelectItem.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "775bb0c8746742026584ac8f1147bb9c3f707a6fdf2a7ac265d3b42f54a08d11"
+  },
+  "vue/components/ui/select/SelectItemText.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "882c840bddfbe2d893ddbb0f06140a748662918e794a0218d7f5a9c4735e4026"
+  },
+  "vue/components/ui/select/SelectLabel.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "c10478995734176ba5f99d20ab412a9a83036e978a1da21095526fda86f54ce3"
+  },
+  "vue/components/ui/select/SelectScrollDownButton.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "bde450d337c4d25210f19621f5645da71e59e5ed0fae4183a12c3e3cbbd86ca1"
+  },
+  "vue/components/ui/select/SelectScrollUpButton.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "6e2a8028182a1956debe1064a5cd67166dc66455b4cff49f850062591f8be74b"
+  },
+  "vue/components/ui/select/SelectSeparator.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "06c84697e4217bfc125742a3236a0f7a9fb4ceed49477214a3e60e579461ca4b"
+  },
+  "vue/components/ui/select/SelectTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "c306091c1518eebde20cfd38fb4f572b7bd39c2427fcf867cae5f4162aeeaaa7"
+  },
+  "vue/components/ui/select/SelectValue.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "76d1894c859fc1ad1c423326bebd21c546f9d9a10b8eae29df6820511a9e2f76"
+  },
+  "vue/components/ui/select/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/select.json",
+    "sha256": "d4473646a10c1d549c6d2ac3ee1b4931bfbed093354ba5fe354db214e563196d"
+  },
+  "vue/components/ui/checkbox/Checkbox.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/checkbox.json",
+    "sha256": "a36f5c2d6795d9603304ba779f9bbd2263231f7c3477fa96fb35c6b1b6a9fa57"
+  },
+  "vue/components/ui/checkbox/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/checkbox.json",
+    "sha256": "3f056ff60e08e880ac9c0c4eb79c5cfe1f51c08070a38f544ced63dcc42039a5"
+  },
+  "vue/components/ui/switch/Switch.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/switch.json",
+    "sha256": "1b318513c30697d9272fde6c2e3fbf6d09d47a23c2005ef51a97b3e17d763572"
+  },
+  "vue/components/ui/switch/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/switch.json",
+    "sha256": "f843de4ad2d45c1fa8ad92095adaf6f22faff340649b2da1dc61e61fe0e46b8e"
+  },
+  "vue/components/ui/slider/Slider.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/slider.json",
+    "sha256": "d6035d41bd0d402d9e5b6fb80cd1bb3b6948e62555715392949cd6554b55cc8f"
+  },
+  "vue/components/ui/slider/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/slider.json",
+    "sha256": "79410624d8babaf626c11e5fd352246a584cba50b9bfefa226cb58d5b77523ef"
+  },
+  "vue/components/ui/radio-group/RadioGroup.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/radio-group.json",
+    "sha256": "00f07482f489785104f7c8021c4136373f91ac240e8543e560eba4d1c22d6405"
+  },
+  "vue/components/ui/radio-group/RadioGroupItem.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/radio-group.json",
+    "sha256": "b9d39e27e6fbe15d8a6aec8d59702b5309ae4570dba3364235918bbd76c53e89"
+  },
+  "vue/components/ui/radio-group/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/radio-group.json",
+    "sha256": "b07cb4abade3392cfe75ff09e34343b92860649f69b9972ada2158e71d78c9d4"
+  },
+  "vue/components/ui/accordion/Accordion.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/accordion.json",
+    "sha256": "ef719bee1c4cf581ed304493e8fdb2a07df267c6f66bdd57c1b8bb45142cc742"
+  },
+  "vue/components/ui/accordion/AccordionContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/accordion.json",
+    "sha256": "efd84fabbaf136ef95857de2c6a6e699876a66743edf0d7660bc8d4c0b25148a"
+  },
+  "vue/components/ui/accordion/AccordionItem.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/accordion.json",
+    "sha256": "8f4c14a02b20f76490a69701139141fdf18db343ea2df7cc1635a492726f6eda"
+  },
+  "vue/components/ui/accordion/AccordionTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/accordion.json",
+    "sha256": "84c9793719e06feb3d2e8e04c8bb68edaeb38a20da844f0107e19c343aa52637"
+  },
+  "vue/components/ui/accordion/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/accordion.json",
+    "sha256": "30f2c4fb886103e6e3873031047c1208e406252d0b7ddd16fd97560c1666512a"
+  },
+  "vue/components/ui/collapsible/Collapsible.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/collapsible.json",
+    "sha256": "0580a606c8482e004efbbe7d70fff46bfdc6bb1c559ad57c506aa00b43cfc05a"
+  },
+  "vue/components/ui/collapsible/CollapsibleContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/collapsible.json",
+    "sha256": "520b2b480babf9345be0671de9b3cfd7f531237ab51cb65ae5e19e90a4d1aa1e"
+  },
+  "vue/components/ui/collapsible/CollapsibleTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/collapsible.json",
+    "sha256": "5102f60548a05bbb6c8f6e620ed710625c1b05e0e72cb6597281e175f105c20f"
+  },
+  "vue/components/ui/collapsible/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/collapsible.json",
+    "sha256": "87b267c0032c32a9f55cf75f189ecbb9215fcabebb930e4f5920902dbd545ed2"
+  },
+  "vue/components/ui/tabs/Tabs.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/tabs.json",
+    "sha256": "1a5f6397522d578e17444209f47aa7514c6e4eb987a735a4a12ec0b5df5c966a"
+  },
+  "vue/components/ui/tabs/TabsContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/tabs.json",
+    "sha256": "0a0b85bff10a118e7deb2eb565d33d1bd8c9ab3520934232cd63ac7cc396060a"
+  },
+  "vue/components/ui/tabs/TabsList.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/tabs.json",
+    "sha256": "6a9d0f04c1550e9fbfeafe3e32cc2c22c29e8bab6b6c9205525595a4b9badcc2"
+  },
+  "vue/components/ui/tabs/TabsTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/tabs.json",
+    "sha256": "2e4bdbea0a4436715a1bffb5b904145e6567a6c0f1724661adec76f571e44e48"
+  },
+  "vue/components/ui/tabs/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/tabs.json",
+    "sha256": "b134626003ace3b35dbffff600b77adbe53af29906319cf61560bfd0a124dfd9"
+  },
+  "vue/components/ui/scroll-area/ScrollArea.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/scroll-area.json",
+    "sha256": "c4fb1099e86d2088922be14728e92e3d30381848ad805a7941d9783463626b65"
+  },
+  "vue/components/ui/scroll-area/ScrollBar.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/scroll-area.json",
+    "sha256": "8ffa1d5e85b2514e5c5e9ae4dfcb82d0422d468a6a05c123a1f934a60f0f446b"
+  },
+  "vue/components/ui/scroll-area/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/scroll-area.json",
+    "sha256": "af9d746be015cecb54269d2fd4951231d1bc5d8cd7c031c5b77d0e6767ad6ed9"
+  },
+  "vue/components/ui/tooltip/Tooltip.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/tooltip.json",
+    "sha256": "4ea956ad8fed413e5845aa1270ec110b0e1089ca0d0432cde491ee5ff4c55756"
+  },
+  "vue/components/ui/tooltip/TooltipContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/tooltip.json",
+    "sha256": "62ab4373af685dc39082107c421745cbbd578a1fabd88c876c4f050949607bb5"
+  },
+  "vue/components/ui/tooltip/TooltipProvider.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/tooltip.json",
+    "sha256": "b003e499a3eaf35345135686fd2764e0642f7146b1b62ea5f5f19f2d8dde2f60"
+  },
+  "vue/components/ui/tooltip/TooltipTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/tooltip.json",
+    "sha256": "fc3efa049f14522c89902fb2f46d77fa6fc6658ab02d182bedfc44d8500a14cb"
+  },
+  "vue/components/ui/tooltip/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/tooltip.json",
+    "sha256": "650df5228e6bb52079e32d0bd1ae35bbac004dfbd2dd8b562c2802025764839b"
+  },
+  "vue/components/ui/label/Label.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/label.json",
+    "sha256": "9054effa93a34342a707af0d7e7d4daa8b2a735a824470316566440df37e85d6"
+  },
+  "vue/components/ui/label/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/label.json",
+    "sha256": "4f6cdf31660b5464e5f7f888727ad12d39190fb98f3d0ece46ac9f557ca08ef7"
+  },
+  "vue/components/ui/progress/Progress.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/progress.json",
+    "sha256": "612e8853fd50907855eb8b49293595c4bafa2f1d4e70c6a137d9e36fe50126b7"
+  },
+  "vue/components/ui/progress/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/progress.json",
+    "sha256": "6c5b2eefc13cc820d3d5959df37f6408e4cbdcb8b343e2952743b2696c278116"
+  },
+  "vue/components/ui/toggle/Toggle.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/toggle.json",
+    "sha256": "321a5096069e2b8d1310151f92bbf0dea8d11620f3f9e87384518a317a923374"
+  },
+  "vue/components/ui/toggle/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/toggle.json",
+    "sha256": "77430a90f6820e7cee4b77987fe2e0613f4f47d971fb60b470c9caa636582840"
+  },
+  "vue/components/ui/toggle-group/ToggleGroup.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/toggle-group.json",
+    "sha256": "306f0fe579d31f36f3e3e78654c5c95dd045eb654c2fcdcb3d690778572b8200"
+  },
+  "vue/components/ui/toggle-group/ToggleGroupItem.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/toggle-group.json",
+    "sha256": "fbd12deae26d148ff55f76adbcdc99944e9de69248f8820d6f2ac10f304e8b1e"
+  },
+  "vue/components/ui/toggle-group/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/toggle-group.json",
+    "sha256": "4ed073394cbea01bfb082b822cad7d2f2bda6077a13057d692e101bd44baf85f"
+  },
+  "vue/components/ui/sheet/Sheet.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/sheet.json",
+    "sha256": "029462449d464f284c944384f56b1f87c12eab4a35c92cd319209a4d7ace0960"
+  },
+  "vue/components/ui/sheet/SheetClose.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/sheet.json",
+    "sha256": "1e8fc42548f57280b9b2fb429021c486b81ab73f9bfa8b9c8beec4aca3a41848"
+  },
+  "vue/components/ui/sheet/SheetContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/sheet.json",
+    "sha256": "ec1b3d1fc43db791f4aebc955673f8abd2b061617220540fb3fc52504682a49f"
+  },
+  "vue/components/ui/sheet/SheetDescription.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/sheet.json",
+    "sha256": "eb8313d4600587c0fbb18ddd438c4e8bf473d39093439d7ed8506cc5030552e7"
+  },
+  "vue/components/ui/sheet/SheetFooter.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/sheet.json",
+    "sha256": "1040b8a43967960e6336032b0d0e6413d6973ced6db0aa8662e24d8e37ba6cb5"
+  },
+  "vue/components/ui/sheet/SheetHeader.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/sheet.json",
+    "sha256": "8fe3f378c3d3f5053f79e9f5c4b52773d36245ec431e76fef0dc389b66d62529"
+  },
+  "vue/components/ui/sheet/SheetOverlay.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/sheet.json",
+    "sha256": "45a048ae68334392bcb78177c5239a4e71027ae0e31ecf9bbedc01733e6a1b9e"
+  },
+  "vue/components/ui/sheet/SheetTitle.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/sheet.json",
+    "sha256": "56711a9e29d3e594f79eb557cdb3d829011efdcacac3e6c63af3e13ced943726"
+  },
+  "vue/components/ui/sheet/SheetTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/sheet.json",
+    "sha256": "48ee8f753727ff911d5f23dc7d17fe4716d88d1d68bf414ea2bb37430648cdea"
+  },
+  "vue/components/ui/sheet/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/sheet.json",
+    "sha256": "52047325f9198d637ef3201481d2e4827bd783d72d7454ee97e4c2bc1f1c5d57"
+  },
+  "vue/components/ui/alert-dialog/AlertDialog.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/alert-dialog.json",
+    "sha256": "8c3186cc3a9728e494386566494ca59567303f4fc82f0c4caea8826b0fee6c31"
+  },
+  "vue/components/ui/alert-dialog/AlertDialogAction.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/alert-dialog.json",
+    "sha256": "03399422fd2a013c5fb8a36a275bec3fb8872d9057df47b53cb8024ae6b0c160"
+  },
+  "vue/components/ui/alert-dialog/AlertDialogCancel.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/alert-dialog.json",
+    "sha256": "7c04fc7037ffd3ecf51720a4ef2997bc8164ff03a6b729005b078b1377f320ca"
+  },
+  "vue/components/ui/alert-dialog/AlertDialogContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/alert-dialog.json",
+    "sha256": "d738b5674482242b96e748c597b3f9daf04edfaeef0133973af96cc7f64b5578"
+  },
+  "vue/components/ui/alert-dialog/AlertDialogDescription.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/alert-dialog.json",
+    "sha256": "988dfbef2f1f014507862f1b6a1f3420b331cad385246a6cc7494603f971bfaf"
+  },
+  "vue/components/ui/alert-dialog/AlertDialogFooter.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/alert-dialog.json",
+    "sha256": "9f18aa29f23557a572aa082dd16f5ce6eb4125e38958b96972f81370ec5f43a5"
+  },
+  "vue/components/ui/alert-dialog/AlertDialogHeader.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/alert-dialog.json",
+    "sha256": "cc3f8144e589c7aac5252aaaccb8335cd6837cfc16c5d0d86b5f1572be5b857d"
+  },
+  "vue/components/ui/alert-dialog/AlertDialogMedia.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/alert-dialog.json",
+    "sha256": "8576ca7a3d7ca298685ab015308f41dbd51ae60c92d7a18f867f2b4615321b6e"
+  },
+  "vue/components/ui/alert-dialog/AlertDialogTitle.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/alert-dialog.json",
+    "sha256": "d6acd5ff50184af9f0c0c49519535cd1617e9d0fe5055cfb27c4cc97e59b3568"
+  },
+  "vue/components/ui/alert-dialog/AlertDialogTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/alert-dialog.json",
+    "sha256": "31a40ef0813055a049e4854074fe16fe3f05a5f5a63b9417baf6234610ad2cc1"
+  },
+  "vue/components/ui/alert-dialog/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/alert-dialog.json",
+    "sha256": "6e2d61c4dad6f3df1046978c92cc189299ecbf156f4732c05dd27005a075cf0e"
+  },
+  "vue/components/ui/table/Table.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/table.json",
+    "sha256": "b96063779f115f9be03618f8113ddd152ffbaf1e247972dfac0a74e13750bf63"
+  },
+  "vue/components/ui/table/TableBody.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/table.json",
+    "sha256": "5505bd6a1604d25f5315321f80e2da4546089c0925f73f13837fbf220853b6b9"
+  },
+  "vue/components/ui/table/TableCaption.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/table.json",
+    "sha256": "84c9dc3b287ea572403188f9719df673969f4ecdce5b8bc53aa812f39ec38dde"
+  },
+  "vue/components/ui/table/TableCell.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/table.json",
+    "sha256": "24e837d6e99602ed68d0aab4fed246cd9cc2fdfe6569ced87cd41b42b46247d7"
+  },
+  "vue/components/ui/table/TableEmpty.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/table.json",
+    "sha256": "f9ea635fbc5fdf534a95f2a0514ef3def62706b6b8fac199eb9928a835c277b2"
+  },
+  "vue/components/ui/table/TableFooter.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/table.json",
+    "sha256": "a46f99a4e26b31f066699df38bb9a3abd7f58a6d33c57df91527ab5eef8eb302"
+  },
+  "vue/components/ui/table/TableHead.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/table.json",
+    "sha256": "befa5803cc48481b14e5910cab2305ef2fa648cdf14914af5960f30fe42175e4"
+  },
+  "vue/components/ui/table/TableHeader.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/table.json",
+    "sha256": "9048fd630ea8760435e6519ebb52c97f6c3784a93f2493e6c900393b47634095"
+  },
+  "vue/components/ui/table/TableRow.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/table.json",
+    "sha256": "f802df6f8464b6db7cfcd31590daad8e017b549a2255722b5b4c04255fc6ab0a"
+  },
+  "vue/components/ui/table/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/table.json",
+    "sha256": "3da973b51b2d27d9c878e764b811ee9e6881bf91bf4e75a31eaad15d58e7e409"
+  },
+  "vue/components/ui/context-menu/ContextMenu.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "82720cf71fe9a02e18b6bccde7715a4cbd5bf74c60f99a8a84f82df7360163d1"
+  },
+  "vue/components/ui/context-menu/ContextMenuCheckboxItem.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "da9e48e55baa36b81ac7591b1cdd2ca98e75f3c589eade779e39c573fa7b27f2"
+  },
+  "vue/components/ui/context-menu/ContextMenuContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "1dfb2e78f78e49c1d519b304b5c4a1d6fdad973919784aa25196f936f02a21f1"
+  },
+  "vue/components/ui/context-menu/ContextMenuGroup.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "765016c9f398dd6cd7e43d5b5aad409acea73ffda590de3b88cf930ea3b269be"
+  },
+  "vue/components/ui/context-menu/ContextMenuItem.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "ed3668c9080d031c8d7866c4b81542036765c1f2de67bb4f19186b446adf02a0"
+  },
+  "vue/components/ui/context-menu/ContextMenuLabel.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "54f3c166f1ae01a6a8db8ffcae3e1f3b5d382a77d99c1591d979706ad3d70ea3"
+  },
+  "vue/components/ui/context-menu/ContextMenuPortal.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "1bf57bd9fa4d2f1dd4341f8613e472c498cb3ca2e2004936059141fdd95af405"
+  },
+  "vue/components/ui/context-menu/ContextMenuRadioGroup.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "0120688dbbaf5c71fe168335f0b4cc4dae155ad536f77fce54adc02372a0b1e8"
+  },
+  "vue/components/ui/context-menu/ContextMenuRadioItem.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "c803fbd40b14ca948abdec09b57e0a37077ada6881a686223d00fac0de6cb43b"
+  },
+  "vue/components/ui/context-menu/ContextMenuSeparator.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "447230c7aaa27006ef8363802b4e3fd1d57118599e411ec4cf59546b651f11b6"
+  },
+  "vue/components/ui/context-menu/ContextMenuShortcut.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "d18d4cdfb35e91db42b4543a4baee39bdba3156e693f159ee989d152bdd9ed28"
+  },
+  "vue/components/ui/context-menu/ContextMenuSub.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "849a141b50c80ea70a7b2c003a9fa8ea6b771a9fea7704952cc724279b4fce20"
+  },
+  "vue/components/ui/context-menu/ContextMenuSubContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "155832a08e71aa726e763db43cf609eee9a2fa275a7a741bf30303aed0f1dba3"
+  },
+  "vue/components/ui/context-menu/ContextMenuSubTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "369d144dcda31891a529b23b1e0c1996e2c4b137c4c60e4dd0903260f7eb93eb"
+  },
+  "vue/components/ui/context-menu/ContextMenuTrigger.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "294660436947a01aadc834cd4ab07d5770a0c954f83219006a842180ce30a951"
+  },
+  "vue/components/ui/context-menu/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/context-menu.json",
+    "sha256": "5a164a360292c42148827ce06f729551a71f191d05a599e4433e503a0898a7d1"
   },
   "vue/LICENSE": {
     "url": "https://raw.githubusercontent.com/unovue/shadcn-vue/main/LICENSE",

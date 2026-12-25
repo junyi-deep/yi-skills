@@ -1,3 +1,5 @@
 # 可搜索组合框
 
-`mountCombobox(input, listbox, options, onSelect)` 在输入框中筛选选项。数据使用 `Map`，键为持久化 ID，值的第一项为显示名称。方向键改变活动项，回车选择，Escape 恢复当前值。组合输入期间会保留输入法的按键处理。
+由 shadcn Input 与 Button 组合成带列表的筛选框。支持方向键、Enter、Escape 和输入法候选，保存稳定布局标识，读取兼容旧英文值。
+
+[React](index.tsx) 和 [Vue](index.vue) 使用相同的[工作区类型与状态](../../desk.ts)。

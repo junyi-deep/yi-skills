@@ -1,43 +1,41 @@
 'use client'
-import { useEffect } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
-import SiteHeader from '../../components/site-header/index'
+import { useState, useEffect } from 'react'
+import { motion } from 'motion/react'
+import { ArrowUpRight } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
+import { desk, enter, title, watchAppearance } from '../../site'
 import Disclosure from '../../components/disclosure/index'
-import { mount } from '../../components/site-header/controller.js'
-import { ensureTips } from '../../components/icon-tooltip/controller.js'
-export default function WebsiteGuide() {
-  const reduce = useReducedMotion()
-  useEffect(() => {
-    ensureTips()
-    return mount()
-  }, [])
+import SiteHeader from '../../components/site-header/index'
+import IconTooltip from '../../components/icon-tooltip/index'
+const action = buttonVariants({
+  className:
+    'mt-6 h-11 gap-2 rounded-xl bg-foreground px-5 text-[15px] text-background hover:bg-foreground/85',
+})
+export default function Website() {
+  const [reduced, setReduced] = useState(true)
+  useEffect(() => watchAppearance(setReduced), [])
   return (
     <motion.div
-      className="yi-page"
-      initial={reduce ? false : { opacity: 0.6 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.15 }}
+      initial={enter(reduced)}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduced ? 0 : 0.18 }}
+      className="min-h-dvh bg-background pb-14 text-foreground antialiased"
     >
-      <SiteHeader current="guide" />
-      <main>
-        <article className="article">
-          <h1>开始整理项目</h1>
-          <p>先写下任务背景和期望结果。遇到具体问题时展开对应步骤。</p>
-          <Disclosure name="guide-steps" label="选择项目和示例任务">
-            <p>项目入口在左侧导航中。示例任务会先填入输入框，可以编辑后提交。</p>
-          </Disclosure>
-          <Disclosure name="guide-steps" label="搜索最近会话">
-            <p>打开会话搜索，输入标题或消息关键字，再选择结果。也可使用 Ctrl 或 Cmd 加 K。</p>
-          </Disclosure>
-          <Disclosure name="guide-steps" label="选择回复方式">
-            <p>发送前，在输入区切换均衡、简洁或深入。</p>
-          </Disclosure>
-        </article>
+      <IconTooltip />
+      <SiteHeader current="guide" reduced={reduced} />
+      <main className="mx-auto max-w-[720px] px-5 py-14 md:py-24">
+        <h1 className="font-[family-name:var(--yi-font-heading)] text-[clamp(2rem,5vw,3.3rem)] leading-tight tracking-tight">
+          开始整理项目
+        </h1>
+        <p className="mt-4 mb-9 text-lg leading-8 text-muted-foreground">
+          先写下任务背景和期望结果。遇到具体问题时展开对应步骤。
+        </p>
+        <Disclosure chapter="guide" reduced={reduced} />
+        <a href={desk} className={action} data-tip="打开工作区">
+          进入工作区
+          <ArrowUpRight aria-hidden="true" />
+        </a>
       </main>
-      <footer>
-        <span>拾页</span>
-        <a href="../../../tool-app/pages/workspace/">进入工作区</a>
-      </footer>
     </motion.div>
   )
 }

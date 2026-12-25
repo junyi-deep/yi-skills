@@ -3,6 +3,8 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { motion, useReducedMotion } from 'motion-v'
 import { ensureTips } from '../../../kit/tooltip.js'
 import { mount } from './controller.js'
+import { Label } from '@/components/ui/label'
+import { Input } from '@/components/ui/input'
 import { CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 const reduce = useReducedMotion()
@@ -25,11 +27,16 @@ onBeforeUnmount(() => cleanup?.())
   >
     <CardTitle><h2>附件预览</h2></CardTitle>
     <div class="stack">
-      <label class="upload">
+      <Label class="upload">
         <svg class="icon" aria-hidden="true"><use href="#folder" /></svg>
         选择或拖入图片
-        <input type="file" data-tip="从本机选择图片" accept="image/png,image/jpeg,image/webp" />
-      </label>
+        <Input
+          type="file"
+          aria-label="选择本地图片"
+          data-tip="从本机选择图片"
+          accept="image/png,image/jpeg,image/webp"
+        />
+      </Label>
       <img hidden="" width="120" alt="所选图片预览" />
       <output>仅在本地预览</output>
       <Button hidden="" type="button" variant="ghost">移除附件</Button>

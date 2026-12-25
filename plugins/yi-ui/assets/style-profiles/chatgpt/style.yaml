@@ -1,13 +1,15 @@
 id: chatgpt
 name: ChatGPT 灵感 · 织语工作台
 description: 中性黑白与灰阶，侧栏低于画布，发送键反相。
-version: 1.4.0
+version: 2.0.0
 status: active
 createdAt: '2026-12-11'
-updatedAt: '2026-12-25'
+updatedAt: '2026-12-26'
 references:
 - title: ChatGPT 桌面应用的模式与工作区参考
   url: https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app
+- title: ChatGPT 对话、工作与智能体工具
+  url: https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
 designPhilosophy:
 - 操作区连续可见
 - 通过模式切换明确任务范围
@@ -22,13 +24,13 @@ typography:
   heading: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif
   numbers: 需要比较数字时采用等宽数字
   bodySize: 14–16px
-  usage: 正文和输入 16px，导航与模式 14px，说明 12–13px。
+  usage: 正文和输入 15px，导航与模式 13px，说明 12–13px。
 colors:
   light:
     canvas: '#ffffff'
     panel: '#ffffff'
-    rail: '#f9f9f9'
-    hover: '#eeeeee'
+    rail: '#f7f7f7'
+    hover: '#ededed'
     ink: '#171717'
     muted: '#636363'
     line: '#e6e6e6'
@@ -69,7 +71,7 @@ radii:
   nav: 10
   dialog: 20
   composer: 26
-  compact: 30
+  compact: 26
   bubble: 22
   mode: 12
 borders:
@@ -80,26 +82,27 @@ shadows:
 layout:
   patterns:
   - 模式工作台
+  - 项目对话与工作
   - 专注输入
   - 设置面板
-  workspace: 侧栏 254px，对话阅读轴上限 740px，代码和工作右列 190–240px。专注输入上限 545px，设置页上限 620px。
+  workspace: 侧栏 248px，阅读区含边距上限 790px。专注输入上限 620px，设置页上限 610px。
 density:
   default: comfortable
   compact: 由用户选择紧凑布局，适合频繁重复的操作。
   compactLayout: 按宿主的操作密度组织同组控件，能一行则一行，窄屏允许自然换行，保持正文行距和触控目标。
 components:
   controls: 图标与动作同列对齐。配置显示当前值、选中标记和键盘焦点。
-  composer: 短输入单行，换行或附件时工具栏下沉。发送键为圆形，消息靠右用灰色气泡。
+  composer: 文本下方常驻附件、思考方式和发送操作，已选文件显示在文本上方。发送键为圆形，消息靠右用灰色气泡。
 interaction:
   iconTooltip: 每个可操作图标在悬停或键盘聚焦时显示说明动作的气泡，覆盖菜单、弹层和动态控件。
-  disclosure: 搜索历史显示匹配片段，方向键遍历，取消时恢复触发点。双环用量入口展开周期明细。
+  disclosure: 侧栏项目可折叠，按项目共享对话与工作上下文。最近任务可排序和固定。搜索历史显示匹配片段，方向键遍历，取消时恢复触发点。双环用量入口展开周期明细。
   keyboard: 支持带焦点恢复的搜索、按键发送和停止回复。
   compactFeedback: 常用动作与普通状态优先用有可访问名称的图标，低频操作和长说明按需展开，风险、失败原因和后续操作就地可见。
 motion:
   fast: 120ms
   base: 180ms
   reduced: 应用或系统任一要求减少运动时，移除入场、位移和过渡，保留焦点、选中与完成提示。
-  history: 搜索框淡入并上移 4px，支持离散过渡时反向退出。恢复历史时容器整体入场，不重播每条消息。
+  history: 搜索结果打开时只过渡内容区，历史恢复时保留完整回复，不重播生成过程。
   press: 常规模式下工作台按钮按下位移 1px，松开复原。
   search: 140ms
   message: 160ms
@@ -111,7 +114,7 @@ accessibility:
   hitArea: 触控布局使用 44px 的操作目标
 responsive:
   rail: 740px 及以下侧栏改为带遮罩抽屉，Esc 收起并恢复焦点。宽屏可折叠。
-  panels: 980px 及以下右列回正文流，570px 及以下建议改纵排。
+  panels: 工作清单、代码片段和输入区沿阅读轴排列。窄屏允许建议和工具换行。
 antiPatterns:
 - 多个主操作争夺注意力
 - 文字对比度过低
@@ -138,7 +141,7 @@ tokens:
   radius-nav: 10px
   radius-dialog: 20px
   radius-composer: 26px
-  radius-compact: 30px
+  radius-compact: 26px
   radius-bubble: 22px
   radius-mode: 12px
   motion-search: 140ms
@@ -149,6 +152,8 @@ tokens:
   backdrop: '#0005'
   shadow-composer: '0 2px 8px #0000000d'
 changelog:
+- version: 2.0.0
+  summary: 用 shadcn、Tailwind CSS v4 与 Motion 重写 React 和 Vue 的全部页面与组件。分离 ChatGPT 和 Codex，合并对话与工作历史。
 - version: 1.4.0
   summary: 所有可操作图标使用随主题变化的提示气泡，支持悬停和键盘聚焦。
 - version: 1.3.0

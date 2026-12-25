@@ -5,6 +5,8 @@ description: 记录用户对 yi-ui 的视觉、布局、排版、组件、交互
 
 # 风格演进
 
+每次新增或编辑 UI 都要按[控件使用规范](../../references/component-policy.md)选择对应组件。禁止在业务层直接使用原生控件，含系统下拉、临时回退和动态内容。交付前用 `check-controls` 检查变动源码，展开弹层复核键盘、触屏和图标提示。
+
 对照[页面组合和截图](../../references/component-workflow.md)确认变化属于单页还是风格。用相同视口复测新旧行为，记录受影响的组件和交互状态。跨框架共用的变更在 React 与 Vue 两个入口都检查，只有单端证据时注明适用范围。
 
 按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`，切换台用 `builtin:cc-switch`。保留项目已确认的例外。

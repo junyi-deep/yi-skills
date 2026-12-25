@@ -1,22 +1,31 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { onMounted, ref } from 'vue'
 import { motion, useReducedMotion } from 'motion-v'
 import { ensureTips } from '../../../kit/tooltip.js'
-import { mount } from './controller.js'
 import { CardTitle } from '@/components/ui/card'
+import {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+} from '@/components/ui/context-menu'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from '@/components/ui/dropdown-menu'
 import { Button } from '@/components/ui/button'
+const actions = [
+  ['查看路径', 'src/main.ts'],
+  ['查看类型', 'TypeScript'],
+]
 const reduce = useReducedMotion()
-const root = ref()
-let cleanup: void | (() => void)
-onMounted(() => {
-  ensureTips()
-  cleanup = mount(root.value.$el)
-})
-onBeforeUnmount(() => cleanup?.())
+onMounted(ensureTips)
+const choice = ref('')
 </script>
 <template>
   <motion.section
-    ref="root"
     class="min-w-0 text-card-foreground"
     data-component="context-menu"
     :initial="reduce ? false : { opacity: 0, y: 3 }"
@@ -24,13 +33,26 @@ onBeforeUnmount(() => cleanup?.())
     :transition="{ duration: 0.16 }"
   >
     <CardTitle><h2>上下文菜单</h2></CardTitle>
-    <Button popovertarget="actions" type="button" variant="ghost">文件操作</Button>
-    <div id="actions" popover="auto">
-      <div class="stack">
-        <Button type="button" variant="ghost">查看路径</Button>
-        <Button type="button" variant="ghost">查看类型</Button>
-      </div>
-    </div>
-    <output />
+    <ContextMenu>
+      <ContextMenuTrigger
+        class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted p-2"
+      >
+        <span>main.ts</span>
+        <DropdownMenu>
+          <DropdownMenuTrigger as-child><Button variant="outline">文件操作</Button></DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem v-for="[title, value] in actions" :key="title" @select="choice = value">
+              {{ title }}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem v-for="[title, value] in actions" :key="title" @select="choice = value">
+          {{ title }}
+        </ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+    <output>{{ choice }}</output>
   </motion.section>
 </template>

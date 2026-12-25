@@ -161,7 +161,7 @@ async function bundle(name, stack, contents) {
 }
 // file:// 下浏览器禁止跨文件引用 SVG。合并同名路径，使用独立前缀避开页面 id。
 const symbols = new Map()
-for (const { dir } of templates) {
+for (const { dir } of [{ dir: 'kit' }, ...templates]) {
   if (!fs.existsSync(root + '/' + dir + '/icons.svg')) continue
   for (const [markup, id] of get(dir + '/icons.svg').matchAll(
     /<symbol id="([^"]+)"[\s\S]*?<\/symbol>/g,
@@ -244,6 +244,7 @@ emit(
     ';\n',
 )
 notice('node_modules/tailwindcss')
+notice('node_modules/tw-animate-css')
 for (const stack of ['react', 'vue'])
   notices.set('shadcn (' + stack + ')', read(vendor + '/' + stack + '/LICENSE').trim())
 emit(

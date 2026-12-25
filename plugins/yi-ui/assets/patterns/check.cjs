@@ -2,11 +2,22 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const config = JSON.parse(fs.readFileSync(0, 'utf8'))
+const floating =
+  '[role=dialog], [role=alertdialog], [role=menu], [role=listbox], dialog:modal, [popover]:popover-open:not([role=tooltip])'
+const activeLayer = (page) => page.locator(floating).filter({ visible: true }).last()
+
+async function settle(page) {
+  await page.evaluate(
+    () =>
+      new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+  )
+}
 
 function browserDriver() {
   for (const name of ['@playwright/test', 'playwright']) {
     try {
-      return require(require.resolve(name, { paths: [config.project, __dirname, process.cwd()] })).chromium
+      return require(require.resolve(name, { paths: [config.project, __dirname, process.cwd()] }))
+        .chromium
     } catch (error) {
       if (error.code !== 'MODULE_NOT_FOUND') throw error
     }
@@ -23,6 +34,32 @@ async function checkViewport(page, width, theme, issues, trigger) {
       const root = document.documentElement
       const styles = getComputedStyle(root)
       if (root.scrollWidth > innerWidth + 1) errors.push('页面横向溢出')
+      // 控件库会为表单提交生成不可见的 select/input，不能把它们等同于用户可操作的控件。
+      const selectors =
+        'select,button,input,textarea,details,summary,dialog,progress,meter,[role="button"],[role="combobox"],[role="checkbox"],[role="switch"],[role="radio"],[role="slider"]'
+      for (const field of document.querySelectorAll(selectors)) {
+        const box = field.getBoundingClientRect()
+        if (
+          !field.checkVisibility() ||
+          box.width <= 1 ||
+          box.height <= 1 ||
+          field.matches('input[type=hidden]')
+        )
+          continue
+        if (
+          field.matches('input[type=range]') &&
+          field.closest('[data-slot=slider]') &&
+          getComputedStyle(field).clipPath === 'inset(50%)'
+        )
+          continue
+        const picker = field.matches(
+          'select,details,summary,dialog,progress,meter,input:is([type=date],[type=week],[type=time],[type=month],[type=datetime-local],[type=color],[type=checkbox],[type=radio],[type=range])',
+        )
+        if (picker || !field.matches('[data-slot], [data-yi-control]')) {
+          const label = field.getAttribute('aria-label') || field.id || field.tagName.toLowerCase()
+          errors.push('发现原生控件或未识别的组件 ' + label + '，核对源码并使用对应的 UI 组件')
+        }
+      }
       for (const selector of expected) {
         if (!document.querySelector(selector)) errors.push('未找到预期组件 ' + selector)
       }
@@ -43,7 +80,12 @@ async function checkViewport(page, width, theme, issues, trigger) {
           continue
         }
         const box = layer.getBoundingClientRect()
-        if (box.left < -1 || box.right > innerWidth + 1 || box.top < -1 || box.bottom > innerHeight + 1)
+        if (
+          box.left < -1 ||
+          box.right > innerWidth + 1 ||
+          box.top < -1 ||
+          box.bottom > innerHeight + 1
+        )
           errors.push('浮层溢出 ' + layer.id)
       }
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -57,23 +99,27 @@ async function checkViewport(page, width, theme, issues, trigger) {
     { theme, expected: config.expected, colors: config.tokens[theme] },
   )
   errors.forEach(report)
-  if (trigger && (await trigger.getAttribute('aria-expanded')) === 'true') {
-    await page.keyboard.press('Escape')
-    if ((await trigger.getAttribute('aria-expanded')) === 'true') report('Esc 未收起 ' + trigger)
-    else await trigger.click()
-  }
-  const controls = page.locator(
-    'button:has(svg), a[href]:has(svg), [role=button]:has(svg), [role^=menuitem]:has(svg), summary, [data-tip], button[aria-label]:has-text("×"), button[aria-label]:empty',
+  // 首轮已检查背景。菜单打开后，模态遮罩或焦点锁会阻止背景操作，此时只探测浮层。
+  const layer = activeLayer(page)
+  const scope = (await layer.count()) ? layer : page
+  const controls = scope.locator(
+    'button:has(svg), a[href]:has(svg), [role=option]:has(svg), [role=tab]:has(svg), [role=button]:has(svg), [role^=menuitem]:has(svg), summary, [data-tip], button[aria-label]:has-text("×"), button[aria-label]:empty',
   )
   let tested = 0
   for (const control of await controls.all()) {
-    if (
-      !(await control.isVisible()) ||
-      !(await control.evaluate(
-        (el) => !document.querySelector('dialog:modal') || el.closest('dialog:modal') !== null,
-      ))
+    if (await control.evaluate((el) => el.closest('[inert], [aria-hidden=true]') !== null)) continue
+    // 列表行的次要操作会随鼠标移出而隐藏。先悬停所属行，再从同行主操作按 Tab 验证可达性。
+    const row = control.locator('xpath=..')
+    const conditional = await control.evaluate(
+      (el) =>
+        (el.getBoundingClientRect().width > 0 && getComputedStyle(el).visibility === 'hidden') ||
+        Array.from(el.classList).some(
+          (name) =>
+            name.startsWith('group-focus-within/') || name.startsWith('group-hover:opacity-'),
+        ),
     )
-      continue
+    if (conditional && (await row.isVisible())) await row.hover({ timeout: 1400 }).catch(() => {})
+    if (!(await control.isVisible())) continue
     const label = await control.evaluate(
       (el) => el.getAttribute('aria-label') || el.innerText || el.labels?.[0]?.innerText,
     )
@@ -97,11 +143,20 @@ async function checkViewport(page, width, theme, issues, trigger) {
         await control.evaluate((el) => el.blur())
         await tip.first().waitFor({ state: 'hidden', timeout: 900 })
         await page.keyboard.press('Shift')
-        const focused = await control.evaluate((el) => {
+        if (conditional) {
+          const primary = row.locator('button, a[href], [tabindex="0"]').first()
+          // 等待 :focus-within 使次要按钮进入可聚焦状态，再执行真实 Tab。
+          if (await primary.count()) {
+            await primary.focus()
+            await control.waitFor({ state: 'visible', timeout: 900 })
+            await page.keyboard.press('Tab')
+          }
+        }
+        const focused = await control.evaluate((el, conditional) => {
           const target = el instanceof HTMLLabelElement ? el.control : el
-          target.focus()
+          if (!conditional) target.focus()
           return target.matches(':focus-visible')
-        })
+        }, conditional)
         if (!focused) report('键盘焦点不可见 ' + label)
         await tip.first().waitFor({ timeout: 900 })
         await page.evaluate(() => document.activeElement.blur())
@@ -109,6 +164,18 @@ async function checkViewport(page, width, theme, issues, trigger) {
       tested++
     } catch {
       report('无法通过悬停或键盘读取气泡 ' + label)
+    }
+  }
+  if (trigger && scope !== page && (await trigger.getAttribute('aria-expanded')) === 'true') {
+    // 探测时可能把焦点移出了菜单，先还原键盘导航位置再按 Escape。
+    const target = scope.locator('[tabindex="0"], [role^=menuitem], button, input').first()
+    if (await target.count()) await target.focus()
+    await page.keyboard.press('Escape')
+    try {
+      await layer.waitFor({ state: 'hidden', timeout: 1000 })
+      if ((await trigger.getAttribute('aria-expanded')) === 'true') report('Esc 未收起 ' + trigger)
+    } catch {
+      report('Esc 未收起 ' + trigger)
     }
   }
   return tested
@@ -142,6 +209,7 @@ async function main() {
           document.documentElement.dataset.theme = theme
         }
       }, theme)
+      await settle(page)
       const snapshot = async (suffix) => {
         if (config.shots)
           await page.screenshot({
@@ -157,6 +225,7 @@ async function main() {
           const control = page.locator(selector).first()
           const before = await control.boundingBox()
           await control.click()
+          await settle(page)
           const after = await control.boundingBox()
           if (
             (await control.getAttribute('aria-busy')) === 'true' &&

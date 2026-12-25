@@ -1,5 +1,7 @@
 # 让实现与所选模板一致
 
+每次新增或编辑 UI 都要按[控件使用规范](../references/component-policy.md)选择对应组件。禁止在业务层直接使用原生控件，含系统下拉、临时回退和动态内容。交付前用 `check-controls` 检查变动源码，展开弹层复核键盘、触屏和图标提示。
+
 ## 选择可追溯的风格
 
 1. 先看本次用户要求与明确确认的项目例外。用户指定内置 ChatGPT 或织语时用 `builtin:chatgpt`，指定 Claude Desktop 或拾页时用 `builtin:claude-desktop`，指定 CC Switch 或切换台时用 `builtin:cc-switch`。核对来源以免误用同名个人档案。未点名时保留项目锁定的来源、版本和继承链。项目明确指定的历史版本继续有效。

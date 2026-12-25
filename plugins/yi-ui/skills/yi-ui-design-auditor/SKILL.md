@@ -5,6 +5,8 @@ description: 审查 yi-ui 界面的设计一致性、信息层级、可访问性
 
 # 设计审查
 
+每次新增或编辑 UI 都要按[控件使用规范](../../references/component-policy.md)选择对应组件。禁止在业务层直接使用原生控件，含系统下拉、临时回退和动态内容。交付前用 `check-controls` 检查变动源码，展开弹层复核键盘、触屏和图标提示。
+
 先核对目标包的实际框架版本、组件入口、`components.json` 和加载的主题。按[官方技能](../../references/upstream.md)复查与当前框架有关的组合、事件和动效。对照 Playground 与业务页面，用户交付环境的实际行为优先。
 
 按[浏览器检查步骤](../../references/component-workflow.md)运行 check 并对照截图。接入 [Impeccable](../yi-ui-impeccable-bridge/references/impeccable-integration.md) 的 critique 和 audit，分别检查设计判断和技术缺陷。

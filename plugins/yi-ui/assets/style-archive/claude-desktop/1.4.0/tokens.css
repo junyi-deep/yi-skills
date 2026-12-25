@@ -1,0 +1,60 @@
+:root {
+  --yi-canvas: #faf9f5;
+  --yi-panel: #ffffff;
+  --yi-rail: #f3f2ed;
+  --yi-hover: #eae9e2;
+  --yi-ink: #292823;
+  --yi-muted: #69675f;
+  --yi-line: #e3e1d9;
+  --yi-control-border: #87847b;
+  --yi-accent: #ae492c;
+  --yi-accent-soft: #eae8e1;
+  --yi-on-accent: #ffffff;
+  --yi-danger: #a02d27;
+  --yi-danger-soft: #fae9e6;
+  --yi-focus: #974026;
+  --yi-space-1: 4px;
+  --yi-space-2: 8px;
+  --yi-space-3: 12px;
+  --yi-space-4: 16px;
+  --yi-space-6: 24px;
+  --yi-space-8: 32px;
+  --yi-radius-control: 8px;
+  --yi-radius-panel: 14px;
+  --yi-border-width: 1px;
+  --yi-shadow-float: 0 8px 32px #00000014, 0 2px 6px #0000000a;
+  --yi-font-body: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --yi-font-heading: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --yi-motion-fast: 120ms;
+  --yi-motion-base: 180ms;
+  --yi-motion-ease: cubic-bezier(.2,.75,.25,1);
+  --yi-radius-nav: 10px;
+  --yi-radius-dialog: 20px;
+  --yi-radius-composer: 20px;
+  --yi-motion-search: 140ms;
+  --yi-motion-message: 160ms;
+  --yi-motion-drawer: 160ms;
+  --yi-motion-menu: 145ms;
+  --yi-motion-feedback: 150ms;
+  --yi-scrim: #0003;
+  --yi-backdrop: #0005;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --yi-canvas: #262624;
+  --yi-panel: #30302e;
+  --yi-rail: #1f1f1d;
+  --yi-hover: #393936;
+  --yi-ink: #f6f5ef;
+  --yi-muted: #bab9b1;
+  --yi-line: #444440;
+  --yi-control-border: #94948e;
+  --yi-accent: #f4a488;
+  --yi-accent-soft: #41413d;
+  --yi-on-accent: #30201a;
+  --yi-danger: #ffa8a5;
+  --yi-danger-soft: #502b29;
+  --yi-focus: #f5b399;
+  color-scheme: dark;
+}

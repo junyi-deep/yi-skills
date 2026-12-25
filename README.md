@@ -71,6 +71,10 @@ yi-skills/
 
 `AGENTS.md` 是共享规则入口，`CLAUDE.md` 使用 Claude Code 的 Markdown 导入语法。Next.js 官方模板采用同一组织方式。DeepSeek Harness 源码也以 `AGENTS.md` 为规则源，并以链接提供 `CLAUDE.md`。 [Next.js 指南](https://nextjs.org/docs/app/guides/ai-agents) [DeepSeek Harness 仓库](https://github.com/deepseek-ai/deepseek-harness)
 
+## 组件开发约定
+
+新增和修改界面时执行 [yi-ui 控件使用规范](plugins/yi-ui/references/component-policy.md)。在仓库运行 `pnpm ui:controls` 检查模板、共享组件和工坊。提交前运行 `pnpm ui:build` 生成两端源码包与离线预览。
+
 ## 构建和测试
 
 ```sh

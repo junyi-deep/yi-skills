@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { onMounted } from 'vue'
 import { motion, useReducedMotion } from 'motion-v'
 import { ensureTips } from '../../../kit/tooltip.js'
 import { CardTitle } from '@/components/ui/card'
+import { Progress } from '@/components/ui/progress'
+
 const reduce = useReducedMotion()
 onMounted(ensureTips)
 </script>
@@ -16,14 +18,14 @@ onMounted(ensureTips)
   >
     <CardTitle><h2>指标对比</h2></CardTitle>
     <div class="stack">
-      <label>
+      <div>
         优化前　8 分钟
-        <meter max="8" value="8">8</meter>
-      </label>
-      <label>
+        <Progress class="mt-1" aria-label="优化前耗时 8 分钟" :model-value="100" />
+      </div>
+      <div>
         优化后　3 分钟
-        <meter max="8" value="3">3</meter>
-      </label>
+        <Progress class="mt-1" aria-label="优化后耗时 3 分钟" :model-value="37.5" />
+      </div>
       <small>每次节省 5 分钟 · 示例数据</small>
     </div>
   </motion.section>

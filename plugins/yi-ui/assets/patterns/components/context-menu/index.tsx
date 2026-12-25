@@ -1,20 +1,31 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ensureTips } from '../../../kit/tooltip.js'
-import { mount } from './controller.js'
 import { CardTitle } from '@/components/ui/card'
+import {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+} from '@/components/ui/context-menu'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from '@/components/ui/dropdown-menu'
 import { Button } from '@/components/ui/button'
+const actions = [
+  ['查看路径', 'src/main.ts'],
+  ['查看类型', 'TypeScript'],
+]
 export default function ContextMenuPattern() {
   const reduce = useReducedMotion()
-  const root = useRef<HTMLElement>(null)
-  useEffect(() => {
-    ensureTips()
-    return mount(root.current)
-  }, [])
+  useEffect(ensureTips, [])
+  const [choice, setChoice] = useState('')
   return (
     <motion.section
-      ref={root}
       className="min-w-0 text-card-foreground"
       data-component="context-menu"
       initial={reduce ? false : { opacity: 0, y: 3 }}
@@ -24,20 +35,29 @@ export default function ContextMenuPattern() {
       <CardTitle>
         <h2>上下文菜单</h2>
       </CardTitle>
-      <Button popoverTarget="actions" type="button" variant="ghost">
-        文件操作
-      </Button>
-      <div id="actions" popover="auto">
-        <div className="stack">
-          <Button type="button" variant="ghost">
-            查看路径
-          </Button>
-          <Button type="button" variant="ghost">
-            查看类型
-          </Button>
-        </div>
-      </div>
-      <output />
+      <ContextMenu>
+        <ContextMenuTrigger className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted p-2">
+          <span>main.ts</span>
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="outline" />}>文件操作</DropdownMenuTrigger>
+            <DropdownMenuContent>
+              {actions.map(([title, value]) => (
+                <DropdownMenuItem key={title} onClick={() => setChoice(value)}>
+                  {title}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          {actions.map(([title, value]) => (
+            <ContextMenuItem key={title} onClick={() => setChoice(value)}>
+              {title}
+            </ContextMenuItem>
+          ))}
+        </ContextMenuContent>
+      </ContextMenu>
+      <output>{choice}</output>
     </motion.section>
   )
 }

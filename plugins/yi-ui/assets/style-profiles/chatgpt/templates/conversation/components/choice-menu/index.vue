@@ -1,45 +1,63 @@
 <script setup lang="ts">
-import { Button } from '@/components/ui/button'
+import { ref, computed } from 'vue'
+import { ChevronDown } from '@lucide/vue'
+import { motion } from 'motion-v'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from '@/components/ui/dropdown-menu'
+import { curve, itemClass, menuPanel, options, type Option } from '../../appearance'
+const props = defineProps<{
+  id: string
+  name: string
+  value: string
+  items: Option[]
+  reduce: boolean
+}>()
+const emit = defineEmits<{ change: [value: string] }>()
+const label = computed(() => props.items.find((x) => x.value === props.value)?.label)
+const open = ref(false)
 </script>
 <template>
-  <div id="review-menu" popover="auto" role="menu" aria-label="代码回复方式">
-    <div role="group" aria-label="分析">
-      <h3>分析</h3>
-      <Button
-        role="menuitemradio"
-        aria-checked="false"
-        data-value="diagnose"
-        type="button"
-        variant="ghost"
+  <DropdownMenu v-model:open="open">
+    <DropdownMenuTrigger
+      :id="id"
+      :data-tip="'更改' + name"
+      :aria-label="id === 'review' ? name : name + ' ' + label"
+      class="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg px-2 text-[13px] whitespace-nowrap hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+    >
+      {{ label
+      }}<motion.span :animate="{ rotate: open ? 180 : 0 }" :transition="curve(reduce)"
+        ><ChevronDown class="size-3.5 text-muted-foreground" aria-hidden="true" /></motion.span
+    ></DropdownMenuTrigger>
+    <DropdownMenuContent :class="menuPanel" align="end" :aria-label="name">
+      <motion.div
+        :initial="reduce ? false : { opacity: 0, y: -3, scale: 0.98 }"
+        :animate="{ opacity: 1, y: 0, scale: 1 }"
+        :transition="curve(reduce)"
       >
-        <svg class="icon" aria-hidden="true"><use href="#yi-icon-search" /></svg>
-        定位问题
-        <svg class="icon" aria-hidden="true"><use href="#yi-icon-check" /></svg>
-      </Button>
-      <Button
-        role="menuitemradio"
-        aria-checked="false"
-        data-value="inspect"
-        type="button"
-        variant="ghost"
-      >
-        <svg class="icon" aria-hidden="true"><use href="#yi-icon-book" /></svg>
-        解释逻辑
-        <svg class="icon" aria-hidden="true"><use href="#yi-icon-check" /></svg>
-      </Button>
-    </div>
-    <div role="group" aria-label="交付">
-      <h3>交付</h3>
-      <Button role="menuitemradio" aria-checked="false" data-value="patch" type="button" variant="ghost">
-        <svg class="icon" aria-hidden="true"><use href="#yi-icon-code" /></svg>
-        建议改动
-        <svg class="icon" aria-hidden="true"><use href="#yi-icon-check" /></svg>
-      </Button>
-      <Button role="menuitemradio" aria-checked="false" data-value="test" type="button" variant="ghost">
-        <svg class="icon" aria-hidden="true"><use href="#yi-icon-list" /></svg>
-        测试清单
-        <svg class="icon" aria-hidden="true"><use href="#yi-icon-check" /></svg>
-      </Button>
-    </div>
-  </div>
+        <DropdownMenuRadioGroup
+          :model-value="value"
+          @update:model-value="emit('change', String($event))"
+        >
+          <DropdownMenuGroup v-for="section in options(items)" :key="section.group ?? 'default'">
+            <DropdownMenuLabel v-if="section.group">{{ section.group }}</DropdownMenuLabel>
+            <DropdownMenuRadioItem
+              v-for="item in section.items"
+              :key="item.value"
+              :class="itemClass"
+              :data-tip="item.label"
+              :value="item.value"
+              >{{ item.label }}</DropdownMenuRadioItem
+            >
+          </DropdownMenuGroup>
+        </DropdownMenuRadioGroup></motion.div
+      ></DropdownMenuContent
+    >
+  </DropdownMenu>
 </template>

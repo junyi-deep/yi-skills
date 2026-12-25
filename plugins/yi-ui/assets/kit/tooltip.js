@@ -14,7 +14,8 @@ export const dismiss = () => api?.dismiss()
 export const cancelTimer = () => api?.cancelTimer()
 
 function install() {
-  const operations = 'button, a[href], summary, [role="button"], [role^="menuitem"], [data-tip]'
+  const operations =
+    'button, a[href], summary, [role="button"], [role^="menuitem"], [role="option"], [role="tab"], [data-tip]'
   const tooltip = document.createElement('div')
   tooltip.id = 'yi-icon-tooltip'
   tooltip.className = 'icon-tooltip'
@@ -33,7 +34,9 @@ function install() {
 
   function visibleLabel(trigger) {
     const label = trigger.cloneNode(true)
-    label.querySelectorAll('svg, kbd, [aria-hidden="true"], [hidden]').forEach((item) => item.remove())
+    label
+      .querySelectorAll('svg, kbd, [aria-hidden="true"], [hidden]')
+      .forEach((item) => item.remove())
     return label.textContent.replace(/\s+/g, ' ').trim()
   }
 
@@ -51,7 +54,11 @@ function install() {
   function message(trigger, label) {
     const explicit = trigger.getAttribute('data-tip')?.trim()
     if (explicit) return explicit
-    if (trigger.matches('summary')) return `${trigger.parentElement.open ? '收起' : '展开'}：${label}`
+    if (trigger.getAttribute('data-slot') === 'select-trigger') return '选择' + label
+    if (trigger.matches('[data-slot="accordion-trigger"], [data-slot="collapsible-trigger"]'))
+      return (trigger.getAttribute('aria-expanded') === 'true' ? '收起：' : '展开：') + label
+    if (trigger.matches('summary'))
+      return `${trigger.parentElement.open ? '收起' : '展开'}：${label}`
     return label
   }
 
@@ -133,7 +140,9 @@ function install() {
     dismiss()
     if (!trigger.isConnected || !trigger.checkVisibility()) return
     // 留在当前模态范围内，使用户也能将指针移入气泡阅读。
-    const modal = trigger.closest('dialog:modal')
+    const modal = trigger.closest(
+      'dialog:modal, [role="dialog"], [role="alertdialog"], [data-slot="dropdown-menu-content"], [data-slot="select-content"]',
+    )
     ;(modal || document.body).append(tooltip)
     tooltip.showPopover()
     visibleFor = trigger
@@ -143,7 +152,7 @@ function install() {
         subtree: true,
         childList: true,
         characterData: true,
-        attributeFilter: ['data-tip', 'aria-label', 'aria-labelledby'],
+        attributeFilter: ['data-tip', 'aria-label', 'aria-labelledby', 'aria-expanded'],
       })
   }
 
@@ -161,7 +170,7 @@ function install() {
     }
     dismiss()
     pendingFor = trigger
-    timer = setTimeout(() => show(trigger), 350)
+    timer = setTimeout(() => show(trigger), 250)
   })
 
   document.addEventListener('pointerout', (event) => {

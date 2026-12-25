@@ -1,3 +1,5 @@
-# 单选菜单
+# 回复方式菜单
 
-`mountOptionMenu(trigger, menu, onSelect)` 给按钮和原生弹出层绑定选项。弹出层使用 `role="menu"`，选项使用 `role="menuitemradio"`，通过 `data-value` 提供稳定值。方向键、Home、End 可导航，Escape 和选中操作会回焦触发按钮。引用同目录 CSS 获取层级、边界和克制的入场反馈。
+用 DropdownMenuRadioGroup 显示模型、模式、影响与当前选择。支持方向键、Home、End、确认和取消。选择影响下一次发送。
+
+[React](index.tsx) 和 [Vue](index.vue) 使用相同的[工作区类型与状态](../../desk.ts)。

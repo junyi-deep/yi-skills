@@ -51,16 +51,16 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(page.locator(composer)).toHaveCSS('outline-width', '2px')
       await expect(page.locator(composer)).toHaveCSS('border-radius', profile.tokens[isChat ? 'radius-compact' : 'radius-composer'])
       await role(page, isChat ? '[data-mode=chat]' : '.item.current', 'background-color', 'accent-soft')
-      const other = isChat ? '[data-mode=code]' : '[data-topic="阅读笔记"]'
+      const other = isChat ? '[data-mode=work]' : '[data-topic="阅读笔记"]'
       await page.locator(other).hover()
       await role(page, other, 'background-color', 'hover')
       await page.mouse.down()
       await expect(page.locator(other)).toHaveCSS('transform', 'none')
       await page.mouse.up()
       await page.keyboard.press('Control+k')
-      await role(page, 'dialog', 'background-color', 'panel')
-      await expect(page.locator('dialog')).toHaveCSS('border-radius', profile.tokens['radius-dialog'])
-      await expect(page.locator('dialog')).toHaveCSS('transition-duration', /^(0s,?\s*)+$/)
+      await role(page, '[role=dialog]', 'background-color', 'panel')
+      await expect(page.locator('[role=dialog]')).toHaveCSS('border-radius', profile.tokens['radius-dialog'])
+      await expect(page.locator('[role=dialog]')).toHaveCSS('transition-duration', /^(0s,?\s*)+$/)
     })
   }
 }
@@ -71,6 +71,7 @@ test('触控布局的主要操作和模式切换目标至少为 44px', async ({ 
   try {
     for (const path of [chat + 'workspace/', tool + 'workspace/', tool + 'components/', website + 'home/']) {
       await page.goto(path)
+      await page.locator('#root :is(button,a):visible').first().waitFor()
       const small = await page.locator('button:visible, summary:visible, .choices label:visible, .rail a:visible, site-header a:visible').evaluateAll(
         items => items.filter(el => el.getBoundingClientRect().width < 44 || el.getBoundingClientRect().height < 44)
           .map(el => el.id || el.className))
@@ -87,6 +88,6 @@ test('拾页无法保存主题时保留原设置和选中值', async ({ page }) 
   await page.goto(tool + 'components/')
   await page.locator('#theme-toggle').click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
-  await expect(page.locator('#theme input[value=system]')).toBeChecked()
+  await expect(page.locator('#theme-system')).toBeChecked()
   await expect(page.locator('#toast')).toContainText('保存失败')
 })

@@ -5,6 +5,8 @@ description: 通过 yi-ui Playground、Registry 或模板库查找、安装和�
 
 # 页面与组件模板库
 
+每次新增或编辑 UI 都要按[控件使用规范](../../references/component-policy.md)选择对应组件。禁止在业务层直接使用原生控件，含系统下拉、临时回退和动态内容。交付前用 `check-controls` 检查变动源码，展开弹层复核键盘、触屏和图标提示。
+
 先用[组件检索与预览](../../references/component-workflow.md)查询已有实现。按[组件架构](../../references/component-architecture.md)在 Playground 核对框架、源码、状态和依赖。需要安装时按[官方技能](../../references/upstream.md)选 CLI 和匹配的 Registry。沉淀时补齐场景、状态、规则和可运行入口，再用 component inspect 验证发现结果。
 
 复用与沉淀时验证[紧凑布局与渐进式披露](../../references/compact-disclosure.md)，按页面和组件的实际功能匹配[场景交互规则](../../references/interaction-rules.md)。交接时记录适用条件、默认可见的主任务、披露入口、风险提示和静态替代。

@@ -1,40 +1,11 @@
-:root { --reply-step: 420ms; }
-:root[data-motion='reduce'] { --reply-step: 0ms; }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin: 0; font: 15px/1.6 var(--yi-font-body); color: var(--yi-ink); background: var(--yi-canvas); }
-a { color: inherit; text-underline-offset: .22em; }
-button, textarea, input { color: inherit; font: inherit; }
-button { border: 0; background: transparent; cursor: pointer; border-radius: var(--yi-radius-control); transition: background var(--yi-motion-fast), transform var(--yi-motion-fast); }
-button:disabled { cursor: default; opacity: .43; }
-button:not(:disabled):active { transform: translateY(1px); }
-:focus-visible { outline: 2px solid var(--yi-focus); outline-offset: 3px; }
-.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-.skip:focus { position: fixed; z-index: 5; top: 10px; left: 10px; padding: 6px 12px; background: var(--yi-panel); }
-.quiet { min-height: 32px; padding: 5px 8px; color: var(--yi-muted); }
-.quiet:hover:not(:disabled) { background: var(--yi-hover); color: var(--yi-ink); }
-.bordered { border: var(--yi-border-width) solid var(--yi-line); }
-.page-top { min-height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 8px clamp(13px, 3vw, 31px); gap: 8px; }
-.page-top a { font-size: .81rem; }
-.muted { color: var(--yi-muted); }
-.content { width: min(710px, calc(100% - 36px)); margin: 45px auto; }
-.content h1 { font-size: clamp(1.45rem, 4vw, 2rem); margin: 0 0 8px; }
-@keyframes enter { from { opacity: .28; transform: translateY(4px); } }
-[data-motion="reduce"] *, [data-motion="reduce"] *::before, [data-motion="reduce"] *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
-@media (prefers-reduced-motion: reduce) {
-  :root { --reply-step: 0ms; }
-  *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+/* Tailwind 负责控件样式。仅为触屏扩展命中区，且禁用浏览器自带的搜索清空图标。 */
+.yi-conversation {
+  -webkit-font-smoothing: antialiased;
 }
-.icon { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
-.page-top a, .choice { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 6px 10px; border-radius: var(--yi-radius-nav); }
-.page-top a:hover, .choice:hover, .choice[aria-expanded=true] { background: var(--yi-hover); }
-[popover], dialog { padding: 6px; border: var(--yi-border-width) solid var(--yi-line); border-radius: var(--yi-radius-panel); box-shadow: var(--yi-shadow-float); color: var(--yi-ink); background: var(--yi-panel); }
-[popover]:popover-open, dialog[open] { animation: enter var(--yi-motion-menu) var(--yi-motion-ease); }
-dialog::backdrop { background: var(--yi-backdrop); }
-:root[data-motion=reduce] button:active { transform: none; }
-@media (prefers-reduced-motion: reduce) { button:not(:disabled):active { transform: none; } }
-:root { accent-color: var(--yi-ink); }
-::selection { color: var(--yi-on-accent); background: var(--yi-accent); }
-@media (pointer: coarse), (max-width: 740px) {
-  button, button:not(:disabled), .page-top a { min-width: 44px; min-height: 44px; }
+@media (pointer: coarse) {
+  .yi-conversation :is(button, a[href]),
+  [data-slot='dropdown-menu-content'] [role^='menuitem'] {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }

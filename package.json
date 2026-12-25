@@ -18,9 +18,10 @@
     "test:browser": "playwright test",
     "test:platforms": "tsx tests/platforms.ts",
     "ui:build": "node tools/yi-studio/build.mjs",
-    "ui:check": "pnpm ui:typecheck && node tools/yi-studio/build.mjs --check && python3 plugins/yi-ui/scripts/sync_upstream.py --check",
+    "ui:check": "pnpm ui:controls && pnpm ui:typecheck && node tools/yi-studio/build.mjs --check && python3 plugins/yi-ui/scripts/sync_upstream.py --check",
     "ui:sync": "node tools/yi-studio/sync-primitives.mjs",
-    "ui:typecheck": "tsc -p tools/yi-studio/tsconfig.json && vue-tsc -p tools/yi-studio/tsconfig.vue.json"
+    "ui:typecheck": "tsc -p tools/yi-studio/tsconfig.json && vue-tsc -p tools/yi-studio/tsconfig.vue.json",
+    "ui:controls": "python3 plugins/yi-ui/scripts/yi_ui.py check-controls plugins/yi-ui/assets/style-profiles plugins/yi-ui/assets/patterns/components tools/yi-studio/playground"
   },
   "devDependencies": {
     "@antv/infographic": "0.2.20",
@@ -51,6 +52,7 @@
     "reka-ui": "2.13.0",
     "tailwindcss": "4.3.5",
     "tsx": "^4.21.0",
+    "tw-animate-css": "1.5.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.0",
     "vue": "3.5.48",

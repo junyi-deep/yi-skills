@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ensureTips } from '../../../kit/tooltip.js'
 import { mount } from './controller.js'
+import { Label } from '@/components/ui/label'
+import { Input } from '@/components/ui/input'
 import { CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 export default function AttachmentPattern() {
@@ -25,13 +27,18 @@ export default function AttachmentPattern() {
         <h2>附件预览</h2>
       </CardTitle>
       <div className="stack">
-        <label className="upload">
+        <Label className="upload">
           <svg className="icon" aria-hidden="true">
             <use href="#folder" />
           </svg>
           选择或拖入图片
-          <input type="file" data-tip="从本机选择图片" accept="image/png,image/jpeg,image/webp" />
-        </label>
+          <Input
+            type="file"
+            aria-label="选择本地图片"
+            data-tip="从本机选择图片"
+            accept="image/png,image/jpeg,image/webp"
+          />
+        </Label>
         <img hidden width="120" alt="所选图片预览" />
         <output>仅在本地预览</output>
         <Button hidden type="button" variant="ghost">

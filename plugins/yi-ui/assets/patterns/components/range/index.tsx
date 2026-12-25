@@ -1,19 +1,22 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ensureTips } from '../../../kit/tooltip.js'
-import { mount } from './controller.js'
 import { CardTitle } from '@/components/ui/card'
+import { Slider } from '@/components/ui/slider'
+
 export default function RangePattern() {
   const reduce = useReducedMotion()
-  const root = useRef<HTMLElement>(null)
+  useEffect(ensureTips, [])
+  const [values, setValues] = useState([0.7])
+  const field = useRef<HTMLDivElement>(null)
+  const labelId = useId()
   useEffect(() => {
-    ensureTips()
-    return mount(root.current)
-  }, [])
+    // shadcn 将外层属性传给滑块组，键盘实际聚焦在 Base UI 滑块内部。
+    field.current?.querySelector('[data-slot=slider-thumb] input')?.setAttribute('aria-labelledby', labelId)
+  }, [labelId])
   return (
     <motion.section
-      ref={root}
       className="min-w-0 text-card-foreground"
       data-component="range"
       initial={reduce ? false : { opacity: 0, y: 3 }}
@@ -23,11 +26,18 @@ export default function RangePattern() {
       <CardTitle>
         <h2>连续参数</h2>
       </CardTitle>
-      <label>
-        采样温度
-        <input type="range" min="0" max="2" step=".1" value=".7" />
-      </label>
-      <output>0.7</output>
+      <div ref={field} className="grid gap-3">
+        <span id={labelId}>采样温度</span>
+        <Slider
+          aria-labelledby={labelId}
+          min={0}
+          max={2}
+          step={0.1}
+          value={values}
+          onValueChange={(value) => setValues(Array.isArray(value) ? value : [value])}
+        />
+      </div>
+      <output>{values[0].toFixed(1)}</output>
     </motion.section>
   )
 }

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>织语 · 专注输入</title>
+  <link rel="stylesheet" href="../../../_yi-ui/runtime/theme.css">
+  <link rel="stylesheet" href="../../../../tokens.css">
+  <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../components/status/index.css">
+  <link rel="stylesheet" href="../../components/composer/index.css">
+  <style>
+    .content { margin-block-start: clamp(30px, 12vh, 115px); max-width: 545px; }
+    #response { font-size: 1rem; white-space: pre-wrap; line-height: 2; overflow-wrap: anywhere; }
+    .focus-heading { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+    .focus-heading button { display: grid; min-height: 32px; padding: 0; place-items: center; border-radius: var(--yi-radius-control); width: 32px; height: 32px; cursor: pointer; }
+    .focus-heading button { anchor-name: --attachment-help; }
+    #attachment-help { position-anchor: --attachment-help; position-area: block-end span-inline-start; margin: 4px 0 0; padding: 10px 12px; width: max-content; max-width: calc(100vw - 36px); }
+    #attachment-help p { margin: 0; }
+    @media (max-width: 740px), (pointer: coarse) { .focus-heading button { width: 44px; height: 44px; } }
+    #response:empty { display: none; }
+  </style>
+  <link rel="stylesheet" href="../../components/icon-tooltip/index.css">
+</head>
+<body class="yi-template">
+<div id="root" data-item="conversation-focus" style="display:contents"></div>
+<script src="../../../_yi-ui/runtime/load.js"></script>
+</body>
+</html>

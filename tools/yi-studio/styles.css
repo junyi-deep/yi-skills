@@ -1,4 +1,6 @@
 @import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "./vendor/react/tailwind.css";
 @import "../../plugins/yi-ui/assets/kit/theme.css";
 @import "../../plugins/yi-ui/assets/kit/controls.css";
 @import "../../plugins/yi-ui/assets/kit/tooltip.css";

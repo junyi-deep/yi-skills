@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ensureTips } from '../../../kit/tooltip.js'
 import { mount } from './controller.js'
+import { Separator } from '@/components/ui/separator'
 import { CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 export default function SplitViewPattern() {
@@ -32,7 +33,8 @@ export default function SplitViewPattern() {
         }}
       >
         <span>任务记录</span>
-        <div
+        <Separator
+          orientation="vertical"
           tabIndex={0}
           aria-label="调整左栏"
           data-tip="拖动或按左右键调整，双击适配"

@@ -1,19 +1,40 @@
+import { motion } from 'motion/react'
 import { buttonVariants } from '@/components/ui/button'
-export default function SiteHeader({ current }: { current: string }) {
+import { navigation, serif } from '../../site'
+export default function SiteHeader({
+  current,
+  reduced,
+}: {
+  current: 'home' | 'guide'
+  reduced: boolean
+}) {
   return (
-    <header className="site-header">
-      <nav aria-label="站点导航">
-        {[
-          ['home', '拾页'],
-          ['guide', '使用指南'],
-        ].map(([id, label]) => (
+    <header className="site-header mx-auto max-w-[1160px] px-5 md:px-10">
+      <nav
+        aria-label="站点导航"
+        className="flex items-center justify-between border-b border-border py-4"
+      >
+        {navigation.map(([id, label]) => (
           <a
             key={id}
-            className={buttonVariants({ variant: 'link' })}
             href={'../' + id + '/'}
-            aria-current={current === id ? 'page' : undefined}
+            aria-current={id === current ? 'page' : undefined}
+            className={buttonVariants({
+              variant: 'ghost',
+              className:
+                'relative h-11 rounded-xl ' +
+                (id === 'home' ? serif + ' text-[23px] font-semibold' : 'text-sm'),
+            })}
           >
             {label}
+            {id === current && (
+              <motion.span
+                className="absolute inset-x-3 bottom-1 h-px origin-left bg-primary"
+                initial={reduced ? false : { scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: reduced ? 0 : 0.22 }}
+              />
+            )}
           </a>
         ))}
       </nav>

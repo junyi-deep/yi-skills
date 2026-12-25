@@ -1,5 +1,7 @@
 # 组件架构与 Registry
 
+每次新增或编辑 UI 都要按[控件使用规范](../references/component-policy.md)选择对应组件。禁止在业务层直接使用原生控件，含系统下拉、临时回退和动态内容。交付前用 `check-controls` 检查变动源码，展开弹层复核键盘、触屏和图标提示。
+
 框架、风格与功能分别选择。例子中的 `cc-switch` 代表切换台风格，`switchboard` 代表供应商管理模板，`react` 或 `vue` 决定采用哪份源码。组件交互和信息架构在两端保持一致。
 
 ## 从目标工程选入口
@@ -29,14 +31,14 @@
 
 ### 单次使用
 
-在插件目录执行 `python3 scripts/yi_ui.py registry inspect model-picker --framework react` 或将框架改为 `vue`。核对 `path`、`dependencies`、`registryDependencies` 和 `files`，在目标项目目录执行返回的 `command`。下例固定到 yi-ui 0.9.0 的模型选择器和本版[锁定的 CLI](../assets/kit/versions.json)。
+在插件目录执行 `python3 scripts/yi_ui.py registry inspect model-picker --framework react` 或将框架改为 `vue`。核对 `path`、`dependencies`、`registryDependencies` 和 `files`，在目标项目目录执行返回的 `command`。下例固定到 yi-ui 0.10.0 的模型选择器和本版[锁定的 CLI](../assets/kit/versions.json)。
 
 ```sh
-npx shadcn@4.24.1 add 'https://raw.githubusercontent.com/junyi-deep/yi-skills/yi-ui@0.9.0/plugins/yi-ui/assets/registry/react/model-picker.json'
+npx shadcn@4.24.1 add 'https://raw.githubusercontent.com/junyi-deep/yi-skills/yi-ui@0.10.0/plugins/yi-ui/assets/registry/react/model-picker.json'
 ```
 
 ```sh
-npx shadcn-vue@2.9.0 add 'https://raw.githubusercontent.com/junyi-deep/yi-skills/yi-ui@0.9.0/plugins/yi-ui/assets/registry/vue/model-picker.json'
+npx shadcn-vue@2.9.0 add 'https://raw.githubusercontent.com/junyi-deep/yi-skills/yi-ui@0.10.0/plugins/yi-ui/assets/registry/vue/model-picker.json'
 ```
 
 也可将网址换成已安装插件内对应 JSON 的实际文件路径。离线读取源码无需 CLI，安装缺失的依赖仍需项目缓存或网络。
@@ -48,7 +50,7 @@ npx shadcn-vue@2.9.0 add 'https://raw.githubusercontent.com/junyi-deep/yi-skills
 ```json
 {
   "registries": {
-    "@yi-ui": "https://raw.githubusercontent.com/junyi-deep/yi-skills/yi-ui@0.9.0/plugins/yi-ui/assets/registry/react/{name}.json"
+    "@yi-ui": "https://raw.githubusercontent.com/junyi-deep/yi-skills/yi-ui@0.10.0/plugins/yi-ui/assets/registry/react/{name}.json"
   }
 }
 ```
@@ -56,3 +58,9 @@ npx shadcn-vue@2.9.0 add 'https://raw.githubusercontent.com/junyi-deep/yi-skills
 - [React CLI](upstream/shadcn/cli.md) 可先用 `npx shadcn@4.24.1 add @yi-ui/model-picker --dry-run` 检查写入路径。确认覆盖范围后执行 `npx shadcn@4.24.1 add @yi-ui/model-picker`。
 - [Vue CLI](upstream/shadcn-vue/cli.md) 先用 `npx shadcn-vue@2.9.0 view @yi-ui/model-picker` 查看条目，再用 `npx shadcn-vue@2.9.0 add @yi-ui/model-picker`。当前快照记载的 Vue CLI 不支持 `add --dry-run`。
 - 安装后核对导入路径、主题、图标气泡和依赖差异。用宿主构建并按[质量标准](quality-standards.md)走完主流程。注册表提供源码，已复制到项目中的代码需要单独比对和合并更新。
+
+## 在宿主中打开完整模板
+
+- 模板条目为 `chatgpt`、`tool-app`、`website`、`cc-switch`。React 采用 Base Nova，Vue 采用 Reka Nova。使用 `components/yi-ui/<条目>/index.tsx` 或 `index.vue` 作为客户端入口。确认 Tailwind v4 能扫描安装目录，宿主 shadcn 主题已使用背景、文字和主色等语义变量。
+- 同一模板内使用 `?yi-page=settings` 等参数打开对应页面，刷新和后退仍可用。官网跨模板的「体验工作区」指向 `/workspace/`，接入时在该路由挂载 `tool-app`，或把 `website/site.ts` 中的 `desk` 改为实际工作区地址。已有路由器的应用可直接导入模板下的 `pages/<页面>/index`，保留入口样式和风格标识。
+- 模板入口用 `data-yi-style` 决定整页主题并覆盖弹层。一个文档展示一个完整风格，并排比较使用工坊中的独立预览框。嵌入局部组件时按宿主主题配置语义颜色。演示交互保留本地状态，真实业务须替换会话、文件和存储逻辑。

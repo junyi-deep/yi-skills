@@ -3,6 +3,7 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { motion, useReducedMotion } from 'motion-v'
 import { ensureTips } from '../../../kit/tooltip.js'
 import { mount } from './controller.js'
+import { Separator } from '@/components/ui/separator'
 import { CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 const reduce = useReducedMotion()
@@ -26,7 +27,9 @@ onBeforeUnmount(() => cleanup?.())
     <CardTitle><h2>可调分栏</h2></CardTitle>
     <div style="display: grid; grid-template-columns: var(--left, 45%) 14px 1fr; align-items: center">
       <span>任务记录</span>
-      <div
+      <Separator
+        orientation="vertical"
+        :decorative="false"
         tabindex="0"
         aria-label="调整左栏"
         data-tip="拖动或按左右键调整，双击适配"

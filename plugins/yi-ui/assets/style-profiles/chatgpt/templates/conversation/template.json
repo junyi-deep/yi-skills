@@ -1,5 +1,5 @@
 {
   "name": "织语 · 智能体工作台",
-  "description": "包含对话、工作、代码演示，以及专注输入和设置。",
+  "description": "ChatGPT 对话与工作、独立的 Codex 视图、专注输入和设置。",
   "entry": "pages/workspace/index.html"
 }
