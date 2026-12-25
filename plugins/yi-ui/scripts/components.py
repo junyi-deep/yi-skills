@@ -4,6 +4,8 @@ from pathlib import Path
 import json
 import re
 import subprocess
+from urllib.parse import urlencode
+import webbrowser
 
 import yaml
 
@@ -13,6 +15,70 @@ from template_library import template_catalog, validate_id
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 PATTERNS = ASSETS / "patterns"
 RECIPES = PATTERNS / "recipes.yaml"
+REGISTRY = ASSETS / "registry"
+PLAYGROUND = ASSETS / "playground"
+
+
+def read_json(file):
+    return json.loads(file.read_text(encoding="utf-8"))
+
+
+def preview_link(path, framework):
+    """保留旧档案和用户 HTML 的原始入口，只有双框架页面才需要运行时参数。"""
+    if not path:
+        return None
+    entry = Path(path)
+    url = entry.as_uri()
+    if entry.with_name("index.tsx").is_file() and entry.with_name("index.vue").is_file():
+        return url + "?framework=" + framework
+    return url
+
+
+def run_registry(args, library):
+    target, warnings = library.target(library.selection())
+    framework = target["framework"]
+    versions = read_json(ASSETS / "kit/versions.json")[framework]
+    target["previewVersion"] = versions["engine"]
+    directory = REGISTRY / framework
+    items = read_json(directory / "registry.json")["items"]
+    if args.command == "playground":
+        path = (PLAYGROUND / "index.html").resolve(strict=True)
+        params = {"framework": framework}
+        if args.item:
+            if not any(item["name"] == args.item for item in items):
+                raise ValueError("未知条目，请运行 registry list")
+            params["item"] = args.item
+        if args.profile:
+            _, _, profile = library.resolve("builtin:" + args.profile.removeprefix("builtin:"))
+            params["profile"] = profile["id"]
+        url = path.as_uri() + "?" + urlencode(params)
+        if args.open and not webbrowser.open(url):
+            warnings.append("未能打开浏览器，请手动访问返回的地址。")
+        return {**target, "warnings": warnings, "path": str(path), "url": url}
+
+    # package.json 也随 DSH 包分发。安装时引用固定的插件发布标签。
+    version = read_json(ASSETS.parent / "package.json")["version"]
+    cli = "shadcn" if framework == "react" else "shadcn-vue"
+    cli_version = versions["cli"]
+    base = f"https://raw.githubusercontent.com/junyi-deep/yi-skills/yi-ui@{version}/plugins/yi-ui/assets/registry"
+
+    def describe(item, *, detail=False):
+        name = validate_id(item["name"])
+        path = directory / (name + ".json")
+        url = f"{base}/{framework}/{name}.json"
+        data = read_json(path) if detail else {key: item[key] for key in ("name", "title", "description", "type") if key in item}
+        return {**data, **target, "warnings": warnings, "path": str(path),
+                "url": url, "command": f"npx {cli}@{cli_version} add {url}"}
+
+    if args.action == "list":
+        query = args.query.strip().casefold()
+        return [describe(item) for item in items
+                if query in " ".join(item.get(key, "") for key in ("name", "title", "description", "type")).casefold()]
+    name = validate_id(args.query)
+    for item in items:
+        if item["name"] == name:
+            return describe(item, detail=True)
+    raise ValueError(f"没有找到注册表条目 {name}，请运行 registry list")
 
 
 def metadata(directory):
@@ -36,19 +102,24 @@ def metadata(directory):
     return {"name": title.lstrip("# ") or directory.name, "description": body.strip()[:450]}
 
 
-def catalog(library, reference):
+def catalog(library, reference, framework):
     result = []
+    entry = "index.tsx" if framework == "react" else "index.vue"
     for template in template_catalog(library, reference):
         for path in template["components"]:
             directory = Path(path)
             preview = next((directory / name for name in ("preview.html", "index.html")
                             if (directory / name).is_file() and not (directory / name).is_symlink()), None)
+            source = directory / entry
+            page = str(preview) if preview else template["entry"]
             result.append({**metadata(directory), "id": directory.name, "template": template["id"],
-                           "path": path, "preview": str(preview) if preview else template["entry"]})
+                           "entry": str(source) if source.is_file() and not source.is_symlink() else page,
+                           "path": path, "preview": page, "previewUrl": preview_link(page, framework)})
     for file in sorted((PATTERNS / "components").glob("*/component.yaml")):
         data = metadata(file.parent)
         data["rules"] = [str(rule).zfill(2) for rule in data.get("rules", [])]
-        result.append({**data, "id": file.parent.name, "template": "shared",
+        result.append({**data, "id": file.parent.name, "template": "shared", "framework": framework,
+                       "entry": str(file.parent / entry), "registry": str(REGISTRY / framework / (file.parent.name + ".json")),
                        "path": str(file.parent), "assets": str(PATTERNS)})
     return result
 
@@ -79,33 +150,26 @@ def select(items, identifier):
     return matches[0]
 
 
-def preview(items, resolved, target, title, layout="component"):
+def preview(item, resolved, target, *, recipe=False):
     if target.suffix.lower() != ".html":
         raise ValueError("组件预览需要 .html 路径")
     if target.exists():
         raise ValueError("预览文件已存在，请指定新路径")
-    tooltip = ASSETS / "style-profiles/claude-desktop/templates/tool-app/components/icon-tooltip"
-    css = [token_text(resolved), (tooltip / "index.css").read_text(), (PATTERNS / "gallery.css").read_text()]
-    scripts = [(tooltip / "index.js").read_text(), (PATTERNS / "gallery.js").read_text()]
-    sections = []
-    for item in items:
-        if item["template"] != "shared":
-            raise ValueError("模板组件请从其 preview 或 path 入口运行")
-        name = validate_id(item["id"])
-        directory = PATTERNS / "components" / name
-        content = (directory / "index.html").read_text(encoding="utf-8")
-        sections.append(f'<section data-component="{name}"><h2>{escape(item["name"])}</h2>{content}</section>')
-        script = directory / "index.js"
-        if script.is_file():
-            scripts.append(f'{{const root = document.querySelector(\'[data-component="{name}"]\');\n'
-                           + script.read_text(encoding="utf-8") + "\n}")
-    icons = (tooltip.parents[1] / "icons.svg").read_text().replace("<svg ", '<svg width="0" height="0" style="position:absolute" aria-hidden="true" ', 1)
+    name = validate_id(item["id"])
+    layout = name if recipe else "component"
+    runtime = ASSETS / "runtime"
+    css = [(runtime / "theme.css").read_text(encoding="utf-8"), token_text(resolved),
+           (PATTERNS / "gallery.css").read_text(encoding="utf-8")]
+    styles = re.sub("</style", lambda match: "<\\/" + match[0][2:], "\n".join(css), flags=re.I)
+    script = (runtime / (resolved["framework"] + ".js")).read_text(encoding="utf-8")
+    script = re.sub("</script", lambda match: "<\\/" + match[0][2:], script, flags=re.I)
+    sprite = ASSETS / "style-profiles/claude-desktop/templates/tool-app/icons.svg"
+    icons = sprite.read_text(encoding="utf-8").replace("<svg ", '<svg width="0" height="0" style="position:absolute" aria-hidden="true" ', 1)
     html = f"""<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)}</title><style>{' '.join(css)}</style></head>
-<body class="{layout}">{icons}<main><header><h1>{escape(title)}</h1><button id="theme" data-tip="切换深色模式" aria-label="深色模式" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#moon"/></svg></button></header>
-<div class="gallery">{''.join(sections)}</div></main>
-<script>{chr(10).join(scripts)}</script></body></html>"""
+<html lang="zh-CN" data-framework="{resolved['framework']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(item["name"])}</title><style>{styles}</style></head>
+<body class="{layout}">{icons}<div id="root" data-item="{name}" style="display:contents"></div>
+<script>{script}</script></body></html>"""
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("x", encoding="utf-8") as stream:
         stream.write(html)
@@ -128,15 +192,19 @@ def check_page(args, library):
 
 def run_components(args, library, environment):
     resolved = library.project_resolution()
+    framework = resolved["framework"]
     if args.profile:
         profile, chain = library.inherited(library.resolve(args.profile))
-        resolved = {"reference": args.profile, "profile": profile, "resources": [str(path) for _, path, _ in chain]}
-    items = catalog(library, resolved["reference"])
+        resolved.update(reference=args.profile, profile=profile, resources=[str(path) for _, path, _ in chain])
+    items = catalog(library, resolved["reference"], framework)
     recipes = yaml.safe_load(RECIPES.read_text(encoding="utf-8"))
     query = args.query
     for recipe in recipes:
         shots = PATTERNS / "references" / recipe["id"]
         recipe["references"] = [str(path) for path in sorted(shots.glob("*.png"))]
+        recipe["framework"] = framework
+        recipe["entry"] = str(REGISTRY / framework / (recipe["id"] + ".json"))
+        recipe["preview"] = str(PLAYGROUND / framework / (recipe["id"] + ".html"))
     if args.command == "recipe":
         matches = ordered(recipes, query)
         if args.action == "list":
@@ -144,7 +212,7 @@ def run_components(args, library, environment):
         recipe = select_recipe(recipes, query)
         shared = [select(items, "shared/" + name) for name in recipe["components"]]
         if args.action == "preview":
-            return preview(shared, resolved, Path(args.out or query+".html"), recipe["name"], recipe["id"])
+            return preview(recipe, resolved, Path(args.out or query + ".html"), recipe=True)
         return {**recipe, "implementations": shared}
     if args.action == "search":
         return ordered(items, query)
@@ -158,13 +226,14 @@ def run_components(args, library, environment):
                 picked = related
             else:
                 picked.extend(item for item in related if item not in picked)
-        return {"profile": resolved["reference"], "recipe": matches[0] if matches else None,
+        return {"profile": resolved["reference"], "framework": framework, "frameworkVersion": resolved["frameworkVersion"],
+                "warnings": resolved["warnings"], "recipe": matches[0] if matches else None,
                 "projectComponents": environment["localComponents"], "libraries": environment["componentLibraries"],
                 "components": picked, "impeccableCandidates": environment["impeccableSkillFiles"]}
     item = select(items, query)
     if args.action == "inspect" or item["template"] != "shared":
         return item
-    return preview([item], resolved, Path(args.out or item["id"]+".html"), item["name"])
+    return preview(item, resolved, Path(args.out or item["id"] + ".html"))
 
 
 def select_recipe(recipes, name):

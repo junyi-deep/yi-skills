@@ -1,0 +1,106 @@
+{
+  "react/components/ui/button.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/button.json",
+    "sha256": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b"
+  },
+  "react/components/ui/input.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/input.json",
+    "sha256": "dab990dfefa0ba78854ab6602ad074270dba9d7d1262184d9bfbb62bd990903b"
+  },
+  "react/components/ui/textarea.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/textarea.json",
+    "sha256": "82601c91ffc6c727d924162c78d7cb853114bcced4e2eb922a68ca12d4239c0f"
+  },
+  "react/components/ui/badge.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/badge.json",
+    "sha256": "d9fb280e266119c4b62a4c518e63152de27b094c68d3e5f8929d05bfb0c1bc6c"
+  },
+  "react/components/ui/card.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/card.json",
+    "sha256": "645c3d73e387a99f1492220cc619453b0c7f5454134ee3cd548be7a80f7eccde"
+  },
+  "react/components/ui/separator.tsx": {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/separator.json",
+    "sha256": "9a80ff8c110e0c55489509f4f82ebcc929c0174b59544047147b7134f86a54e7"
+  },
+  "react/LICENSE": {
+    "url": "https://raw.githubusercontent.com/shadcn-ui/ui/main/LICENSE.md",
+    "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+  },
+  "vue/components/ui/button/Button.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/button.json",
+    "sha256": "73015e73b2c23b3a1b3aa24468a0977dd1f6fe987e92c1402f3528335f9b9f09"
+  },
+  "vue/components/ui/button/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/button.json",
+    "sha256": "22802c293ea7e558307703f0db450bbdee3d2adb4b2bf48ebff287fed1a3f265"
+  },
+  "vue/components/ui/input/Input.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/input.json",
+    "sha256": "87db545e9063426bd2280db8ea4b859878885e0acb6f872fbf5d4c51e8b7ffd1"
+  },
+  "vue/components/ui/input/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/input.json",
+    "sha256": "09ebfb7b7805ec2c311ba2285b6f4ba2592f85244e1abe12c0dc2ac106c10318"
+  },
+  "vue/components/ui/textarea/Textarea.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/textarea.json",
+    "sha256": "34dacfa95caaaa166274949f96687ddde4768cfdcc54a1a0fff902bc944cc8e0"
+  },
+  "vue/components/ui/textarea/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/textarea.json",
+    "sha256": "1b7316231e53ee33c5e1536c24066a28655b9ccfeac9ccba5ff90a531ba07cf6"
+  },
+  "vue/components/ui/badge/Badge.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/badge.json",
+    "sha256": "0bac92fc7be25b694806dcd1fd0bc37c96e883a77d6738efb924d0fb61f70a00"
+  },
+  "vue/components/ui/badge/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/badge.json",
+    "sha256": "f2b297030434460b8280ddee4b58fcab828d12d934ae4721732507888c8c0416"
+  },
+  "vue/components/ui/card/Card.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/card.json",
+    "sha256": "5831d39ded42d2ab0893f02a3dc60848d72aca0d6ab56a10eb2dcbd60725abc4"
+  },
+  "vue/components/ui/card/CardAction.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/card.json",
+    "sha256": "a4e1eca930136b20a325d655d41286fd96d4db2fe8567525e328d3932f76c3ad"
+  },
+  "vue/components/ui/card/CardContent.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/card.json",
+    "sha256": "23e9be8cadcc11ce342255822ce27770538e222ed8c66af3448e71885c475b72"
+  },
+  "vue/components/ui/card/CardDescription.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/card.json",
+    "sha256": "6918e128a4bbfef77328a12340c0002e8be65ec1c40662caeb31641de41199c5"
+  },
+  "vue/components/ui/card/CardFooter.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/card.json",
+    "sha256": "582db80e39a680174c7f895a4a8db4f5975281d760208fa7eef65aad2d185854"
+  },
+  "vue/components/ui/card/CardHeader.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/card.json",
+    "sha256": "b91c78b588e1cd2afc28fbc13e5ffdaa5053670709b7a467ef13ad59c38578fb"
+  },
+  "vue/components/ui/card/CardTitle.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/card.json",
+    "sha256": "982850ce7d21d5afb8f0e687693f9a104a58a414b4caddc39f00eff6a9b1c5fc"
+  },
+  "vue/components/ui/card/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/card.json",
+    "sha256": "c30265270af4ea825c57d5e445365209c2edd26752ab628abcb8874f880edab0"
+  },
+  "vue/components/ui/separator/Separator.vue": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/separator.json",
+    "sha256": "b05270591a78df86f0c1c7b6e68ea69dc232ece0da405f8373d3df011e7885db"
+  },
+  "vue/components/ui/separator/index.ts": {
+    "url": "https://www.shadcn-vue.com/r/styles/reka-nova/separator.json",
+    "sha256": "5e79dd5256c2212bb1fad479a2c967d5f29746e7f42a364a7fc2107373502cd6"
+  },
+  "vue/LICENSE": {
+    "url": "https://raw.githubusercontent.com/unovue/shadcn-vue/main/LICENSE",
+    "sha256": "e31a2ad64793f7470e84791ff5c9ac6d109f212d96bc867694940793e97e45c6"
+  }
+}

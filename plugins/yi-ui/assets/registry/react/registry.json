@@ -1,0 +1,3033 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "yi-ui",
+  "homepage": "https://github.com/junyi-deep/yi-skills",
+  "items": [
+    {
+      "name": "cc-switch",
+      "type": "registry:block",
+      "title": "切换台 · 供应商管理",
+      "description": "在多个应用间切换，选择直连、路由或聚合，核对每个供应商的用量、连接与生效状态。",
+      "dependencies": [
+        "motion@15.0.3",
+        "lucide-react@1.96.0",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/cc-switch/catalog.ts",
+          "target": "@components/yi-ui/cc-switch/catalog.ts"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/cc-switch/components/app-switcher/index.tsx",
+          "target": "@components/yi-ui/cc-switch/components/app-switcher/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/cc-switch/components/mode-picker/index.tsx",
+          "target": "@components/yi-ui/cc-switch/components/mode-picker/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/cc-switch/components/provider-card/index.tsx",
+          "target": "@components/yi-ui/cc-switch/components/provider-card/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/cc-switch/components/quota-meter/index.tsx",
+          "target": "@components/yi-ui/cc-switch/components/quota-meter/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/cc-switch/pages/workspace/index.tsx",
+          "target": "@components/yi-ui/cc-switch/pages/workspace/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/cc-switch/style.css",
+          "target": "@components/yi-ui/cc-switch/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/cc-switch/index.tsx",
+          "target": "@components/yi-ui/cc-switch/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "chatgpt",
+      "type": "registry:block",
+      "title": "织语 · 智能体工作台",
+      "description": "包含对话、工作、代码演示，以及专注输入和设置。",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/base.css",
+          "target": "@components/yi-ui/chatgpt/base.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/choice-menu/controller.js",
+          "target": "@components/yi-ui/chatgpt/components/choice-menu/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/choice-menu/index.css",
+          "target": "@components/yi-ui/chatgpt/components/choice-menu/index.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/choice-menu/index.tsx",
+          "target": "@components/yi-ui/chatgpt/components/choice-menu/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/composer/controller.js",
+          "target": "@components/yi-ui/chatgpt/components/composer/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/composer/index.css",
+          "target": "@components/yi-ui/chatgpt/components/composer/index.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/composer/index.tsx",
+          "target": "@components/yi-ui/chatgpt/components/composer/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/icon-tooltip/controller.js",
+          "target": "@components/yi-ui/chatgpt/components/icon-tooltip/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/icon-tooltip/index.css",
+          "target": "@components/yi-ui/chatgpt/components/icon-tooltip/index.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/icon-tooltip/index.tsx",
+          "target": "@components/yi-ui/chatgpt/components/icon-tooltip/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/mode-switch/controller.js",
+          "target": "@components/yi-ui/chatgpt/components/mode-switch/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/mode-switch/index.css",
+          "target": "@components/yi-ui/chatgpt/components/mode-switch/index.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/mode-switch/index.tsx",
+          "target": "@components/yi-ui/chatgpt/components/mode-switch/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/status/controller.js",
+          "target": "@components/yi-ui/chatgpt/components/status/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/status/index.css",
+          "target": "@components/yi-ui/chatgpt/components/status/index.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/status/index.tsx",
+          "target": "@components/yi-ui/chatgpt/components/status/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/usage/controller.js",
+          "target": "@components/yi-ui/chatgpt/components/usage/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/usage/index.css",
+          "target": "@components/yi-ui/chatgpt/components/usage/index.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/components/usage/index.tsx",
+          "target": "@components/yi-ui/chatgpt/components/usage/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/pages/focus/focus.js",
+          "target": "@components/yi-ui/chatgpt/pages/focus/focus.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/pages/focus/index.tsx",
+          "target": "@components/yi-ui/chatgpt/pages/focus/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/pages/settings/index.tsx",
+          "target": "@components/yi-ui/chatgpt/pages/settings/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/pages/settings/settings.css",
+          "target": "@components/yi-ui/chatgpt/pages/settings/settings.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/pages/settings/settings.js",
+          "target": "@components/yi-ui/chatgpt/pages/settings/settings.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/pages/workspace/index.tsx",
+          "target": "@components/yi-ui/chatgpt/pages/workspace/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/pages/workspace/workspace.css",
+          "target": "@components/yi-ui/chatgpt/pages/workspace/workspace.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/pages/workspace/workspace.js",
+          "target": "@components/yi-ui/chatgpt/pages/workspace/workspace.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/preferences.js",
+          "target": "@components/yi-ui/chatgpt/preferences.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/replies.js",
+          "target": "@components/yi-ui/chatgpt/replies.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/style.css",
+          "target": "@components/yi-ui/chatgpt/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/chatgpt/index.tsx",
+          "target": "@components/yi-ui/chatgpt/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "tool-app",
+      "type": "registry:block",
+      "title": "拾页 · 工具工作区",
+      "description": "项目侧栏、任务工作台、搜索与组件预览。",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/combobox/controller.js",
+          "target": "@components/yi-ui/tool-app/components/combobox/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/combobox/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/combobox/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/feedback/controller.js",
+          "target": "@components/yi-ui/tool-app/components/feedback/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/feedback/index.css",
+          "target": "@components/yi-ui/tool-app/components/feedback/index.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/feedback/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/feedback/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/icon-tooltip/controller.js",
+          "target": "@components/yi-ui/tool-app/components/icon-tooltip/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/icon-tooltip/index.css",
+          "target": "@components/yi-ui/tool-app/components/icon-tooltip/index.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/icon-tooltip/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/icon-tooltip/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/option-menu/controller.js",
+          "target": "@components/yi-ui/tool-app/components/option-menu/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/option-menu/index.css",
+          "target": "@components/yi-ui/tool-app/components/option-menu/index.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/components/option-menu/index.tsx",
+          "target": "@components/yi-ui/tool-app/components/option-menu/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/pages/components/index.tsx",
+          "target": "@components/yi-ui/tool-app/pages/components/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/pages/components/playground.css",
+          "target": "@components/yi-ui/tool-app/pages/components/playground.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/pages/components/playground.js",
+          "target": "@components/yi-ui/tool-app/pages/components/playground.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/pages/workspace/index.tsx",
+          "target": "@components/yi-ui/tool-app/pages/workspace/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/pages/workspace/workspace.css",
+          "target": "@components/yi-ui/tool-app/pages/workspace/workspace.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/pages/workspace/workspace.js",
+          "target": "@components/yi-ui/tool-app/pages/workspace/workspace.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/style.css",
+          "target": "@components/yi-ui/tool-app/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-app/index.tsx",
+          "target": "@components/yi-ui/tool-app/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "website",
+      "type": "registry:block",
+      "title": "拾页 · 产品官网",
+      "description": "工具产品官网与入门指南。",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/components/disclosure/index.css",
+          "target": "@components/yi-ui/website/components/disclosure/index.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/components/disclosure/index.tsx",
+          "target": "@components/yi-ui/website/components/disclosure/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/components/icon-tooltip/controller.js",
+          "target": "@components/yi-ui/website/components/icon-tooltip/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/components/icon-tooltip/index.css",
+          "target": "@components/yi-ui/website/components/icon-tooltip/index.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/components/icon-tooltip/index.tsx",
+          "target": "@components/yi-ui/website/components/icon-tooltip/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/components/site-header/controller.js",
+          "target": "@components/yi-ui/website/components/site-header/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/components/site-header/index.tsx",
+          "target": "@components/yi-ui/website/components/site-header/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/pages/guide/index.tsx",
+          "target": "@components/yi-ui/website/pages/guide/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/pages/home/index.tsx",
+          "target": "@components/yi-ui/website/pages/home/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/site.css",
+          "target": "@components/yi-ui/website/site.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/style.css",
+          "target": "@components/yi-ui/website/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/website/index.tsx",
+          "target": "@components/yi-ui/website/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-workspace",
+      "type": "registry:block",
+      "title": "Agent 工作台",
+      "description": "宽屏左栏任务树与用量，右栏顶部选择模型，中间执行记录，底部附件与输入。窄屏任务树按需展开。",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/model-picker/index.tsx",
+          "target": "@components/yi-ui/model-picker/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/model-picker/controller.js",
+          "target": "@components/yi-ui/model-picker/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/usage-meter/index.tsx",
+          "target": "@components/yi-ui/usage-meter/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/task-tree/index.tsx",
+          "target": "@components/yi-ui/task-tree/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/task-tree/controller.js",
+          "target": "@components/yi-ui/task-tree/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-timeline/index.tsx",
+          "target": "@components/yi-ui/tool-timeline/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-timeline/controller.js",
+          "target": "@components/yi-ui/tool-timeline/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/attachment/index.tsx",
+          "target": "@components/yi-ui/attachment/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/attachment/controller.js",
+          "target": "@components/yi-ui/attachment/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/message-editor/index.tsx",
+          "target": "@components/yi-ui/message-editor/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/message-editor/controller.js",
+          "target": "@components/yi-ui/message-editor/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/gallery.js",
+          "target": "@components/yi-ui/kit/gallery.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/agent-workspace/index.tsx",
+          "target": "@components/yi-ui/agent-workspace/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/agent-workspace/style.css",
+          "target": "@components/yi-ui/agent-workspace/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "preferences",
+      "type": "registry:block",
+      "title": "参数配置",
+      "description": "按作用域分组，常用参数一行一项，高级设置折叠，危险操作收尾。",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/segmented/index.tsx",
+          "target": "@components/yi-ui/segmented/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/number-field/index.tsx",
+          "target": "@components/yi-ui/number-field/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/number-field/controller.js",
+          "target": "@components/yi-ui/number-field/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/range/index.tsx",
+          "target": "@components/yi-ui/range/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/range/controller.js",
+          "target": "@components/yi-ui/range/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tags/index.tsx",
+          "target": "@components/yi-ui/tags/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tags/controller.js",
+          "target": "@components/yi-ui/tags/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/shortcut/index.tsx",
+          "target": "@components/yi-ui/shortcut/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/shortcut/controller.js",
+          "target": "@components/yi-ui/shortcut/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/async-action/index.tsx",
+          "target": "@components/yi-ui/async-action/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/async-action/controller.js",
+          "target": "@components/yi-ui/async-action/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/confirm-delete/index.tsx",
+          "target": "@components/yi-ui/confirm-delete/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/confirm-delete/controller.js",
+          "target": "@components/yi-ui/confirm-delete/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/gallery.js",
+          "target": "@components/yi-ui/kit/gallery.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/preferences/index.tsx",
+          "target": "@components/yi-ui/preferences/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/preferences/style.css",
+          "target": "@components/yi-ui/preferences/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "analytics",
+      "type": "registry:block",
+      "title": "数据分析工作台",
+      "description": "统一筛选范围，主区优先比较和趋势，表格承担精确查值，详情就近展开。",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/multi-select/index.tsx",
+          "target": "@components/yi-ui/multi-select/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/multi-select/controller.js",
+          "target": "@components/yi-ui/multi-select/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/date-range/index.tsx",
+          "target": "@components/yi-ui/date-range/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/date-range/controller.js",
+          "target": "@components/yi-ui/date-range/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/trend/index.tsx",
+          "target": "@components/yi-ui/trend/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/comparison/index.tsx",
+          "target": "@components/yi-ui/comparison/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/data-table/index.tsx",
+          "target": "@components/yi-ui/data-table/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/data-table/controller.js",
+          "target": "@components/yi-ui/data-table/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/event-log/index.tsx",
+          "target": "@components/yi-ui/event-log/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/gallery.js",
+          "target": "@components/yi-ui/kit/gallery.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/analytics/index.tsx",
+          "target": "@components/yi-ui/analytics/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/analytics/style.css",
+          "target": "@components/yi-ui/analytics/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "conversation",
+      "type": "registry:block",
+      "title": "对话与附件",
+      "description": "消息单列，历史与推理按需展开，编辑器固定在阅读区底部并留出键盘空间。",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/model-picker/index.tsx",
+          "target": "@components/yi-ui/model-picker/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/model-picker/controller.js",
+          "target": "@components/yi-ui/model-picker/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/usage-meter/index.tsx",
+          "target": "@components/yi-ui/usage-meter/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/reasoning/index.tsx",
+          "target": "@components/yi-ui/reasoning/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/stream/index.tsx",
+          "target": "@components/yi-ui/stream/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/stream/controller.js",
+          "target": "@components/yi-ui/stream/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/attachment/index.tsx",
+          "target": "@components/yi-ui/attachment/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/attachment/controller.js",
+          "target": "@components/yi-ui/attachment/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/message-editor/index.tsx",
+          "target": "@components/yi-ui/message-editor/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/message-editor/controller.js",
+          "target": "@components/yi-ui/message-editor/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/gallery.js",
+          "target": "@components/yi-ui/kit/gallery.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/conversation/index.tsx",
+          "target": "@components/yi-ui/conversation/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/conversation/style.css",
+          "target": "@components/yi-ui/conversation/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "developer",
+      "type": "registry:block",
+      "title": "开发工具",
+      "description": "文件、代码和终端按主次分栏，保留键盘导航，移动端按任务切换视图。",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/command-palette/index.tsx",
+          "target": "@components/yi-ui/command-palette/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/command-palette/controller.js",
+          "target": "@components/yi-ui/command-palette/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/breadcrumb/index.tsx",
+          "target": "@components/yi-ui/breadcrumb/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/breadcrumb/controller.js",
+          "target": "@components/yi-ui/breadcrumb/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/split-view/index.tsx",
+          "target": "@components/yi-ui/split-view/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/split-view/controller.js",
+          "target": "@components/yi-ui/split-view/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/diff/index.tsx",
+          "target": "@components/yi-ui/diff/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/json-tree/index.tsx",
+          "target": "@components/yi-ui/json-tree/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/code/index.tsx",
+          "target": "@components/yi-ui/code/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/code/controller.js",
+          "target": "@components/yi-ui/code/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/terminal/index.tsx",
+          "target": "@components/yi-ui/terminal/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/terminal/controller.js",
+          "target": "@components/yi-ui/terminal/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/context-menu/index.tsx",
+          "target": "@components/yi-ui/context-menu/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/context-menu/controller.js",
+          "target": "@components/yi-ui/context-menu/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/gallery.js",
+          "target": "@components/yi-ui/kit/gallery.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/developer/index.tsx",
+          "target": "@components/yi-ui/developer/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/developer/style.css",
+          "target": "@components/yi-ui/developer/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "product",
+      "type": "registry:block",
+      "title": "产品官网",
+      "description": "首屏展示真实产品操作与试用入口，随后的内容用前后对照和问答补充证据。",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/preview-card/index.tsx",
+          "target": "@components/yi-ui/preview-card/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/preview-card/controller.js",
+          "target": "@components/yi-ui/preview-card/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/comparison/index.tsx",
+          "target": "@components/yi-ui/comparison/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/disclosure/index.tsx",
+          "target": "@components/yi-ui/disclosure/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/dialog/index.tsx",
+          "target": "@components/yi-ui/dialog/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/dialog/controller.js",
+          "target": "@components/yi-ui/dialog/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/gallery.js",
+          "target": "@components/yi-ui/kit/gallery.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/product/index.tsx",
+          "target": "@components/yi-ui/product/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/product/style.css",
+          "target": "@components/yi-ui/product/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "guide",
+      "type": "registry:block",
+      "title": "使用指南",
+      "description": "正文按步骤单轴排列，示例支持复制，术语解释可就近预览。",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/breadcrumb/index.tsx",
+          "target": "@components/yi-ui/breadcrumb/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/breadcrumb/controller.js",
+          "target": "@components/yi-ui/breadcrumb/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tabs/index.tsx",
+          "target": "@components/yi-ui/tabs/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tabs/controller.js",
+          "target": "@components/yi-ui/tabs/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/code/index.tsx",
+          "target": "@components/yi-ui/code/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/code/controller.js",
+          "target": "@components/yi-ui/code/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/disclosure/index.tsx",
+          "target": "@components/yi-ui/disclosure/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/preview-card/index.tsx",
+          "target": "@components/yi-ui/preview-card/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/preview-card/controller.js",
+          "target": "@components/yi-ui/preview-card/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/gallery.js",
+          "target": "@components/yi-ui/kit/gallery.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/guide/index.tsx",
+          "target": "@components/yi-ui/guide/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/guide/style.css",
+          "target": "@components/yi-ui/guide/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "launch",
+      "type": "registry:block",
+      "title": "产品发布",
+      "description": "产品占首屏主要空间，聚焦一处可控动效，使用详情抽屉保留当前浏览位置。",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/preview-card/index.tsx",
+          "target": "@components/yi-ui/preview-card/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/preview-card/controller.js",
+          "target": "@components/yi-ui/preview-card/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tabs/index.tsx",
+          "target": "@components/yi-ui/tabs/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tabs/controller.js",
+          "target": "@components/yi-ui/tabs/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/comparison/index.tsx",
+          "target": "@components/yi-ui/comparison/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/drawer/index.tsx",
+          "target": "@components/yi-ui/drawer/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/drawer/controller.js",
+          "target": "@components/yi-ui/drawer/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/gallery.js",
+          "target": "@components/yi-ui/kit/gallery.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/launch/index.tsx",
+          "target": "@components/yi-ui/launch/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/launch/style.css",
+          "target": "@components/yi-ui/launch/style.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "async-action",
+      "type": "registry:component",
+      "title": "异步操作",
+      "description": "失败重试、防重提交",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/async-action/index.tsx",
+          "target": "@components/yi-ui/async-action/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/async-action/controller.js",
+          "target": "@components/yi-ui/async-action/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:component",
+      "title": "附件预览",
+      "description": "图片预览、移除、本地文件",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/attachment/index.tsx",
+          "target": "@components/yi-ui/attachment/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/attachment/controller.js",
+          "target": "@components/yi-ui/attachment/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:component",
+      "title": "面包屑",
+      "description": "当前位置、返回",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/breadcrumb/index.tsx",
+          "target": "@components/yi-ui/breadcrumb/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/breadcrumb/controller.js",
+          "target": "@components/yi-ui/breadcrumb/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "cascade",
+      "type": "registry:component",
+      "title": "级联菜单",
+      "description": "展开分组、叶子选择",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/cascade/index.tsx",
+          "target": "@components/yi-ui/cascade/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/cascade/controller.js",
+          "target": "@components/yi-ui/cascade/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "type": "registry:component",
+      "title": "代码复制",
+      "description": "写入成功反馈、手动复制",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/code/index.tsx",
+          "target": "@components/yi-ui/code/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/code/controller.js",
+          "target": "@components/yi-ui/code/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "命令面板",
+      "description": "模糊查找、回焦",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/command-palette/index.tsx",
+          "target": "@components/yi-ui/command-palette/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/command-palette/controller.js",
+          "target": "@components/yi-ui/command-palette/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "comparison",
+      "type": "registry:component",
+      "title": "指标对比",
+      "description": "同尺度、基线",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/comparison/index.tsx",
+          "target": "@components/yi-ui/comparison/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "confirm-delete",
+      "type": "registry:component",
+      "title": "原位二次确认",
+      "description": "防双击、影响气泡、撤销",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/confirm-delete/index.tsx",
+          "target": "@components/yi-ui/confirm-delete/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/confirm-delete/controller.js",
+          "target": "@components/yi-ui/confirm-delete/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:component",
+      "title": "上下文菜单",
+      "description": "菜单分组、可见入口",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/context-menu/index.tsx",
+          "target": "@components/yi-ui/context-menu/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/context-menu/controller.js",
+          "target": "@components/yi-ui/context-menu/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "任务数据表",
+      "description": "复选、保留选择、升降序",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/data-table/index.tsx",
+          "target": "@components/yi-ui/data-table/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/data-table/controller.js",
+          "target": "@components/yi-ui/data-table/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "date-range",
+      "type": "registry:component",
+      "title": "日期区间",
+      "description": "起止校验",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/date-range/index.tsx",
+          "target": "@components/yi-ui/date-range/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/date-range/controller.js",
+          "target": "@components/yi-ui/date-range/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:component",
+      "title": "模态对话框",
+      "description": "焦点恢复、Esc关闭",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/dialog/index.tsx",
+          "target": "@components/yi-ui/dialog/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/dialog/controller.js",
+          "target": "@components/yi-ui/dialog/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "type": "registry:component",
+      "title": "代码差异",
+      "description": "前后差异、行级标注",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/diff/index.tsx",
+          "target": "@components/yi-ui/diff/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "disclosure",
+      "type": "registry:component",
+      "title": "折叠说明",
+      "description": "展开、收起",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/disclosure/index.tsx",
+          "target": "@components/yi-ui/disclosure/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:component",
+      "title": "详情抽屉",
+      "description": "焦点恢复、Esc关闭",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/drawer/index.tsx",
+          "target": "@components/yi-ui/drawer/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/drawer/controller.js",
+          "target": "@components/yi-ui/drawer/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "event-log",
+      "type": "registry:component",
+      "title": "事件时间线",
+      "description": "时刻、详情",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/event-log/index.tsx",
+          "target": "@components/yi-ui/event-log/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:component",
+      "title": "活动热力图",
+      "description": "悬停说明、点击查值",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/heatmap/index.tsx",
+          "target": "@components/yi-ui/heatmap/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/heatmap/controller.js",
+          "target": "@components/yi-ui/heatmap/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "json-tree",
+      "type": "registry:component",
+      "title": "JSON 查看器",
+      "description": "嵌套展开",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/json-tree/index.tsx",
+          "target": "@components/yi-ui/json-tree/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "message-editor",
+      "type": "registry:component",
+      "title": "消息输入器",
+      "description": "高度自适应、修改上一条、组词",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "textarea"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/message-editor/index.tsx",
+          "target": "@components/yi-ui/message-editor/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/message-editor/controller.js",
+          "target": "@components/yi-ui/message-editor/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:component",
+      "title": "模型选择",
+      "description": "最近使用、中文组词、方向键、取消恢复",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/model-picker/index.tsx",
+          "target": "@components/yi-ui/model-picker/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/model-picker/controller.js",
+          "target": "@components/yi-ui/model-picker/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:component",
+      "title": "多选筛选",
+      "description": "多选、清除",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/multi-select/index.tsx",
+          "target": "@components/yi-ui/multi-select/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/multi-select/controller.js",
+          "target": "@components/yi-ui/multi-select/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:component",
+      "title": "数值微调",
+      "description": "加速、上下限、Esc恢复",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/number-field/index.tsx",
+          "target": "@components/yi-ui/number-field/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/number-field/controller.js",
+          "target": "@components/yi-ui/number-field/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:component",
+      "title": "分页",
+      "description": "边界禁用、直接跳页",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/pagination/index.tsx",
+          "target": "@components/yi-ui/pagination/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/pagination/controller.js",
+          "target": "@components/yi-ui/pagination/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:component",
+      "title": "悬停预览",
+      "description": "触控打开、Esc关闭",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/preview-card/index.tsx",
+          "target": "@components/yi-ui/preview-card/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/preview-card/controller.js",
+          "target": "@components/yi-ui/preview-card/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:component",
+      "title": "任务进度",
+      "description": "中止保留、继续、逐项进度",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/progress/index.tsx",
+          "target": "@components/yi-ui/progress/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/progress/controller.js",
+          "target": "@components/yi-ui/progress/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "range",
+      "type": "registry:component",
+      "title": "连续参数",
+      "description": "键盘、步长",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/range/index.tsx",
+          "target": "@components/yi-ui/range/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/range/controller.js",
+          "target": "@components/yi-ui/range/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:component",
+      "title": "推理摘要",
+      "description": "公开步骤、逐层披露",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/reasoning/index.tsx",
+          "target": "@components/yi-ui/reasoning/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:component",
+      "title": "分段选择",
+      "description": "原生单选、方向键",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/segmented/index.tsx",
+          "target": "@components/yi-ui/segmented/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "selection-tools",
+      "type": "registry:component",
+      "title": "浮动工具栏",
+      "description": "选择计数、清选",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/selection-tools/index.tsx",
+          "target": "@components/yi-ui/selection-tools/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/selection-tools/controller.js",
+          "target": "@components/yi-ui/selection-tools/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "shortcut",
+      "type": "registry:component",
+      "title": "快捷键录入",
+      "description": "组合键、取消",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/shortcut/index.tsx",
+          "target": "@components/yi-ui/shortcut/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/shortcut/controller.js",
+          "target": "@components/yi-ui/shortcut/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:component",
+      "title": "加载占位",
+      "description": "保留空间、静态占位",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/skeleton/index.tsx",
+          "target": "@components/yi-ui/skeleton/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/skeleton/controller.js",
+          "target": "@components/yi-ui/skeleton/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "sortable",
+      "type": "registry:component",
+      "title": "拖动排序",
+      "description": "鼠标拖放、点击移动、播报",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/sortable/index.tsx",
+          "target": "@components/yi-ui/sortable/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/sortable/controller.js",
+          "target": "@components/yi-ui/sortable/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "split-view",
+      "type": "registry:component",
+      "title": "可调分栏",
+      "description": "拖动调宽、双击适配、恢复",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/split-view/index.tsx",
+          "target": "@components/yi-ui/split-view/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/split-view/controller.js",
+          "target": "@components/yi-ui/split-view/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "stream",
+      "type": "registry:component",
+      "title": "自动跟随",
+      "description": "阅读锚点、追加消息",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/stream/index.tsx",
+          "target": "@components/yi-ui/stream/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/stream/controller.js",
+          "target": "@components/yi-ui/stream/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:component",
+      "title": "标签页",
+      "description": "方向键、移动焦点",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tabs/index.tsx",
+          "target": "@components/yi-ui/tabs/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tabs/controller.js",
+          "target": "@components/yi-ui/tabs/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "type": "registry:component",
+      "title": "标签输入",
+      "description": "去重、键盘移除",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tags/index.tsx",
+          "target": "@components/yi-ui/tags/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tags/controller.js",
+          "target": "@components/yi-ui/tags/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "task-tree",
+      "type": "registry:component",
+      "title": "任务树",
+      "description": "逐层展开、勾选",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/task-tree/index.tsx",
+          "target": "@components/yi-ui/task-tree/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/task-tree/controller.js",
+          "target": "@components/yi-ui/task-tree/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:component",
+      "title": "终端日志",
+      "description": "过滤、日志级别",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/terminal/index.tsx",
+          "target": "@components/yi-ui/terminal/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/terminal/controller.js",
+          "target": "@components/yi-ui/terminal/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:component",
+      "title": "可撤销通知",
+      "description": "原位恢复、播报",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/toast/index.tsx",
+          "target": "@components/yi-ui/toast/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/toast/controller.js",
+          "target": "@components/yi-ui/toast/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "tool-timeline",
+      "type": "registry:component",
+      "title": "工具调用时间线",
+      "description": "进度、失败重试、详情",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-timeline/index.tsx",
+          "target": "@components/yi-ui/tool-timeline/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tool-timeline/controller.js",
+          "target": "@components/yi-ui/tool-timeline/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "tree-select",
+      "type": "registry:component",
+      "title": "树形选择",
+      "description": "展开、选择",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/tree-select/index.tsx",
+          "target": "@components/yi-ui/tree-select/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "trend",
+      "type": "registry:component",
+      "title": "迷你趋势图",
+      "description": "高亮末值、文字摘要",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/trend/index.tsx",
+          "target": "@components/yi-ui/trend/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "type": "registry:component",
+      "title": "上下文用量",
+      "description": "分子分母、明细",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/usage-meter/index.tsx",
+          "target": "@components/yi-ui/usage-meter/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    },
+    {
+      "name": "virtual-list",
+      "type": "registry:component",
+      "title": "虚拟列表",
+      "description": "窗口渲染、键盘滚动",
+      "dependencies": [
+        "motion@15.0.3",
+        "class-variance-authority",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "type": "registry:file",
+          "path": "yi-ui/virtual-list/index.tsx",
+          "target": "@components/yi-ui/virtual-list/index.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/virtual-list/controller.js",
+          "target": "@components/yi-ui/virtual-list/controller.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/patterns.css",
+          "target": "@components/yi-ui/kit/patterns.css"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/tooltip.js",
+          "target": "@components/yi-ui/kit/tooltip.js"
+        },
+        {
+          "type": "registry:file",
+          "path": "yi-ui/kit/sprite.js",
+          "target": "@components/yi-ui/kit/sprite.js"
+        }
+      ]
+    }
+  ]
+}

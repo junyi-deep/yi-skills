@@ -1,0 +1,8 @@
+@import "tailwindcss" source(none);
+@import "../../plugins/yi-ui/assets/kit/theme.css";
+@import "../../plugins/yi-ui/assets/kit/controls.css";
+@import "../../plugins/yi-ui/assets/kit/tooltip.css";
+@source "./playground";
+@source "./vendor";
+@source "../../plugins/yi-ui/assets/patterns/components";
+@source "../../plugins/yi-ui/assets/style-profiles";

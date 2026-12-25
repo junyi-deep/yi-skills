@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>织语 · 专注输入</title>
+  <link rel="stylesheet" href="../../../../../../runtime/theme.css">
   <link rel="stylesheet" href="../../../../tokens.css">
   <link rel="stylesheet" href="../../base.css">
   <link rel="stylesheet" href="../../components/status/index.css">
@@ -19,19 +20,10 @@
     @media (max-width: 740px), (pointer: coarse) { .focus-heading button { width: 44px; height: 44px; } }
     #response:empty { display: none; }
   </style>
-  <script type="module" src="focus.js"></script>
   <link rel="stylesheet" href="../../components/icon-tooltip/index.css">
-  <script type="module" src="../../components/icon-tooltip/index.js"></script>
 </head>
-<body>
-  <header class="page-top"><a href="../workspace/"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#back"/></svg>返回工作台</a><span class="muted">本地演示</span></header>
-  <main class="content">
-    <div class="focus-heading"><h1>专注输入</h1>
-      <button class="quiet" type="button" aria-label="附件说明" data-tip="附件说明" popovertarget="attachment-help"><svg class="icon" aria-hidden="true"><use href="../../icons.svg#book"/></svg></button>
-      <div id="attachment-help" popover><p>附件仅记录名称，本地示例回复显示在当前页。</p></div>
-    </div>
-    <yi-composer id="composer"></yi-composer>
-    <p id="response" aria-label="示例回复"></p>
-  </main>
+<body class="yi-template">
+<div id="root" data-item="conversation-focus" style="display:contents"></div>
+<script src="../../../../../../runtime/load.js"></script>
 </body>
 </html>

@@ -12,7 +12,8 @@ export function writeLocal(key, value) {
 }
 
 export function getPreferences() {
-  const { theme, motion } = readLocal(settingsKey, {});
+  const { theme: stored, motion } = readLocal(settingsKey, {});
+  const theme = document.documentElement.dataset.previewTheme || stored;
   return {
     theme: ['light', 'dark'].includes(theme) ? theme : 'system',
     motion: motion === 'reduce' ? 'reduce' : 'system',
@@ -20,7 +21,9 @@ export function getPreferences() {
 }
 
 export function savePreferences(next) {
-  return writeLocal(settingsKey, next);
+  if (!writeLocal(settingsKey, next)) return false
+  delete document.documentElement.dataset.previewTheme
+  return true
 }
 
 export function applyPreferences() {

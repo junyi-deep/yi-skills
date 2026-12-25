@@ -1,13 +1,15 @@
 ---
 name: yi-ui-orchestrator
-description: 处理明确要求使用 yi-ui、Junyi 个人 UI 风格或 Claude Desktop、ChatGPT 灵感风格的前端任务。根据用户意图选择 yi-ui 的设计、开发、演进或检查流程。
+description: 在 yi-ui 项目中分派设计、初始化、开发、动效、审查、Registry 安装和模板沉淀任务。覆盖 Claude Desktop、ChatGPT、CC Switch 灵感风格，支持 React、Vue、shadcn 和 Motion。
 ---
 
 # yi-ui
 
-进入初始化、开发或审查时，先读[组件与页面工作流](../../references/component-workflow.md)。运行 doctor，按宿主实际能力启动 [Impeccable 分阶段协作](../yi-ui-impeccable-bridge/references/impeccable-integration.md)。
+先看用户要求处理哪个项目、风格和交付物。进入初始化、开发或审查时运行 doctor，按[组件与页面工作流](../../references/component-workflow.md)核对项目实现，按宿主实际能力启动 [Impeccable 分阶段协作](../yi-ui-impeccable-bridge/references/impeccable-integration.md)。
 
-涉及内置风格时先按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。明确指定织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`。不得用历史档案、同名副本或外部默认主题替代。
+按阶段加载[官方技能快照](../../references/upstream.md)。已有工程先检查目标包的框架和版本。React 读 shadcn，Vue 读 shadcn-vue，涉及动画再读 Motion 对应章节。跨框架维护时分别验证。仅讨论风格、追问或记录偏好时无需加载实现资料。
+
+按[风格一致性检查](../../references/style-consistency.md)锁定来源、版本与原始模板。织语用 `builtin:chatgpt`，拾页用 `builtin:claude-desktop`，切换台用 `builtin:cc-switch`。保留项目已确认的例外。
 
 创建、重构或审查界面时先按[场景与设计判断](../../references/design-principles.md)确定任务、首屏与反馈范围，再进入对应流程。
 
@@ -26,5 +28,6 @@ description: 处理明确要求使用 yi-ui、Junyi 个人 UI 风格或 Claude D
 | 展开、输入、导航、反馈和动效 | [交互设计](../yi-ui-interaction-designer/SKILL.md) |
 | 记录偏好或演进正式风格 | [风格演进](../yi-ui-style-curator/SKILL.md) |
 | 审查设计和可访问性 | [设计审查](../yi-ui-design-auditor/SKILL.md) |
-| 复用或沉淀模板、页面和组件 | [模板库](../yi-ui-template-library/SKILL.md) |
+| 查 Playground、按 Registry 安装、复用或沉淀模板与组件 | [模板库](../yi-ui-template-library/SKILL.md) |
+| 独立安装、更新或核对 shadcn、shadcn-vue、Motion 技能 | [官方来源与版本](../../references/upstream.md) |
 | 检查环境或使用外部技能 | [Impeccable](../yi-ui-impeccable-bridge/SKILL.md) |

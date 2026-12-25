@@ -30,6 +30,7 @@ jobs:
       - run: pnpm marketplace:dsh --check
       - run: pnpm test
       - run: python -m pip install -r plugins/yi-ui/scripts/requirements.txt
+      - run: pnpm ui:check
       - run: python plugins/yi-ui/scripts/validate-plugin.py
       - run: python -m unittest discover -s tests -p 'test_yi_ui.py'
       - run: pnpm exec playwright install --with-deps chromium

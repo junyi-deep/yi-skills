@@ -1,0 +1,23 @@
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *, .dark, .dark *));
+@theme inline {
+  --color-background: var(--yi-canvas);
+  --color-foreground: var(--yi-ink);
+  --color-card: var(--yi-panel);
+  --color-card-foreground: var(--yi-ink);
+  --color-popover: var(--yi-panel);
+  --color-popover-foreground: var(--yi-ink);
+  --color-primary: var(--yi-accent);
+  --color-primary-foreground: var(--yi-on-accent);
+  --color-secondary: var(--yi-rail);
+  --color-secondary-foreground: var(--yi-ink);
+  --color-muted: var(--yi-rail);
+  --color-muted-foreground: var(--yi-muted);
+  --color-accent: var(--yi-hover);
+  --color-accent-foreground: var(--yi-ink);
+  --color-destructive: var(--yi-danger);
+  --color-border: var(--yi-line);
+  --color-input: var(--yi-control-border);
+  --color-ring: var(--yi-focus);
+  --radius-lg: var(--yi-radius-control);
+  --radius-xl: var(--yi-radius-panel);
+}

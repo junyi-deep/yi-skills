@@ -2,7 +2,7 @@
 
 Junyi 的个人智能体技能集合。仓库根目录提供 Claude Code 和 Codex 的插件市场。DeepSeek Harness（DSH）支持从 Git 安装插件包，并可直接订阅主分支索引。插件按领域和安装边界拆分。当前市场提供两个独立插件。
 
-- [yi-ui](plugins/yi-ui/README.md) 用于前端设计与交互。可检索组件、预览页面组合、对照截图并在浏览器中验收。
+- [yi-ui](plugins/yi-ui/README.md) 提供 React 和 Vue 两套界面源码，使用 shadcn/ui 或 shadcn-vue、Tailwind CSS v4 和 Motion。可在[组件工坊](plugins/yi-ui/assets/playground/index.html)预览 4 个模板、8 种页面组合和 44 个通用组件，再从[独立 Registry](plugins/yi-ui/references/component-architecture.md)按需安装。
 - [yi-slides](plugins/yi-slides/README.md) 将材料制作成单文件离线 HTML 演示稿，支持 Keynote 发布会、Insight 多卡片分析、数据图表、分步动画和本地视频。
 
 下面按需选择对应插件的安装命令。
@@ -75,6 +75,7 @@ yi-skills/
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm ui:check
 pnpm marketplace:build
 pnpm marketplace:validate
 pnpm marketplace:check
@@ -89,6 +90,6 @@ pnpm test:platforms
 
 平台验证使用隔离配置。缺少宿主命令行工具时会跳过，`REQUIRE_PLATFORM_TESTS=1` 将跳过视为失败。DSH 桌面版的命令包装程序可能覆盖 `DSH_HOME`，可将 `DSH_TEST_BIN` 指向独立安装的命令行工具，运行隔离测试。
 
-`python3 -m http.server 8000 --directory plugins/yi-ui/assets` 启动 [风格与模板预览](http://localhost:8000/style-profiles/)。
+在本地直接打开 `plugins/yi-ui/assets/playground/index.html`，或用 `python3 -m http.server 8000 --bind 127.0.0.1 --directory plugins/yi-ui/assets` 启动[组件工坊](http://127.0.0.1:8000/playground/)。修改源码后执行 `pnpm ui:build`，再用 `pnpm ui:check` 检查两端类型、分发文件和[上游技能快照](plugins/yi-ui/references/upstream.md)。
 
 维护参阅 [架构](docs/architecture.md)、[插件开发](docs/plugin-development.md)、[市场维护](docs/marketplace-development.md)、[兼容性](docs/platform-compatibility.md)、[发布](docs/publishing.md) 和 [安全](docs/security.md)。

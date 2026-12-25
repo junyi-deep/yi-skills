@@ -1,0 +1,13 @@
+.compact-status { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: var(--yi-muted); font-size: .8rem; }
+.compact-status .state-icon { width: 16px; height: 16px; }
+.compact-status:not([data-state]) .state-icon { display: none; }
+.compact-status:not([data-state="error"]) > span {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.compact-status[data-state="error"] { color: var(--yi-danger); overflow-wrap: anywhere; }
+.compact-status[data-state]:not([data-state="loading"]) .state-icon { animation: status-arrive var(--yi-motion-base) var(--yi-motion-ease) both; }
+.compact-status[data-state="loading"] .state-icon { animation: status-wait 900ms ease-in-out 4 alternate; }
+@keyframes status-arrive { from { opacity: .45; transform: scale(.8); } }
+@keyframes status-wait { to { opacity: .55; transform: scale(.9); } }
+[data-motion="reduce"] .compact-status[data-state] .state-icon { animation: none; }
+@media (prefers-reduced-motion: reduce) { .compact-status[data-state] .state-icon { animation: none; } }

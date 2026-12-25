@@ -16,8 +16,9 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from yaml.constructor import ConstructorError
 from project_style import DESIGN, TOKENS, design_block, inspect_project, token_text
-from template_library import capture_template_piece, template_catalog, template_files
-from components import check_page, run_components
+from template_library import capture_template_piece, inherited_preview, portable_templates, template_catalog
+from components import check_page, preview_link, run_components, run_registry
+from project import framework_flags, read_package, resolve_framework
 
 PLUGIN = Path(__file__).resolve().parents[1]
 BUILTIN = PLUGIN / "assets" / "style-profiles"
@@ -154,8 +155,10 @@ def validate_profile(directory):
     return data
 
 class Library:
-    def __init__(self, project, home):
+    def __init__(self, project, home, framework=None, framework_version=None):
         self.project = project.resolve()
+        self.framework = framework
+        self.framework_version = framework_version
         self.state = self.project / ".yi-ui"
         self.home = home.resolve()
         if self.home.is_relative_to(PLUGIN):
@@ -181,6 +184,9 @@ class Library:
         return self.config("project") or self.config("personal") or {
             "activeStyle": "claude-desktop", "styleVersion": read_yaml(BUILTIN / "claude-desktop/style.yaml")["version"], "styleSource": "builtin", **PROJECT_OPTIONS,
         }
+
+    def target(self, config):
+        return resolve_framework(self.project, config, self.framework, self.framework_version)
 
     def resolve(self, identifier, *, parent_sources=SOURCES):
         match = re.fullmatch(rf"(?:(project|personal|builtin):)?({ID})(?:@({VERSION}))?", identifier)
@@ -245,6 +251,8 @@ class Library:
 
     def project_resolution(self, required=False, *, config=None):
         config = config or self.config("project", required=required) or self.selection()
+        target, warnings = self.target(config)
+        config = config | target
         reference = f"{config['styleSource']}:{config['activeStyle']}@{config['styleVersion']}"
         merged, trace = self.inherited(self.resolve(reference))
         overrides = self.state / "overrides" / "style.yaml"
@@ -254,13 +262,12 @@ class Library:
             if not isinstance(values, dict) or not values.keys() <= allowed or not all(isinstance(v, dict) for v in values.values()):
                 raise ValueError(f"{overrides}: 仅可覆盖 {', '.join(sorted(allowed))}")
             merged = merge(merged, values)
-        warnings = []
         for source, path, data in trace:
             if source == "builtin" and path.parent != BUILTIN:
                 warnings.append(f"已锁定历史风格 {data['id']}@{data['version']}。需要当前模板时请核对父档案或使用 style activate builtin:{data['id']}")
             if source != "builtin" and (BUILTIN / data["id"]).is_dir():
                 warnings.append(f"当前使用 {source} 同名档案，如需内置模板请指定 builtin:{data['id']}")
-        return {"config": config, "reference": reference, "profile": merged, "warnings": warnings,
+        return {**target, "config": config, "reference": reference, "profile": merged, "warnings": warnings,
                 "resources": [str(path) for _, path, _ in trace]}
 
     def check_project(self, action):
@@ -316,10 +323,7 @@ class Library:
 
 def profile_files(directory, *, vendored=False):
     payload = {name: (directory / name).read_bytes() for name in PROFILE_FILES}
-    templates = directory / "templates"
-    if templates.exists() or templates.is_symlink():
-        for path in template_files(templates):
-            payload[path.relative_to(directory).as_posix()] = path.read_bytes()
+    payload.update(portable_templates(directory))
     data = read_yaml(directory / "style.yaml")
     if vendored and "extends" in data:
         data["extends"]["source"] = "project"
@@ -346,7 +350,9 @@ def save_profile(target, payload):
 def clone(library, identifier, new_id, target):
     if not re.fullmatch(ID, new_id) or len(new_id) > 64:
         raise ValueError("派生档案 ID 无效")
-    source, _, parent = library.resolve(identifier)
+    selected = library.resolve(identifier)
+    source, _, parent = selected
+    _, ancestors = library.inherited(selected)
     if parent["id"] == new_id:
         raise ValueError("请为派生档案使用新的 ID")
     now = date.today().isoformat()
@@ -362,20 +368,21 @@ def clone(library, identifier, new_id, target):
             (staging / name).write_text(f"# {title}\n\n默认沿用 {parent['id']}@{parent['version']} 的规则，可在此记录覆盖项。\n", encoding="utf-8")
         (staging / "style.yaml").write_text(yaml.safe_dump(derivative, sort_keys=False, allow_unicode=True), encoding="utf-8")
         validate_profile(staging)
-        return save_profile(target, profile_files(staging))
+        return save_profile(target, profile_files(staging) | inherited_preview(ancestors))
 
 def doctor(library):
     project = library.project
-    manifest = read_json(project / "package.json") if (project / "package.json").is_file() else {}
-    deps = manifest.get("dependencies", {}) | manifest.get("devDependencies", {})
-    stacks = [name for name in ("next", "react", "vue", "svelte", "astro", "@angular/core", "vite") if name in deps]
+    manifest, deps = read_package(project)
+    stacks = [name for name in ("next", "react", "vue", "nuxt", "svelte", "astro", "@angular/core", "vite") if name in deps]
     packages = {"antd", "ant-design-vue", "element-plus", "naive-ui", "react-aria-components", "radix-ui",
-                "reka-ui", "lucide-react", "lucide-vue-next", "motion", "vuetify", "shadcn", "react-aria"}
+                "reka-ui", "lucide-react", "lucide-vue-next", "@lucide/vue", "motion", "motion-v",
+                "vuetify", "shadcn", "shadcn-vue", "tailwindcss", "react-aria"}
     prefixes = ("@radix-ui/", "@mui/", "@headlessui/", "@ariakit/", "@base-ui/", "@tanstack/",
                 "@floating-ui/", "@chakra-ui/", "@mantine/", "@react-aria/", "@ant-design/")
     components = [name for name in deps if name in packages or name.startswith(prefixes)]
-    if (project / "components.json").is_file() and "shadcn" not in components:
-        components.append("shadcn")
+    kit = "shadcn-vue" if "vue" in deps or "nuxt" in deps else "shadcn"
+    if (project / "components.json").is_file() and kit not in components:
+        components.append(kit)
     local = [str(file.relative_to(project)) for folder in (project / "components", project / "src/components")
              if folder.is_dir() for file in sorted(folder.rglob("*"))
              if file.suffix in {".vue", ".tsx", ".jsx", ".svelte", ".js", ".ts"} and file.is_file()]
@@ -395,7 +402,14 @@ def doctor(library):
             style_status = {key: resolved[key] for key in ("reference", "warnings")} | inspect_project(library, resolved)
         except (OSError, ValueError, yaml.YAMLError) as error:
             style_status = {"issues": [str(error)]}
+    try:
+        target, warnings = library.target(library.selection())
+    except (OSError, ValueError) as error:
+        if library.framework_version is not None or not style_status or "issues" not in style_status:
+            raise
+        target, warnings = {}, [str(error)]
     return {
+        **target, "warnings": warnings,
         "project": str(project), "frameworks": stacks, "packageManager": manifest.get("packageManager"),
         "lockfiles": locks, "componentLibraries": components, "localComponents": local, "tokenFiles": token_paths,
         "styleStatus": style_status,
@@ -407,6 +421,12 @@ def doctor(library):
         "modernWebGuidanceSkillFiles": discover_skill("modern-web-guidance", roots, caches),
         "modernWebGuidanceExecutable": shutil.which("modern-web-guidance"),
         "modernWebGuidanceProjectConfig": (project / ".mwgrc").is_file(),
+        "shadcnSkillFiles": discover_skill("shadcn", roots, caches),
+        "shadcnVueSkillFiles": discover_skill("shadcn-vue", roots, caches),
+        "motionSkillFiles": discover_skill("motion", roots, caches),
+        "bundledSkillFiles": {name: str(path) for name in ("shadcn", "shadcn-vue", "motion", "motion/animate")
+                              if (path := PLUGIN / "references/upstream" / name / "SKILL.md").is_file()},
+        "previewVersions": read_json(PLUGIN / "assets/kit/versions.json"),
         "python": sys.version.split()[0], "yaml": importlib.metadata.version("PyYAML"),
     }
 
@@ -452,8 +472,12 @@ def init_project(library, style):
         scope, path, profile = library.resolve(reference)
         library.inherited((scope, path, profile))
         config = PROJECT_OPTIONS | {"activeStyle": profile["id"], "styleVersion": profile["version"], "styleSource": scope}
+        target, _ = library.target(current)
+        config.update(target)
         write_new(library.config_path("project"), json_text(config))
     resolved = library.project_resolution(required=True)
+    if existing and existing != resolved["config"]:
+        write_atomic(library.config_path("project"), json_text(resolved["config"]))
     generated = []
     if write_new(library.project / "PRODUCT.md", f"# {library.project.name}\n\n在此记录产品用户及其核心任务。\n"):
         generated.append("PRODUCT.md")
@@ -494,7 +518,11 @@ def style_action(args, library):
         return sorted(archived)
     entry = library.resolve(args.reference)
     if action == "export":
-        return save_profile(Path(args.into).resolve(), profile_files(entry[1]))
+        payload = profile_files(entry[1])
+        if "extends" in entry[2]:
+            _, sources = library.inherited(entry)
+            payload.update(inherited_preview(sources[:-1]))
+        return save_profile(Path(args.into).resolve(), payload)
     pending = []
     library.ensure_external_project()
     _, sources = library.inherited(entry)
@@ -507,11 +535,14 @@ def style_action(args, library):
             ):
                 raise ValueError(f"{target}: 项目已有的档案与待复制版本不同")
             templates = target / "templates"
-            if not templates.exists() and not templates.is_symlink():
-                template_payload = {key.removeprefix("templates/"): value for key, value in payload.items()
-                                    if key.startswith("templates/")}
-                if template_payload:
-                    pending.append((templates, template_payload))
+            if templates.is_symlink():
+                raise ValueError(f"{templates}: 模板目录不可使用符号链接")
+            missing = templates / "_yi-ui" if templates.is_dir() else templates
+            if not missing.exists() and not missing.is_symlink():
+                prefix = missing.relative_to(target).as_posix() + "/"
+                assets = {key.removeprefix(prefix): value for key, value in payload.items() if key.startswith(prefix)}
+                if assets:
+                    pending.append((missing, assets))
         else:
             pending.append((target, payload))
     return [save_profile(target, payload) for target, payload in pending]
@@ -535,13 +566,16 @@ def feedback_action(args, library):
     return entry
 
 def run(args):
-    library = Library(Path(args.project), Path(os.environ.get("YI_UI_HOME") or Path.home() / ".yi-ui").expanduser())
+    library = Library(Path(args.project), Path(os.environ.get("YI_UI_HOME") or Path.home() / ".yi-ui").expanduser(),
+                      getattr(args, "framework", None), getattr(args, "framework_version", None))
     if args.command == "doctor":
         return doctor(library)
     if args.command == "check":
         return check_page(args, library)
     if args.command in ("component", "recipe"):
         return run_components(args, library, doctor(library) if args.action == "recommend" else {})
+    if args.command in ("registry", "playground"):
+        return run_registry(args, library)
     if args.command == "style":
         return style_action(args, library)
     if args.command == "feedback":
@@ -550,7 +584,10 @@ def run(args):
         if args.action == "list":
             active = library.selection()
             reference = args.profile or f"{active['styleSource']}:{active['activeStyle']}@{active['styleVersion']}"
-            return template_catalog(library, reference, original=args.original)
+            target, warnings = library.target(active)
+            entries = template_catalog(library, reference, original=args.original)
+            return [{**entry, **target, "warnings": warnings,
+                     "previewUrl": preview_link(entry["entry"], target["framework"])} for entry in entries]
         return capture_template_piece(library, args.profile, args.template, args.kind,
                                       args.name, Path(args.directory), args.scope)
     if args.action == "init":
@@ -558,15 +595,23 @@ def run(args):
     return library.check_project(args.action)
 
 def parser():
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = framework_flags(argparse.ArgumentParser(description=__doc__))
     cli.add_argument("--project", default=".", help="目标项目目录")
     commands = cli.add_subparsers(dest="command", required=True)
-    commands.add_parser("doctor")
+    framework_flags(commands.add_parser("doctor"))
+    registry = framework_flags(commands.add_parser("registry", help="查询本地 shadcn 注册表"))
+    actions = registry.add_subparsers(dest="action", required=True)
+    framework_flags(actions.add_parser("list", help="列出可安装的条目")).add_argument("query", nargs="?", default="")
+    framework_flags(actions.add_parser("inspect", help="查看注册表源码及安装命令")).add_argument("query")
+    playground = framework_flags(commands.add_parser("playground", help="获取组件工坊地址"))
+    playground.add_argument("item", nargs="?", help="要预览的注册表条目 ID")
+    playground.add_argument("--profile", help="使用内置预览风格")
+    playground.add_argument("--open", action="store_true", help="在默认浏览器打开")
     for command, actions in (("component", ("search", "recommend", "inspect", "preview")),
                              ("recipe", ("list", "inspect", "preview"))):
-        group = commands.add_parser(command).add_subparsers(dest="action", required=True)
+        group = framework_flags(commands.add_parser(command)).add_subparsers(dest="action", required=True)
         for action in actions:
-            sub = group.add_parser(action)
+            sub = framework_flags(group.add_parser(action))
             if action in ("search", "list"):
                 sub.add_argument("query", nargs="?", default="")
             else:
@@ -580,9 +625,9 @@ def parser():
     check.add_argument("--expect", action="append", default=[], help="页面必须存在的 CSS 选择器")
     check.add_argument("--probe", action="append", default=[], help="依次点击的非破坏性操作选择器")
 
-    template = commands.add_parser("template", help="查看模板并保存可复用的页面或组件")
+    template = framework_flags(commands.add_parser("template", help="查看模板并保存可复用的页面或组件"))
     template_actions = template.add_subparsers(dest="action", required=True)
-    listing = template_actions.add_parser("list", help="列出指定风格或当前风格的模板")
+    listing = framework_flags(template_actions.add_parser("list", help="列出指定风格或当前风格的模板"))
     listing.add_argument("--profile")
     listing.add_argument("--original", action="store_true", help="排除项目和个人后续保存的页面及组件")
     capture = template_actions.add_parser("capture", help="保存已验证的页面或组件目录")
@@ -593,9 +638,9 @@ def parser():
     capture.add_argument("--template", required=True)
     capture.add_argument("--scope", choices=("project", "personal"), default="project")
 
-    project = commands.add_parser("project").add_subparsers(dest="action", required=True)
-    project.add_parser("init").add_argument("--style")
-    project.add_parser("resolve")
+    project = framework_flags(commands.add_parser("project")).add_subparsers(dest="action", required=True)
+    framework_flags(project.add_parser("init")).add_argument("--style")
+    framework_flags(project.add_parser("resolve"))
     project.add_parser("validate")
     project.add_parser("sync", help="按活动风格刷新未手改的设计说明与项目变量")
     style = commands.add_parser("style").add_subparsers(dest="action", required=True)

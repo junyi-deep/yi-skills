@@ -47,7 +47,9 @@ class StyleWorkflow(unittest.TestCase):
         shared = {item["id"]: item for item in items if item["template"] == "shared"}
         self.assertGreaterEqual(len(shared), 44)
         for item in shared.values():
-            self.assertTrue((Path(item["path"]) / "index.html").is_file())
+            self.assertEqual(Path(item["entry"]), Path(item["path"]) / "index.tsx")
+            self.assertTrue(Path(item["entry"]).is_file())
+            self.assertTrue((Path(item["path"]) / "index.vue").is_file())
             self.assertTrue(item["states"] and item["scenarios"])
             self.assertTrue(all(1 <= int(rule) <= 30 for rule in item["rules"]))
         recipes = self.cli("recipe", "list")
@@ -58,9 +60,57 @@ class StyleWorkflow(unittest.TestCase):
             self.assertEqual(len(recipe["dials"]), 5)
         target = self.root / "picker.html"
         self.cli("component", "preview", "shared/model-picker", "--out", target)
-        self.assertIn('role="combobox"', target.read_text())
+        self.assertIn('<div id="root" data-item="model-picker"', target.read_text())
+        self.assertIn((PLUGIN / "assets/runtime/react.js").read_text()[:200], target.read_text())
         self.cli("component", "preview", "shared/model-picker", "--out", target, fail="已存在")
         self.cli("recipe", "preview", "unknown", fail="未知页面组合")
+
+    def test_select_framework_without_rewriting_dependencies(self):
+        self.project.mkdir()
+        package = self.project / "package.json"
+        manifest = '{"dependencies":{"vue":"^3.5.7"}}'
+        package.write_text(manifest)
+        initial = self.cli("project", "init")
+        config = self.project / ".yi-ui/config.json"
+        self.assertEqual(initial["framework"], "vue")
+        self.assertEqual(initial["frameworkVersion"], "3.5.7")
+        self.assertEqual(json.loads(config.read_text()), initial["config"])
+        temporary = self.cli("--framework", "react", "project", "resolve", "--framework-version", "18.2.0")
+        self.assertEqual(temporary["framework"], "react")
+        self.assertEqual(temporary["frameworkVersion"], "18.2.0")
+        self.assertIn("未改动依赖", str(temporary["warnings"]))
+        self.assertEqual(json.loads(config.read_text()), initial["config"])
+        saved = self.cli("project", "init", "--framework", "react", "--framework-version", "19")
+        self.assertEqual(saved["frameworkVersion"], "19")
+        self.assertEqual(self.cli("project", "resolve")["config"], saved["config"])
+        self.assertEqual(self.cli("doctor")["framework"], "react")
+        for framework, version in (("react", "18.1.0"), ("vue", "3.4"), ("react", "19.0.0;echo")):
+            self.cli("project", "init", "--framework", framework, "--framework-version", version, fail="目标版本无效")
+        self.assertEqual(package.read_text(), manifest)
+        self.assertEqual(json.loads(config.read_text()), saved["config"])
+
+    def test_registry_commands_playground_and_vue_recipe(self):
+        versions = json.loads((PLUGIN / "assets/kit/versions.json").read_text())
+        release = json.loads((PLUGIN / "package.json").read_text())["version"]
+        for framework, cli in (("react", "shadcn"), ("vue", "shadcn-vue")):
+            items = self.cli("registry", "list", "model-picker", "--framework", framework)
+            result = self.cli("registry", "inspect", "model-picker", "--framework", framework)
+            self.assertIn(result["path"], [item["path"] for item in items])
+            self.assertTrue(result["files"])
+            self.assertEqual(result["files"], json.loads(Path(result["path"]).read_text())["files"])
+            self.assertIn(f'yi-ui@{release}/plugins/yi-ui/assets/registry/{framework}/model-picker.json', result["url"])
+            self.assertEqual(result["command"], f'npx {cli}@{versions[framework]["cli"]} add {result["url"]}')
+        self.cli("registry", "inspect", "../package", fail="ID 无效")
+        link = self.cli("playground", "model-picker", "--profile", "chatgpt", "--framework", "vue")
+        self.assertTrue(Path(link["path"]).is_file())
+        self.assertIn("framework=vue&item=model-picker&profile=chatgpt", link["url"])
+        target = self.root / "agent.html"
+        self.cli("recipe", "preview", "agent-workspace", "--framework", "vue", "--out", target)
+        content = target.read_text()
+        self.assertIn('data-framework="vue"', content)
+        self.assertIn('data-item="agent-workspace"', content)
+        self.assertEqual(content.lower().count("</script"), 1)
+        self.assertIn((PLUGIN / "assets/runtime/vue.js").read_text()[:200], content)
 
     def test_initialization_preserves_existing_context_and_validates_overrides(self):
         self.project.mkdir()
@@ -81,7 +131,7 @@ class StyleWorkflow(unittest.TestCase):
     def test_empty_project_receives_the_versioned_tokens_and_component_directory(self):
         result = self.cli("project", "init")
         self.assertIn("src/styles/tokens.css", result["created"])
-        self.assertEqual(result["profile"]["version"], "1.3.1")
+        self.assertEqual(result["profile"]["version"], "1.4.0")
         design = (self.project / "DESIGN.md").read_text()
         self.assertIn("## 紧凑布局与渐进式披露", design)
         self.assertIn("简单二次确认在原位完成", design)
@@ -126,7 +176,7 @@ class StyleWorkflow(unittest.TestCase):
         shutil.copyfile(legacy / "tokens.css", css)
         self.cli("project", "validate", fail="project sync")
         self.assertEqual(len(self.cli("project", "sync")["updated"]), 2)
-        self.assertIn("builtin:chatgpt@1.3.1", doc.read_text())
+        self.assertIn("builtin:chatgpt@1.4.0", doc.read_text())
         self.assertIn("## 按场景应用交互规则", doc.read_text())
         self.assertIn("--yi-accent: #171717;", css.read_text())
         custom = css.read_text().replace("--yi-accent: #f5f5f5;", "--yi-accent: #83dcca;")
@@ -163,10 +213,56 @@ class StyleWorkflow(unittest.TestCase):
         self.assertIn("status", {Path(component).name for component in chatgpt["components"]})
         self.assertEqual({Path(page).name for page in chatgpt["pages"]}, {"workspace", "focus", "settings"})
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [])
-        templates = self.project / ".yi-ui/styles/chatgpt/1.3.1/templates"
+        templates = self.project / ".yi-ui/styles/chatgpt/1.4.0/templates"
+        shutil.rmtree(templates / "_yi-ui")
+        self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [str((templates / "_yi-ui").resolve())])
+        self.assertTrue((templates / "_yi-ui/runtime/load.js").is_file())
         shutil.rmtree(templates)
         self.assertEqual(self.cli("style", "vendor", "builtin:chatgpt"), [str(templates.resolve())])
         self.assertTrue(Path(chatgpt["entry"]).is_file())
+
+    def test_offline_assets_survive_export_clone_and_vendor_without_changing_history(self):
+        output = self.root / "export"
+        self.cli("style", "export", "builtin:claude-desktop", "--into", output)
+        for path in output.glob("templates/*/pages/*/index.html"):
+            self.assertIn('../../../_yi-ui/runtime/load.js', path.read_text())
+        for path in output.glob("templates/*/components/icon-tooltip/controller.js"):
+            self.assertIn('../../../_yi-ui/kit/tooltip.js', path.read_text())
+        for name in ("kit/tooltip.js", "kit/sprite.js", "runtime/react.js", "runtime/vue.js", "runtime/load.js",
+                     "runtime/theme.css"):
+            self.assertEqual((output / "templates/_yi-ui" / name).read_bytes(), (PLUGIN / "assets" / name).read_bytes())
+
+        draft = self.root / "draft"
+        self.cli("style", "clone", "builtin:chatgpt", "compact", "--into", draft)
+        entry = "preview/templates/conversation/pages/workspace/index.html"
+        self.assertTrue((draft / entry).is_file())
+        self.cli("style", "create", draft)
+        self.cli("style", "export", "personal:compact", "--into", self.root / "copy")
+        self.assertTrue((self.root / "copy" / entry).is_file())
+        self.cli("style", "vendor", "personal:compact")
+        templates = self.cli("template", "list", "--profile", "project:compact")
+        self.assertEqual([item["id"] for item in templates], ["conversation"])
+        self.assertEqual(templates[0]["profile"], "chatgpt@1.4.0")
+        self.assertTrue((Path(templates[0]["path"]).parent / "_yi-ui/runtime/vue.js").is_file())
+
+        archived = self.root / "archive"
+        self.cli("style", "export", "builtin:chatgpt@1.3.1", "--into", archived)
+        self.assertFalse((archived / "templates/_yi-ui").exists())
+        original = PLUGIN / "assets/style-archive/chatgpt/1.3.1/templates"
+        for file in original.rglob("*"):
+            if file.is_file():
+                self.assertEqual((archived / "templates" / file.relative_to(original)).read_bytes(), file.read_bytes())
+
+    def test_captured_template_component_keeps_its_own_dependencies(self):
+        source = PLUGIN / "assets/style-profiles/chatgpt/templates/conversation/components/icon-tooltip"
+        result = self.cli("template", "capture", "component", "tip", source, "--profile", "builtin:chatgpt",
+                          "--template", "conversation")
+        path = Path(result["path"])
+        self.assertIn("./resources/templates/_yi-ui/kit/tooltip.js", (path / "controller.js").read_text())
+        self.assertTrue((path / "resources/templates/_yi-ui/kit/tooltip.js").is_file())
+        self.assertTrue((path / "resources/templates/_yi-ui/kit/sprite.js").is_file())
+        self.assertFalse((path / "resources/templates/_yi-ui/runtime").exists())
+        self.assertFalse((path / "resources/templates/conversation/components/composer").exists())
 
     def test_can_capture_a_page_and_component_under_their_style(self):
         source = self.root / "source"

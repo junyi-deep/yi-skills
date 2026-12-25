@@ -1,6 +1,6 @@
 # 先选组件，再实现和验收
 
-在插件目录执行下列命令。目标项目用全局参数 `--project /项目路径` 指定。未指定风格时遵循项目锁定与继承规则。
+在插件目录执行下列命令。目标项目用全局参数 `--project /项目路径` 指定。未指定风格时遵循项目锁定与继承规则。进入开发前按[组件架构](component-architecture.md)选定框架、版本和源码入口。
 
 ## 1. 用一句话确定页面任务
 
@@ -27,8 +27,13 @@
 
 ## 3. 读取真实示例
 
+先按[官方技能](upstream.md)核实可用的组件与组合规则。选定实现后再查看动效、注册表或设计系统等专项资料。使用 `playground` 获取本地预览地址，加 `--open` 直接打开。也可在插件目录运行 `python3 -m http.server 8000 --directory assets`，在 [Playground](http://localhost:8000/playground/) 切换技术栈、风格和宽度。
+
 ```sh
 python3 scripts/yi_ui.py --project /项目路径 component recommend 'Agent 参数配置'
+python3 scripts/yi_ui.py registry list 模型 --framework react
+python3 scripts/yi_ui.py registry inspect model-picker --framework vue
+python3 scripts/yi_ui.py playground model-picker --framework vue --profile cc-switch --open
 python3 scripts/yi_ui.py component search 模型选择
 python3 scripts/yi_ui.py component inspect shared/model-picker
 python3 scripts/yi_ui.py component preview model-picker --out picker.html
@@ -40,7 +45,7 @@ python3 scripts/yi_ui.py recipe preview agent-workspace --profile builtin:chatgp
 - 读推荐的组件路径、场景、状态、替代项和[规则编号](interaction-rules.md)。有同名项时用 `模板ID/组件ID` 或 `shared/组件ID`。模板组件返回原模板入口或独立预览地址，共享示例生成新的 HTML。只执行可信项目的预览。
 - 打开最接近的页面组合和 references 中同风格截图。对照首屏、列宽、行距和展开状态。截图只作参照，实际尺寸取自当前 Profile。预览使用示例数据，业务请求、权限和异常需接入真实项目。
 - 每个关键动作写一行「任务 → 组件与来源 → 状态 → 观察到的通过条件」。例如「改模型 → 项目 Combobox 加 model-picker 的最近选择 → 搜索无结果、中文输入、取消 → Esc 恢复原值，焦点留在输入框」。少量互斥项用单选或分段按钮，长列表再引入搜索。
-- 优先复用项目实现，再看当前风格原始模板与沉淀、共享示例、项目已有依赖。React 项目已有 shadcn 时，先检查 components.json 和实际源码，沿用 Radix 或 Base UI 的焦点、Portal 与键盘语义。Vue 优先现有 Reka UI、Element Plus 等。表格按项目选 TanStack Table，定位可用 Floating UI。新增依赖前核对框架版本、可访问性和包体成本，不批量引入新主题。
+- 先核对项目实现与当前风格模板，再从共享示例和 [Registry](component-architecture.md) 选需要的源码。React 使用 shadcn/ui，Vue 使用 shadcn-vue。沿用基础库的焦点、浮层和键盘语义。表格和浮层优先复用项目已有能力，新增依赖前核对框架版本、可访问性和包体成本。
 - 按[模板流程](../skills/yi-ui-template-library/SKILL.md)沉淀时，每个组件单独建目录。可附 [component.yaml 示例](../assets/patterns/components/model-picker/component.yaml)，name 为必填名称，description 为可选说明，scenarios、features、states、rules、alternatives、dependencies 为列表。没有清单时回退到 README.md。保存后检索并复验。
 
 ## 4. 在项目实际入口验证
@@ -53,4 +58,4 @@ python3 scripts/yi_ui.py --project /项目路径 check http://localhost:5173/set
 
 1. 读取 JSON 的 views 和 issues。覆盖 1440 浅色和深色、768 浅色、390 深色、320 减弱动效。检查页面宽度、已声明的颜色变量、指定组件、可识别图标的悬停与聚焦气泡、浮层边界、展开后 Esc 和忙碌按钮宽度。发现问题返回非零。
 2. 对照实际截图和参照图，复核语义、对齐、空白和高频操作。手动走 Tab 顺序、动态菜单、触摸、慢请求、无数据、失败重试和重要风险。检查所有图标，包括 CSS 图标、图文按钮与禁用状态。自动探测无法判断提示语是否准确，不能覆盖所有状态。
-3. 按影响修复并复跑同一场景，交付时列出证据和未验证项。仅审查时保留问题清单，不改项目。
+3. 复核键盘快速切换、弹层开关中途反向、列表重排与减弱动效。更新两端共用的组件时分别在 React 和 Vue 实现复测相同操作。按影响修复并复跑同一场景，交付时列出证据和未验证项。仅审查时保留问题清单，不改项目。

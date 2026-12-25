@@ -1,0 +1,17 @@
+{
+  "react": {
+    "cli": "4.24.1",
+    "style": "base-nova",
+    "motion": "15.0.3",
+    "engine": "19.3.1",
+    "icons": "1.96.0"
+  },
+  "vue": {
+    "cli": "2.9.0",
+    "style": "reka-nova",
+    "motion": "2.15.0",
+    "engine": "3.5.48",
+    "icons": "1.96.0"
+  },
+  "tailwindcss": "4.3.5"
+}

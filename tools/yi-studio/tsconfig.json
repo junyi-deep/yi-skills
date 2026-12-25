@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["react", "node"],
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": { "@/*": ["./vendor/react/*"] }
+  },
+  "include": ["playground/**/*.tsx", "../../plugins/yi-ui/assets/patterns/components/**/*.tsx", "../../plugins/yi-ui/assets/style-profiles/**/*.tsx", "global.d.ts"]
+}

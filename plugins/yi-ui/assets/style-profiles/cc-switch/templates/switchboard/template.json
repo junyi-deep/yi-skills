@@ -1,0 +1,5 @@
+{
+  "name": "切换台 · 供应商管理",
+  "description": "在多个应用间切换，选择直连、路由或聚合，核对每个供应商的用量、连接与生效状态。",
+  "entry": "pages/workspace/index.html"
+}

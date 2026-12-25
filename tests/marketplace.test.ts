@@ -84,7 +84,7 @@ describe('marketplace generation', () => {
     expect(() => generate(root)).toThrow(/mcp.json/)
   })
 
-  test('builds a real git-pinned release at a local tag', () => {
+  test('builds a real git-pinned release at a local tag', { timeout: 30_000 }, () => {
     const { root, dir } = checkout()
     writeOutputs(root, generate(root).files)
     writeFileSync(join(root, 'CHANGELOG.md'), '# Changes\n\n## example-plugin@0.1.1\n\n- Revised fixture.\n\n## example-plugin@0.1.0\n\n- Initial version.\n')

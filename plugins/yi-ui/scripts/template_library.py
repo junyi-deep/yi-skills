@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import posixpath
 import re
 import shutil
 import tempfile
@@ -10,6 +11,11 @@ import tempfile
 IDENTIFIER = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 SKIP_DIRS = {"node_modules", "__pycache__"}
 COLLECTIONS = {"page": "pages", "component": "components"}
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+PROFILES = ASSETS / "style-profiles"
+PREVIEW_FILES = ("runtime/NOTICE.txt", "runtime/load.js", "runtime/theme.css", "runtime/react.js", "runtime/vue.js",
+                 "kit/tooltip.js", "kit/sprite.js")
+LOCAL_IMPORT = re.compile(rb"""\b(?:from|import)\s*['"](\.\.?/[^'"]+)['"]""")
 
 
 def validate_id(value):
@@ -35,6 +41,97 @@ def template_files(root):
             if path.is_symlink() or not path.is_file():
                 raise ValueError(f"模板中需要普通文件：{path}")
             yield path
+
+
+def portable_templates(directory):
+    """把插件中多套模板共用的运行时收进档案，旧模板及外部档案按原样复制。"""
+    root = directory / "templates"
+    if not root.exists() and not root.is_symlink():
+        return {}
+    files = {path.relative_to(directory).as_posix(): path.read_bytes() for path in template_files(root)}
+    if directory.parent == PROFILES:
+        for key, body in files.items():
+            if key.endswith(("/index.html", "/controller.js")):
+                for folder in (b"runtime/", b"kit/"):
+                    body = body.replace(b"../../../../../../" + folder, b"../../../_yi-ui/" + folder)
+                files[key] = body
+        for filename in PREVIEW_FILES:
+            files["templates/_yi-ui/" + filename] = (ASSETS / filename).read_bytes()
+    return files
+
+
+def inherited_preview(ancestors):
+    """草稿和导出件附带独立预览，发布派生档案时仍按 extends 查找模板。"""
+    files = {}
+    tokens = []
+    for _, directory, _ in ancestors:
+        files.update(portable_templates(directory))
+        tokens.append((directory / "tokens.css").read_bytes())
+    if "templates/_yi-ui/runtime/load.js" not in files:
+        return {}
+    files["ancestors.css"] = b"\n".join(tokens)
+    files["tokens.css"] = b'@import "./ancestors.css";\n@import "../tokens.css";\n'
+    return {"preview/" + key: body for key, body in files.items()}
+
+
+def component_dependencies(bundle, piece):
+    """在受控的内置模板清单中沿相对导入查找本地依赖及其配套样式。"""
+    pending = [key for key in bundle if key.startswith(piece)]
+    seen = set(pending)
+    while pending:
+        key = pending.pop()
+        if not key.endswith((".js", ".ts", ".tsx", ".vue")):
+            continue
+        for path in LOCAL_IMPORT.findall(bundle[key]):
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(key), path.decode()))
+            for candidate in bundle:
+                if candidate in seen:
+                    continue
+                if candidate == target or posixpath.splitext(candidate)[0] == target:
+                    seen.add(candidate)
+                    pending.append(candidate)
+                    yield candidate
+
+
+def captured_files(source):
+    """仅内置条目自动携带依赖。其余目录按原样保存，不追踪外部路径。"""
+    files = {path.relative_to(source).as_posix(): path for path in template_files(source)}
+    if not source.is_relative_to(PROFILES):
+        return files
+    parts = source.relative_to(PROFILES).parts
+    if len(parts) != 5 or parts[1] != "templates" or parts[3] not in COLLECTIONS.values():
+        return files
+    profile, _, template, collection, name = parts
+    directory = PROFILES / profile
+    bundle = portable_templates(directory)
+    folder = f"templates/{template}/"
+    piece = f"{folder}{collection}/{name}/"
+    if collection == "pages" and piece + "index.html" in bundle:
+        # 预览内还有按原目录层级跳转的兄弟页面。保留整个模板，但不将它们注册为沉淀条目。
+        files["resources/tokens.css"] = directory / "tokens.css"
+        entry = bundle[piece + "index.html"]
+        base = f'<base href="./resources/{piece}">'.encode()
+        files["index.html"] = entry.replace(b"<head>", b"<head>\n  " + base, 1)
+        dependencies = (key for key in bundle if key.startswith((folder, "templates/_yi-ui/")))
+    else:
+        dependencies = component_dependencies(bundle, piece)
+    for path in dependencies:
+        files["resources/" + path] = bundle[path]
+    # 让沉淀目录顶层源码仍可解析本模板的相对导入，组件之间的嵌套导入继续走原结构。
+    def relocate(match):
+        spec = match[1]
+        if spec.startswith(b"./"):
+            return match[0]
+        dest = posixpath.normpath(posixpath.join(piece, spec.decode()))
+        if not dest.startswith("templates/"):
+            raise ValueError(f"模板导入路径超出范围：{dest}")
+        return match[0].replace(spec, b"./resources/" + dest.encode())
+
+    for key in files:
+        if "/" in key or not key.endswith((".js", ".ts", ".tsx", ".vue")):
+            continue
+        files[key] = LOCAL_IMPORT.sub(relocate, bundle[piece + key])
+    return files
 
 
 def describe_template(directory):
@@ -115,16 +212,19 @@ def capture_template_piece(library, reference, template, kind, name, source, sco
         raise ValueError("保存位置不可位于源目录内")
     if target.exists() or target.is_symlink():
         raise FileExistsError(f"同名条目已存在：{target}")
-    files = list(template_files(source))
-    if not any(file.name != "README.md" for file in files):
+    files = captured_files(source)
+    if not any(Path(file).name != "README.md" for file in files):
         raise ValueError("请提供至少一个页面或组件实现文件")
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as scratch:
         stage = Path(scratch) / "piece"
         stage.mkdir()
-        for file in files:
-            destination = stage / file.relative_to(source)
+        for file, body in files.items():
+            destination = stage / file
             destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(file, destination)
+            if isinstance(body, Path):
+                shutil.copyfile(body, destination)
+            else:
+                destination.write_bytes(body)
         stage.rename(target)
     return {"profile": profile["id"], "version": profile["version"], "template": template, "kind": kind, "path": str(target)}

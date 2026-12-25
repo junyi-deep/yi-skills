@@ -79,6 +79,22 @@ test('320px 深色下图标气泡随动作更新并在浮层中可阅读', async
   await expect(theme).toHaveAccessibleName('颜色主题 跟随系统')
 })
 
+test('键盘关闭菜单后，焦点回到触发按钮并恢复气泡', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto(chatgpt + 'settings/')
+  const theme = page.locator('#theme')
+  const bubble = page.getByRole('tooltip')
+  await theme.press('ArrowDown')
+  await expect(page.getByRole('menuitemradio', { name: '跟随系统' })).toBeFocused()
+  await expect(bubble).toHaveText('跟随系统')
+  await page.keyboard.press('Escape')
+  await expect(theme).toBeFocused()
+  await expect(bubble).toHaveText('更改颜色主题')
+  await expect(theme).toHaveAccessibleDescription('更改颜色主题')
+  expect(errors).toEqual([])
+})
+
 test('动态附件、发送、停止和复制均提供对应动作提示', async ({ page }) => {
   await page.goto(chatgpt + 'workspace/')
   const bubble = page.getByRole('tooltip')

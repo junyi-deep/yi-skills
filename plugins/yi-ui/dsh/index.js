@@ -8,7 +8,7 @@ const invocation = { modelInvocable: true, userInvocable: true }
 const candidates = [
   {
     "name": "yi-ui-orchestrator",
-    "description": "处理明确要求使用 yi-ui、Junyi 个人 UI 风格或 Claude Desktop、ChatGPT 灵感风格的前端任务。根据用户意图选择 yi-ui 的设计、开发、演进或检查流程。"
+    "description": "在 yi-ui 项目中分派设计、初始化、开发、动效、审查、Registry 安装和模板沉淀任务。覆盖 Claude Desktop、ChatGPT、CC Switch 灵感风格，支持 React、Vue、shadcn 和 Motion。"
   },
   {
     "name": "yi-ui-style-studio",
@@ -16,19 +16,19 @@ const candidates = [
   },
   {
     "name": "yi-ui-project-init",
-    "description": "为新项目建立 yi-ui 产品上下文及设计系统，或在兼容现有组件和 Token 的前提下接入已有项目。"
+    "description": "为新项目建立 yi-ui 产品上下文及设计系统，或为已有工程接入 yi-ui。识别或指定 React、Vue 及其版本约束，核对 shadcn 和 Tailwind CSS v4 配置。"
   },
   {
     "name": "yi-ui-frontend-builder",
-    "description": "使用 yi-ui 或现有 yi-ui 项目的设计规范开发功能、创建前端页面或定向改进已有 UI，并验证交互与响应式行为。"
+    "description": "使用 yi-ui 设计规范创建或改进 React 与 Vue 页面，复用 shadcn/ui、shadcn-vue、Tailwind CSS v4 和 Motion 组件，验证交互与响应式行为。"
   },
   {
     "name": "yi-ui-interaction-designer",
-    "description": "为 yi-ui 项目设计或修复渐进式披露、输入、导航、状态反馈、键盘行为与动效。用于有明确操作状态或可访问性约束的界面。"
+    "description": "为 yi-ui 项目设计或修复渐进式披露、输入、导航、状态反馈、键盘行为、操作图标气泡和 Motion 动效。用于有明确操作状态或可访问性约束的界面。"
   },
   {
     "name": "yi-ui-style-curator",
-    "description": "记录用户对 yi-ui 的视觉、布局、排版、组件、交互、动效、密度或可访问性偏好，并发布经确认的 风格档案 版本。"
+    "description": "记录用户对 yi-ui 的视觉、布局、排版、组件、交互、动效、密度或可访问性偏好，并发布经确认的风格档案版本。"
   },
   {
     "name": "yi-ui-design-auditor",
@@ -40,7 +40,7 @@ const candidates = [
   },
   {
     "name": "yi-ui-template-library",
-    "description": "查找和复用 yi-ui 风格下的工具、官网、对话模板，或将已验证的页面和组件沉淀为项目或个人模板。"
+    "description": "通过 yi-ui Playground、Registry 或模板库查找、安装和复用 React、Vue 组件，覆盖工具、官网、对话、CC Switch 供应商管理。将验证过的页面和组件沉淀为项目或个人模板。"
   },
   {
     "name": "grill-me-design",

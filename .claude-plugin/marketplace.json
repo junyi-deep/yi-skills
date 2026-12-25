@@ -17,8 +17,8 @@
     {
       "name": "yi-ui",
       "source": "./plugins/yi-ui",
-      "description": "从风格与交互规则、组件检索和页面组合到浏览器验收，持续改进前端界面。",
-      "version": "0.8.0",
+      "description": "用 React 或 Vue、shadcn、Tailwind CSS v4 和 Motion 设计界面，通过组件工坊和 Registry 预览、安装与验收。",
+      "version": "0.9.0",
       "category": "Design"
     }
   ]

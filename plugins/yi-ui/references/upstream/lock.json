@@ -1,0 +1,56 @@
+{
+  "motion": {
+    "commit": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+    "files": {
+      "SKILL.md": "dc32d0d36663786fbc9da371b6c0a401f09794d52fc6df6cd01397d51dafcd64",
+      "animate/SKILL.md": "3b46cfbf31835a30691ed43c582c640348f6b6899c3eaf20414704c3f7d5203a",
+      "animate/base-ui.md": "cf1e79a446965c965a19a07e6c92527c8f661f87e0f16e321d4136fa7f1dd0de",
+      "animate/css-or-motion.md": "f2c82f39039300dfb342326b1498880302f36b9b315bc03b3ae131e29b122abb",
+      "animate/motion.md": "9ec88646a404c585b1b7642458f569ecac4c740db1a6bf3e4de8d45f90c56bbf",
+      "animate/react.md": "4f4e793eb571637059826377730a4bdde578b4cf1057a796b3bf5c3ff4af6907",
+      "animate/vue.md": "07b9545e8b58860d484ea26665de7c0a7b80e304b704bc24bd08578c6fc9970d",
+      "motion-ai.json": "067646b575d96e04e8de369a984abf9c8b9719bd772f6629cde2aff0893daec7"
+    },
+    "repo": "motiondivision/ai-kit"
+  },
+  "shadcn": {
+    "commit": "7d685c2bd1f478c9227ccf762c5724d98d15bbcd",
+    "files": {
+      "LICENSE.md": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+      "SKILL.md": "d14f1e8deb946bce9f139aaca6554b63eb245faa71f86b2072c189ba35ab3944",
+      "assets/showcase/color-pair.tsx": "6028f0b677912216822fdaf76ae6b8863c429916ed4a9626b73f4de4506f8ee4",
+      "assets/showcase/preview-states.css": "8d9e3cec24dd01b11c5ba12196d0376a131797d9ad247ea624e66eb8bbf61b0e",
+      "assets/showcase/state-matrix.tsx": "07794119fe05ff735358b3f8ca30a8297617ab64dfb3901dce4d89fe5f443458",
+      "cli.md": "f774a3521897a62536a9865da7b48e8e5d9bbb0a2c7699c410bce727411cabec",
+      "customization.md": "a19e81c78843df255e85755e52659268d793845add845b34ad8091f62bff3af9",
+      "design-system-page.md": "c541d661af159548744be3e27f79e7da710ab83f9afd448a4346f7ff1531d328",
+      "design-system.md": "24dad0d9818bea251d7e20e48ae537c2ee42847feccf3f08c025167acec3a619",
+      "mcp.md": "8d696b4e45b7d0e337367248513bd9acebe8f3bcfd7b748c775e5a337c8f38c8",
+      "registry.md": "4f239be36bd2b58e17047db1ca80ab7da00e15a8b73242e5e4d50d113c4caa05",
+      "rules/base-vs-radix.md": "df2753285e78ae87a7495c9b0904f0af6a349c768daa87a86d77bb9312665129",
+      "rules/chat.md": "4b4610d487ddc9751f3cfe0c554a06560ac723fcc2460abad77a1d3c7c9a4b95",
+      "rules/composition.md": "6996d0c1953382579aa0427ceb6b1812e45401f601fe9203c0074e9360607507",
+      "rules/forms.md": "29593e14381e34626f8e0e9c15c59f3394b92a0623af6a6ec94585400123853c",
+      "rules/icons.md": "d4a58266648872d9ee07d0c2368843a1cb88b8253b7f528dd7bda9d68b6c2535",
+      "rules/styling.md": "f88fbd72dff862805b786dc7d7e4c74c83030fc278c5b97c993e4e665001798c",
+      "rules/ui-sdk.md": "acc2bf0736365ae8fed880d1113efbd99ee40c0992124054405f3e29b17f51df",
+      "scripts/showcase-coverage.mjs": "fb593e0806414d23b51354a46881f0b2873afc226bda0926a22f83cbd60af2fa"
+    },
+    "repo": "shadcn-ui/ui"
+  },
+  "shadcn-vue": {
+    "commit": "834601f3d2dc8ac892d6a6966e00f1711051c706",
+    "files": {
+      "LICENSE": "69f84f4ad77be299dbf42d03d7fd862ab3ab05546c6e573c6c7c875b0168a94d",
+      "SKILL.md": "c10bdcf815b79ba639c75f2ced48fe974196307970933c4e7a13cbf57d6fd9f4",
+      "cli.md": "f51ead3842a0e68af24f639afb8d9b1db6617ee17f5c45fc25ea884c3f98ac45",
+      "customization.md": "c07293af4e576a52fb0f7ac95682960d5340eb0065d59fbadd7a710580bfabbc",
+      "mcp.md": "fd0dcb91033ea2e3afce39493528871b24f32baa9ccf8f5c8022e47b4667253b",
+      "rules/composition.md": "b5af473c403e3f904c21cc26b388a525bce696d9aec56df6fdadf4589d20fafa",
+      "rules/forms.md": "da5847d5c93445f2dd6ea6e4ecf23bbbafbfe848b350f64001a96664cc598d1f",
+      "rules/icons.md": "4d462fa76eec6e1b0cb0e1c355e6efae7c4b2b55741d989aa8d6995bdd88cf3a",
+      "rules/styling.md": "52b4949bfaf39d08f58435e91b1bf44c276f90f7c05c9604e5c3f63a9b47c015"
+    },
+    "repo": "unovue/shadcn-vue"
+  }
+}

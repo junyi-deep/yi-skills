@@ -11,4 +11,6 @@ description: 检查 yi-ui 环境、项目配置和 Impeccable 安装版本以及
 
 Impeccable 未加载时，用 yi-ui 完成产品上下文、风格种子、实现和浏览器审查。有明确安装请求和用户同意时，按官方步骤安装，通过重载后的宿主技能列表确认。
 
+shadcn、shadcn-vue 与 Motion 的[内置官方参考](../../references/upstream.md)可以离线读取。分别说明快照、宿主已注册技能与已连接 MCP 的可用范围。按当前项目框架取用，避免把上游文件当作已安装的独立入口。
+
 浏览器原生能力、兼容性或性能问题参见 [Modern Web Guidance 接入](references/modern-web-guidance.md)。

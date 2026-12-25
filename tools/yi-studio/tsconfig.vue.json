@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["vue", "node"],
+    "paths": { "@/*": ["./vendor/vue/*"] }
+  },
+  "include": ["../../plugins/yi-ui/assets/patterns/components/**/*.vue", "../../plugins/yi-ui/assets/style-profiles/**/*.vue"]
+}

@@ -1,0 +1,147 @@
+id: cc-switch
+name: CC Switch 灵感 · 切换台
+description: 浅灰侧栏、橙色操作与分模式着色的配置列表。适合多应用切换、连接核对和用量比较。
+version: 1.0.0
+status: active
+createdAt: '2026-12-25'
+updatedAt: '2026-12-25'
+references:
+  - title: CC Switch 4.0.52 发布说明
+    url: https://github.com/farion1231/cc-switch/releases/tag/v4.0.52
+  - title: 上游界面语义色与浅深主题
+    url: https://github.com/farion1231/cc-switch/blob/v4.0.52/src/index.css
+designPhilosophy:
+  - 应用范围、连接方式与生效对象各占一层
+  - 保持同类数值纵向对齐，让操作与反馈相邻
+  - 通过图标、文字与细描边共同表达持久状态
+visual:
+  surfaces: 中性侧栏低于主画布。卡片用细边框，当前卡片沿用所在模式色。
+  states: 橙色标识主操作，直连为蓝色，路由为青绿色，聚合为紫色。故障保留红色图形和就地说明。
+  palette: 应用选中使用 selected，悬停使用 hover。模式使用 direct、route、stack 和各自的浅底色。健康状态单用 success。
+typography:
+  body: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif
+  heading: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif
+  numbers: 用量、耗时和计数采用等宽数字
+  bodySize: 14px
+  usage: 模块标题 18px，行标题 14px，状态和单位 12px，输入与导航 14px。
+colors:
+  light:
+    canvas: '#ffffff'
+    panel: '#ffffff'
+    rail: '#f5f5f7'
+    hover: '#efeff2'
+    ink: '#18181b'
+    muted: '#61616a'
+    line: '#e4e4ea'
+    control-border: '#878790'
+    accent: '#c2410c'
+    accent-soft: '#fff1e6'
+    on-accent: '#ffffff'
+    danger: '#b91c1c'
+    danger-soft: '#fee2e2'
+    focus: '#cf500d'
+    selected: '#e4e4ea'
+    direct: '#0063c7'
+    direct-soft: '#eaf3ff'
+    route: '#06726b'
+    route-soft: '#e7f6f4'
+    stack: '#6d28d9'
+    stack-soft: '#f2ecfe'
+    success: '#007634'
+    success-soft: '#e8f7ee'
+    warning: '#a64a00'
+    warning-soft: '#fef3c7'
+  dark:
+    canvas: '#1c1c1e'
+    panel: '#2e2e33'
+    rail: '#161618'
+    hover: '#26262a'
+    ink: '#e4e4e7'
+    muted: '#ababb3'
+    line: '#414148'
+    control-border: '#90909b'
+    accent: '#fb923c'
+    accent-soft: '#432819'
+    on-accent: '#241209'
+    danger: '#fca5a5'
+    danger-soft: '#3a1414'
+    focus: '#fb923c'
+    selected: '#313136'
+    direct: '#8fb8e6'
+    direct-soft: '#20354b'
+    route: '#7cc4ba'
+    route-soft: '#173936'
+    stack: '#c2a8fe'
+    stack-soft: '#382d4c'
+    success: '#4ade80'
+    success-soft: '#10351f'
+    warning: '#fcd34d'
+    warning-soft: '#392b0d'
+spacing:
+  base: 4
+  scale: [4, 8, 12, 16, 24, 32]
+radii:
+  control: 8
+  panel: 12
+  nav: 8
+  dialog: 16
+  composer: 12
+borders:
+  width: 1
+  role: 列表与工具栏用细分隔线，当前行用模式色轮廓和勾号，聚焦使用独立焦点环。
+shadows:
+  use: 同层卡片不叠加阴影，主操作与浮层可用轻微投影。
+layout:
+  patterns: [应用导航, 供应商列表, 模式分段控件, 带时间刻度的额度条]
+  workspace: 宽屏使用 208px 侧栏，主区最大宽度 1080px。名称、额度、检测结果和主动作按列对齐。
+density:
+  default: compact
+  compactLayout: 按宿主紧凑密度排布，能一行展示的操作尽量同排，长说明及低频操作按需展开，触控留足操作目标。
+components:
+  controls: 顶部切换模式，行内分开执行启用、检测和查看详情。使用相同尺寸的加载、完成与失败图标。
+  quota: 额度条显示已用占比和周期时间刻度。用量超过时间进度时在详情里说明差距。
+interaction:
+  iconTooltip: 每个图标按钮都有可访问名称和说明作用的气泡，悬停与键盘聚焦可读，触屏直接操作。
+  disclosure: 详情只在当前条目下展开。故障说明与重试始终可见，保留上一次生效的对象。
+  keyboard: 通过 Tab 到达每个动作，回车或空格执行，Esc 退出新增表单并恢复触发点焦点。
+  compactFeedback: 检测原位显示忙碌、成功和失败图标。切换后同步更新当前标记与状态播报。
+motion:
+  fast: 120ms
+  base: 180ms
+  reduced: 减弱动效时跳过图形旋转和过渡，使用静态图标与即时状态变化。
+accessibility:
+  target: WCAG 2.2 AA
+  focus: 使用 2px 可见焦点环
+  hitArea: 触控布局保持至少 44px 的操作目标
+responsive:
+  rail: 低于 768px 时应用导航转为顶部分段，保留应用名称和当前标记。
+  panels: 窄屏把额度列和操作区移到名称下方，保持失败原因可见。
+antiPatterns:
+  - 用整块高饱和背景覆盖配置卡片
+  - 以颜色作为唯一的生效或失败依据
+  - 用加载占位替换整份列表
+  - 收起失败提示、让用户为排障反复打开详情
+tokens:
+  space-1: '4px'
+  space-2: '8px'
+  space-3: '12px'
+  space-4: '16px'
+  space-6: '24px'
+  space-8: '32px'
+  radius-control: '8px'
+  radius-panel: '12px'
+  radius-nav: '8px'
+  radius-dialog: '16px'
+  radius-composer: '12px'
+  border-width: '1px'
+  font-body: 'system-ui, "PingFang SC", "Microsoft YaHei", sans-serif'
+  font-heading: 'system-ui, "PingFang SC", "Microsoft YaHei", sans-serif'
+  motion-fast: '120ms'
+  motion-base: '180ms'
+  motion-ease: 'cubic-bezier(.2,.75,.25,1)'
+  shadow-float: '0 6px 18px #00000018, 0 2px 4px #0000000a'
+  scrim: '#0003'
+  backdrop: '#0005'
+changelog:
+  - version: 1.0.0
+    summary: 增加切换台的应用导航、模式选择、供应商卡片和带时间刻度的额度条。
