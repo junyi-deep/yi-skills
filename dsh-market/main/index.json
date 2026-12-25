@@ -13,11 +13,11 @@
       "name": "dsh-yi-slides",
       "title": {
         "en": "yi-slides",
-        "zh": "HTML 演示稿"
+        "zh": "演示稿制作与多格式交付"
       },
       "description": {
-        "en": "从目标访谈、逐章审稿到离线 HTML 演示稿，支持跨会话续作、多卡片分析、数据图表、Canvas 分步动画和视频。",
-        "zh": "从目标访谈、逐章审稿到离线 HTML 演示稿，支持跨会话续作、多卡片分析、数据图表、Canvas 分步动画和视频。"
+        "en": "从证据策划到离线演示与双屏排练，支持紧凑汇报、技术讲解、PPTX 导入、按页修订、PDF 和可编辑 PowerPoint 导出。",
+        "zh": "从证据策划到离线演示与双屏排练，支持紧凑汇报、技术讲解、PPTX 导入、按页修订、PDF 和可编辑 PowerPoint 导出。"
       },
       "author": "junyi",
       "homepage": "https://github.com/junyi-deep/yi-skills/tree/main/plugins/yi-slides",
@@ -27,12 +27,12 @@
       },
       "versions": [
         {
-          "version": "0.5.0",
-          "publishTimestamp": 1797439463,
+          "version": "1.0.0",
+          "publishTimestamp": 1798213719,
           "source": {
             "type": "git",
             "url": "https://github.com/junyi-deep/yi-skills.git",
-            "commit": "ad5863096b639a11c322183c3982daf656101f26",
+            "commit": "d9df7471fbaf577ff53d9d2f4028277a3b6d5c8d",
             "path": "plugins/yi-slides"
           },
           "engines": {
