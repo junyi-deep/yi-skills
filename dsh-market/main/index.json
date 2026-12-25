@@ -48,8 +48,8 @@
         "zh": "yi-ui"
       },
       "description": {
-        "en": "从风格与交互规则、组件检索和页面组合到浏览器验收，持续改进前端界面。",
-        "zh": "从风格与交互规则、组件检索和页面组合到浏览器验收，持续改进前端界面。"
+        "en": "用 React 或 Vue、shadcn、Tailwind CSS v4 和 Motion 设计界面，通过组件工坊和 Registry 预览、安装与验收。",
+        "zh": "用 React 或 Vue、shadcn、Tailwind CSS v4 和 Motion 设计界面，通过组件工坊和 Registry 预览、安装与验收。"
       },
       "author": "junyi",
       "homepage": "https://github.com/junyi-deep/yi-skills/tree/main/plugins/yi-ui",
@@ -59,12 +59,12 @@
       },
       "versions": [
         {
-          "version": "0.8.0",
-          "publishTimestamp": 1797439463,
+          "version": "0.9.0",
+          "publishTimestamp": 1798213160,
           "source": {
             "type": "git",
             "url": "https://github.com/junyi-deep/yi-skills.git",
-            "commit": "ad5863096b639a11c322183c3982daf656101f26",
+            "commit": "bf6a4dc2a3edef2ad1985613820794a297883ebe",
             "path": "plugins/yi-ui"
           },
           "engines": {
