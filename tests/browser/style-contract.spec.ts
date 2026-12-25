@@ -65,22 +65,34 @@ for (const theme of ['light', 'dark'] as const) {
   }
 }
 
-test('触控布局的主要操作和模式切换目标至少为 44px', async ({ browser }) => {
-  const context = await browser.newContext({ hasTouch: true, viewport: { width: 1024, height: 820 } })
-  const page = await context.newPage()
-  try {
-    for (const path of [chat + 'workspace/', tool + 'workspace/', tool + 'components/', website + 'home/']) {
-      await page.goto(path)
-      await page.locator('#root :is(button,a):visible').first().waitFor()
-      const small = await page.locator('button:visible, summary:visible, .choices label:visible, .rail a:visible, site-header a:visible').evaluateAll(
-        items => items.filter(el => el.getBoundingClientRect().width < 44 || el.getBoundingClientRect().height < 44)
-          .map(el => el.id || el.className))
-      expect(small, path).toEqual([])
+for (const framework of ['react', 'vue']) {
+  test(`触控布局的主要操作和模式切换目标至少为 44px · ${framework}`, async ({ browser }) => {
+    const context = await browser.newContext({ hasTouch: true, viewport: { width: 1024, height: 820 } })
+    const page = await context.newPage()
+    try {
+      for (const path of [chat + 'workspace/', tool + 'workspace/', tool + 'components/', website + 'home/']) {
+        await page.goto(path + '?framework=' + framework)
+        const controls = page.locator('#root :is(button, .rail a, .site-header a):visible')
+        await controls.first().waitFor()
+        // 入场位移中的分数像素会使 44px 临时读作 43.999985px。检查静止后的实际命中区域。
+        const small = await controls.evaluateAll(async (items) => {
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+          const finite = document.getAnimations().filter(animation =>
+            Number.isFinite(animation.effect?.getComputedTiming().endTime))
+          await Promise.allSettled(finite.map(animation => animation.finished))
+          return items.flatMap(el => {
+            const { width, height } = el.getBoundingClientRect()
+            const name = el.getAttribute('aria-label') || el.id || el.textContent?.trim()
+            return width < 44 || height < 44 ? [{ name, width, height }] : []
+          })
+        })
+        expect(small, path).toEqual([])
+      }
+    } finally {
+      await context.close()
     }
-  } finally {
-    await context.close()
-  }
-})
+  })
+}
 
 test('拾页无法保存主题时保留原设置和选中值', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
